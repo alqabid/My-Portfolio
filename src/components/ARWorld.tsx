@@ -252,21 +252,22 @@ export const ARWorld: React.FC<ARWorldProps> = () => {
           </div>
         </div>
 
-        {/* Live Interactive Snapchat Web Unlock Viewport (WebsitePreview) */}
+        {/* Snapchat Web Unlock Preview (WebsitePreview) */}
         {activeUnlockUrl && (
           <div className="w-full">
             <WebsitePreview
+              key={activeLens.id}
               url={activeUnlockUrl}
               title={`${activeLens.name} — Snapchat AR Lens`}
               tagline={activeLens.description}
               heightClass="h-96 sm:h-[480px]"
-              allowLiveIframe={true}
+              allowLiveIframe={false}
             />
           </div>
         )}
 
         {/* Dual Information & Official Snapcode Card */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center bg-white rounded-2xl p-6 sm:p-8">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center liquid-glass-subcard rounded-3xl p-6 sm:p-8">
           {/* Official Snapchat SVG Snapcode Scanner */}
           <div className="md:col-span-4 flex flex-col items-center justify-center p-4 rounded-xl bg-neutral-50 relative group">
             <img

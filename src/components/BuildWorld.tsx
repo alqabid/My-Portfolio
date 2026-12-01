@@ -200,69 +200,11 @@ interface MiniCardPreviewProps {
 const MiniCardPreview: React.FC<MiniCardPreviewProps> = memo(({
   project,
   health,
-  staggerIndex,
   onSelectLive
 }) => {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(0.28);
-  const [interactive, setInteractive] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
-  const [shouldMountIframe, setShouldMountIframe] = useState(false);
-  const [iframeLoaded, setIframeLoaded] = useState(false);
-
-  // Viewport-gated + staggered iframe mount so multiple external SPAs never spike CPU/network together
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el || !project.liveUrl) return;
-
-    let timerId: number | undefined;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          timerId = window.setTimeout(() => {
-            setShouldMountIframe(true);
-          }, Math.min(staggerIndex * 180, 720));
-          observer.disconnect();
-        }
-      },
-      { rootMargin: '140px' }
-    );
-    observer.observe(el);
-
-    return () => {
-      observer.disconnect();
-      if (timerId) window.clearTimeout(timerId);
-    };
-  }, [project.liveUrl, staggerIndex]);
-
-  // Measure card width for crisp 1280px -> card-width scaling
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el || !project.liveUrl) return;
-    let rafId = 0;
-
-    const updateScale = () => {
-      if (el.clientWidth > 0) {
-        setScale(el.clientWidth / 1280);
-      }
-    };
-    updateScale();
-
-    const observer = new ResizeObserver(() => {
-      if (!rafId) {
-        rafId = window.requestAnimationFrame(() => {
-          rafId = 0;
-          updateScale();
-        });
-      }
-    });
-    observer.observe(el);
-
-    return () => {
-      observer.disconnect();
-      if (rafId) window.cancelAnimationFrame(rafId);
-    };
-  }, [project.liveUrl]);
+  const [providerIndex, setProviderIndex] = useState(0);
+  const [imageLoaded, setImageLoaded] = useState(false);
 
   if (!project.liveUrl) {
     if (project.id === 'student-records') {
@@ -275,31 +217,37 @@ const MiniCardPreview: React.FC<MiniCardPreviewProps> = memo(({
   }
 
   const cleanDomain = project.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
+  const snapshotProviders = [
+    `https://api.microlink.io?url=${encodeURIComponent(project.liveUrl)}&screenshot=true&meta=false&embed=screenshot.url`,
+    `https://image.thum.io/get/width/960/crop/600/noanimate/${project.liveUrl}`
+  ];
+  const hasExhaustedProviders = providerIndex >= snapshotProviders.length;
+  const currentScreenshotUrl = !hasExhaustedProviders ? snapshotProviders[providerIndex] : '';
 
   return (
     <div
-      className="w-full rounded-xl bg-[#111111] overflow-hidden flex flex-col"
+      className="w-full rounded-2xl liquid-glass-dark overflow-hidden flex flex-col"
       style={{ contain: 'layout paint style' }}
     >
-      {/* Mini Browser Chrome */}
-      <div className="bg-[#1C1C1C] px-2.5 py-1.5 flex items-center justify-between gap-2 select-none">
+      {/* Mini Glass Browser Chrome */}
+      <div className="bg-slate-900/75 px-2.5 py-1.5 flex items-center justify-between gap-2 select-none border-b border-white/10">
         <div className="flex items-center gap-1 shrink-0">
           <span className="w-2 h-2 rounded-full bg-[#FF5F56]" />
           <span className="w-2 h-2 rounded-full bg-[#FFBD2E]" />
           <span className="w-2 h-2 rounded-full bg-[#27C93F]" />
         </div>
 
-        <div className="flex-1 min-w-0 px-2 py-0.5 rounded bg-[#0D0D0D] flex items-center justify-between gap-1.5">
-          <span className="text-[10px] font-mono text-neutral-300 truncate">
+        <div className="flex-1 min-w-0 px-2 py-0.5 rounded-full bg-white/10 flex items-center justify-between gap-1.5">
+          <span className="text-[10px] font-mono text-slate-200 truncate">
             {cleanDomain}
           </span>
           <span
             className={`w-1.5 h-1.5 rounded-full shrink-0 ${
               health?.status === 'online'
-                ? 'bg-emerald-500'
+                ? 'bg-emerald-400'
                 : health?.status === 'unreachable'
-                ? 'bg-amber-500'
-                : 'bg-neutral-500'
+                ? 'bg-amber-400'
+                : 'bg-slate-400'
             }`}
           />
         </div>
@@ -309,90 +257,79 @@ const MiniCardPreview: React.FC<MiniCardPreviewProps> = memo(({
             type="button"
             onClick={(e) => {
               e.stopPropagation();
-              setIframeLoaded(false);
-              setShouldMountIframe(true);
+              setProviderIndex(0);
+              setImageLoaded(false);
               setReloadKey((k) => k + 1);
             }}
-            className="p-1 rounded text-neutral-400 hover:text-white hover:bg-[#2C2C2C] transition-colors cursor-pointer"
-            title="Reload live preview"
+            className="p-1 rounded-full text-slate-300 hover:text-white hover:bg-white/15 transition-colors cursor-pointer"
+            title="Refresh snapshot preview"
           >
             <RefreshCw className="w-2.5 h-2.5" />
           </button>
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              setShouldMountIframe(true);
-              setInteractive((prev) => !prev);
-            }}
-            className={`px-1.5 py-0.5 rounded text-[9px] font-mono transition-colors cursor-pointer ${
-              interactive
-                ? 'bg-white text-neutral-900 font-semibold'
-                : 'bg-[#2C2C2C] text-neutral-300 hover:text-white'
-            }`}
-            title="Toggle direct interaction inside this small card"
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            className="p-1 rounded-full text-slate-300 hover:text-white hover:bg-white/15 transition-colors"
+            title={`Open ${project.title}`}
           >
-            {interactive ? 'Lock' : 'Interact'}
-          </button>
+            <ExternalLink className="w-2.5 h-2.5" />
+          </a>
         </div>
       </div>
 
-      {/* Live Scaled Website/App Interface Viewport */}
+      {/* Static Snapshot Preview Viewport */}
       <div
-        ref={containerRef}
-        className="relative w-full h-48 bg-neutral-950 overflow-hidden group"
+        onClick={() => onSelectLive(project.id)}
+        className="relative w-full h-48 bg-slate-950 overflow-hidden group cursor-pointer"
       >
-        {/* Lightweight loading placeholder until live iframe renders */}
-        {!iframeLoaded && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 bg-neutral-950 text-neutral-400 z-10 pointer-events-none">
-            <div className="w-4 h-4 rounded-full border-2 border-neutral-700 border-t-white animate-spin" />
-            <span className="text-[10px] font-mono">{cleanDomain}</span>
-          </div>
-        )}
-
-        {shouldMountIframe && (
-          <iframe
-            key={reloadKey}
-            src={project.liveUrl}
-            title={`${project.title} live interface preview`}
-            sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
-            loading="lazy"
-            onLoad={() => setIframeLoaded(true)}
-            style={
-              interactive
-                ? { width: '100%', height: '100%', border: 0 }
-                : {
-                    width: '1280px',
-                    height: '800px',
-                    border: 0,
-                    transform: `scale(${scale})`,
-                    transformOrigin: 'top left',
-                    pointerEvents: 'none'
-                  }
-            }
-            className={`bg-white block transition-opacity duration-300 ${
-              iframeLoaded ? 'opacity-100' : 'opacity-0'
-            }`}
-          />
-        )}
-
-        {/* Subtle bottom bar in scaled mode to expand full-size */}
-        {!interactive && (
-          <div
-            onClick={() => onSelectLive(project.id)}
-            className="absolute inset-0 z-20 cursor-pointer flex items-end justify-between p-2.5 bg-gradient-to-t from-black/70 via-transparent to-transparent"
-          >
-            <span className="text-[10px] font-mono text-emerald-300 bg-black/65 px-2 py-0.5 rounded flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-              {health?.status === 'online' && health.latencyMs
-                ? `Live · ${health.latencyMs}ms`
-                : 'Live Interface'}
-            </span>
-            <span className="text-[10px] font-medium text-white bg-black/65 group-hover:bg-white group-hover:text-neutral-950 px-2 py-0.5 rounded transition-colors">
-              Expand
+        {!hasExhaustedProviders ? (
+          <>
+            {!imageLoaded && (
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 bg-slate-950 text-slate-400 z-10 pointer-events-none">
+                <div className="w-4 h-4 rounded-full border-2 border-slate-700 border-t-sky-400 animate-spin" />
+                <span className="text-[10px] font-mono">{cleanDomain}</span>
+              </div>
+            )}
+            <img
+              key={`${reloadKey}-${providerIndex}`}
+              src={currentScreenshotUrl}
+              alt={`${project.title} preview`}
+              loading="lazy"
+              decoding="async"
+              onLoad={() => setImageLoaded(true)}
+              onError={() => {
+                setImageLoaded(false);
+                setProviderIndex((prev) => prev + 1);
+              }}
+              className={`w-full h-full object-cover object-top group-hover:scale-105 transition-all duration-300 ${
+                imageLoaded ? 'opacity-100' : 'opacity-0'
+              }`}
+            />
+          </>
+        ) : (
+          <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-slate-900 via-slate-950 to-sky-950/60">
+            <Globe className="w-6 h-6 text-sky-300 mb-2" />
+            <span className="text-xs font-display font-bold text-white">{project.title}</span>
+            <span className="text-[10px] font-mono text-slate-400 truncate max-w-full mt-0.5">
+              {cleanDomain}
             </span>
           </div>
         )}
+
+        {/* Bottom Glass Overlay */}
+        <div className="absolute inset-0 z-20 flex items-end justify-between p-2.5 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent">
+          <span className="text-[10px] font-mono text-emerald-300 bg-slate-950/70 backdrop-blur-sm px-2.5 py-0.5 rounded-full border border-white/10 flex items-center gap-1">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+            {health?.status === 'online' && health.latencyMs
+              ? `Preview · ${health.latencyMs}ms`
+              : 'Link Preview'}
+          </span>
+          <span className="text-[10px] font-semibold text-white bg-slate-950/70 backdrop-blur-sm border border-white/15 group-hover:bg-white group-hover:text-slate-950 px-2.5 py-0.5 rounded-full transition-colors">
+            Expand
+          </span>
+        </div>
       </div>
     </div>
   );
@@ -658,7 +595,7 @@ export const BuildWorld: React.FC<BuildWorldProps> = ({ onOpenCaseStudy }) => {
             </div>
           </div>
 
-          {/* Live Interactive Website Preview Frame */}
+          {/* Static Link Snapshot Preview Frame */}
           {activeProject.liveUrl && (
             <WebsitePreview
               key={activeProject.id}
@@ -666,20 +603,20 @@ export const BuildWorld: React.FC<BuildWorldProps> = ({ onOpenCaseStudy }) => {
               title={activeProject.title}
               tagline={activeProject.tagline}
               heightClass="h-96 sm:h-[480px]"
-              allowLiveIframe={true}
+              allowLiveIframe={false}
             />
           )}
         </div>
       )}
 
-      {/* Other Projects Below — Viewport-Gated Staggered Live Interfaces */}
+      {/* Other Projects Below — Visual Link Previews */}
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-neutral-500">
-            More Projects & Live Interfaces ({otherProjectsBelow.length})
+          <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-600">
+            More Projects &amp; Previews ({otherProjectsBelow.length})
           </h3>
-          <span className="text-xs text-neutral-400">
-            Click Interact inside any card or Expand for full-size view
+          <span className="text-xs text-slate-500">
+            Click Expand on any card for a full-size preview
           </span>
         </div>
 
