@@ -61,14 +61,14 @@ export const ARWorld: React.FC<ARWorldProps> = () => {
   const activeUnlockUrl = activeLens.lensUrl || (activeLens.uuid ? `https://www.snapchat.com/unlock/?type=SNAPCODE&uuid=${activeLens.uuid}&metadata=01` : '');
 
   return (
-    <section id="ar" className="py-20 px-4 sm:px-8 max-w-7xl mx-auto">
+    <section id="ar" className="py-10 sm:py-16 px-0 sm:px-4 max-w-7xl mx-auto w-full min-w-0">
       {/* Section Header */}
-      <div className="mb-12">
+      <div className="mb-8 sm:mb-12">
         <span className="text-xs font-semibold text-neutral-500 uppercase tracking-wider block mb-2">
-          Extended Reality & Lens Studio
+          Extended Reality &amp; Lens Studio
         </span>
-        <h2 className="text-3xl sm:text-5xl font-display font-bold text-neutral-950 tracking-tight mb-4">
-          Augmented Reality & 3D Technology
+        <h2 className="text-2xl sm:text-5xl font-display font-bold text-neutral-950 tracking-tight mb-4">
+          Augmented Reality &amp; 3D Technology
         </h2>
         <p className="text-base sm:text-lg text-neutral-600 max-w-3xl leading-relaxed">
           I design interactive augmented reality lenses, student campaign experiences, campus election filters, and festival visual systems using Lens Studio. Explore, test, and scan the live lenses below.
@@ -119,7 +119,7 @@ export const ARWorld: React.FC<ARWorldProps> = () => {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-2 rounded-full bg-neutral-100 border border-neutral-200/80">
+      <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 p-2.5 sm:p-2 rounded-2xl sm:rounded-full bg-neutral-100 border border-neutral-200/80 w-full min-w-0">
         <div className="flex flex-wrap items-center gap-1">
           {categories.map((cat) => (
             <button
@@ -188,7 +188,7 @@ export const ARWorld: React.FC<ARWorldProps> = () => {
       </div>
 
       {/* MAIN AR LENS PREVIEW VIEWPORT */}
-      <div className="rounded-3xl bg-neutral-100/80 border border-neutral-200/80 p-6 sm:p-8 space-y-8">
+      <div className="rounded-3xl bg-neutral-100/80 border border-neutral-200/80 p-4 sm:p-8 space-y-6 sm:space-y-8 w-full min-w-0 overflow-hidden">
         {/* Header bar of selected lens */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-2">
           <div className="space-y-1">

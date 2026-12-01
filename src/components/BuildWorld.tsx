@@ -429,13 +429,13 @@ export const BuildWorld: React.FC<BuildWorldProps> = ({ onOpenCaseStudy }) => {
   );
 
   return (
-    <section id="build" className="py-6 space-y-10">
+    <section id="build" className="py-6 space-y-10 w-full min-w-0">
       {/* Main Featured Project Showcase Stage (Editorial Dark Card) */}
       {activeProject && (
-        <div id="live-preview-stage" className="rounded-3xl editorial-dark-card p-5 sm:p-8 space-y-6">
+        <div id="live-preview-stage" className="rounded-3xl editorial-dark-card p-4 sm:p-8 space-y-6 w-full min-w-0 overflow-hidden">
           {/* Top Switcher Bar */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="p-1 rounded-full bg-white/10 border border-white/10 flex items-center gap-1 overflow-x-auto max-w-full scrollbar-none">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 w-full min-w-0">
+            <div className="p-1.5 rounded-2xl sm:rounded-full bg-white/10 border border-white/10 flex flex-wrap sm:flex-nowrap items-center gap-1 w-full sm:w-auto sm:max-w-full sm:overflow-x-auto scrollbar-none">
               {liveProjects.map((proj) => {
                 const isSelected = proj.id === activeProject.id;
                 const health = healthMap[proj.id];
@@ -620,14 +620,14 @@ export const BuildWorld: React.FC<BuildWorldProps> = ({ onOpenCaseStudy }) => {
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 w-full min-w-0">
           {otherProjectsBelow.map((project, idx) => {
             const health = healthMap[project.id];
 
             return (
               <div
                 key={project.id}
-                className="rounded-3xl bg-neutral-100/80 border border-neutral-200/80 hover:border-neutral-300 p-4 sm:p-5 flex flex-col justify-between transition-all gap-4"
+                className="rounded-3xl bg-neutral-100/80 border border-neutral-200/80 hover:border-neutral-300 p-4 sm:p-5 flex flex-col justify-between transition-all gap-4 min-w-0 w-full overflow-hidden"
               >
                 <div className="space-y-3.5">
                   <MiniCardPreview

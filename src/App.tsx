@@ -95,7 +95,7 @@ export function App() {
           </div>
         </Suspense>
       ) : (
-        <main className="relative z-10 flex flex-col">
+        <main className="relative z-10 flex flex-col w-full min-w-0 overflow-x-hidden">
           {/* Editorial Hero Section with Enhanced Portrait */}
           <Hero
             onExploreWork={() => scrollToSection('work')}

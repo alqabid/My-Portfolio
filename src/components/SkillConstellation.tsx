@@ -66,7 +66,7 @@ export const SkillConstellation: React.FC<SkillConstellationProps> = () => {
   ];
 
   return (
-    <section id="skills" className="py-16 px-4 sm:px-8 max-w-7xl mx-auto">
+    <section id="skills" className="py-10 sm:py-16 px-0 sm:px-4 max-w-7xl mx-auto w-full min-w-0">
       {/* Section Header */}
       <div className="mb-12">
         <span className="text-xs font-semibold text-slate-600 uppercase tracking-wider block mb-2">

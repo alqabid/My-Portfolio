@@ -76,7 +76,7 @@ export const ShowcaseHub: React.FC<ShowcaseHubProps> = ({
   ];
 
   return (
-    <section id="work" className="py-16 px-4 sm:px-8 max-w-7xl mx-auto">
+    <section id="work" className="py-12 sm:py-16 px-4 sm:px-8 max-w-7xl mx-auto w-full min-w-0 overflow-hidden">
       {/* Editorial Centered Header (Zenrixa-inspired) */}
       <div className="mb-10 text-center space-y-4">
         <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-neutral-100 text-[11px] font-medium text-neutral-700">
@@ -129,7 +129,7 @@ export const ShowcaseHub: React.FC<ShowcaseHubProps> = ({
       </div>
 
       {/* Tab Content Display Area */}
-      <div>
+      <div className="w-full min-w-0">
         {activeTab === 'build' && (
           <div id="build">
             <BuildWorld

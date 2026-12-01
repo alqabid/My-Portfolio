@@ -110,15 +110,15 @@ export const DesignWorld: React.FC<DesignWorldProps> = () => {
   };
 
   return (
-    <section id="design" className="py-20 px-4 sm:px-8 max-w-7xl mx-auto">
+    <section id="design" className="py-10 sm:py-16 px-0 sm:px-4 max-w-7xl mx-auto w-full min-w-0">
       {/* Section Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+      <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12 gap-4 sm:gap-6">
         <div>
           <span className="text-xs font-semibold text-neutral-500 uppercase tracking-wider block mb-2">
             Creative Direction
           </span>
-          <h2 className="text-3xl sm:text-5xl font-display font-bold text-neutral-950 tracking-tight">
-            Brand & Visual Design
+          <h2 className="text-2xl sm:text-5xl font-display font-bold text-neutral-950 tracking-tight">
+            Brand &amp; Visual Design
           </h2>
         </div>
         <p className="text-sm sm:text-base text-neutral-600 max-w-md leading-relaxed">
@@ -127,9 +127,9 @@ export const DesignWorld: React.FC<DesignWorldProps> = () => {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="mb-10 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 p-2 rounded-full bg-neutral-100 border border-neutral-200/80">
+      <div className="mb-8 sm:mb-10 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 sm:gap-4 p-2.5 sm:p-2 rounded-2xl md:rounded-full bg-neutral-100 border border-neutral-200/80 w-full min-w-0">
         {/* Category Controls */}
-        <div className="flex items-center gap-1 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
+        <div className="flex flex-wrap sm:flex-nowrap items-center gap-1.5 sm:overflow-x-auto scrollbar-none">
           {categories.map((cat) => {
             const isSelected = selectedCategory === cat.id;
             return (
@@ -170,7 +170,7 @@ export const DesignWorld: React.FC<DesignWorldProps> = () => {
       </div>
 
       {/* Masonry Gallery Grid — Each Flyer Takes Its Exact Natural Size */}
-      <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6 mb-16">
+      <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6 mb-12 sm:mb-16 w-full min-w-0">
         {filteredDesigns.map((design) => {
           return (
             <div
