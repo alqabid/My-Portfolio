@@ -7,7 +7,7 @@ import {
   useVelocity,
   useReducedMotion
 } from 'motion/react';
-import { MapPin, Briefcase, Lock, RotateCw, ShieldCheck, Star, Sparkles } from 'lucide-react';
+import { MapPin, Briefcase, Lock, RotateCw, ShieldCheck, Star, Code2 } from 'lucide-react';
 
 interface DigitalIdBadgeProps {
   onOpenResume?: () => void;
@@ -285,7 +285,7 @@ export const DigitalIdBadge: React.FC<DigitalIdBadgeProps> = ({ onOpenResume }) 
               <span className="w-4" />
               <div className="w-4 h-4 rounded-full bg-[#D8D3E2] border border-black/15 shadow-inner" />
               <div className="w-4 h-4 rounded-md bg-neutral-950 text-white flex items-center justify-center">
-                <Sparkles className="w-2.5 h-2.5 text-sky-300" />
+                <Code2 className="w-2.5 h-2.5 text-white" />
               </div>
             </div>
 
