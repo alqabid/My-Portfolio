@@ -10,6 +10,7 @@ import {
   Globe
 } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
+import { DigitalIdBadge } from './DigitalIdBadge';
 
 interface HeroProps {
   onExploreWork: () => void;
@@ -123,42 +124,36 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onOpenContact, onOpen
             {/* Center Spacer on Desktop for Portrait */}
             <div className="hidden lg:block lg:col-span-3" />
 
-            {/* Right Column: Floating Editorial Mini-Card + Stack Strip */}
-            <div className="lg:col-span-4 flex flex-col items-stretch lg:items-end gap-5 sm:gap-8">
+            {/* Right Column: Compact 3D Interactive ID Badge + Mini Design & Code Strip */}
+            <div className="lg:col-span-4 flex flex-col items-center lg:items-end gap-4">
+              <DigitalIdBadge onClick={onOpenResume} />
+
+              {/* Compact Design & Code Pill */}
               <div
                 onClick={onExploreWork}
-                className="editorial-glass-card rounded-2xl p-2.5 flex items-center gap-3.5 lg:max-w-xs w-full cursor-pointer hover:scale-[1.02] transition-transform"
+                className="editorial-glass-card rounded-2xl px-3 py-2 flex items-center gap-2.5 w-full max-w-[264px] sm:max-w-[276px] cursor-pointer hover:scale-[1.02] transition-transform"
               >
-                <div className="w-20 sm:w-24 h-16 sm:h-20 rounded-xl bg-neutral-950 px-2.5 flex items-center justify-center shrink-0">
+                <div className="w-14 h-9 rounded-lg bg-neutral-950 px-1.5 flex items-center justify-center shrink-0">
                   <img
                     src="/logo-white.png"
                     alt="Abdul Qabid"
                     className="w-full h-auto object-contain"
                   />
                 </div>
-                <div className="flex flex-col justify-between py-0.5 pr-1 flex-1">
-                  <div>
-                    <span className="text-xs font-semibold text-neutral-950 block leading-snug">
-                      Design &amp; Code<br />to explore.
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-end gap-1.5 mt-2 sm:mt-3">
-                    <span className="w-6 h-6 rounded-full bg-neutral-900/10 flex items-center justify-center text-neutral-800 text-[10px]">
-                      +
-                    </span>
-                    <span className="w-6 h-6 rounded-full bg-neutral-950 text-white flex items-center justify-center">
-                      <ArrowUpRight className="w-3 h-3" />
-                    </span>
-                  </div>
-                </div>
+                <span className="text-[11px] font-semibold text-neutral-950 leading-tight flex-1">
+                  Design &amp; Code to explore.
+                </span>
+                <span className="w-6 h-6 rounded-full bg-neutral-950 text-white flex items-center justify-center shrink-0">
+                  <ArrowUpRight className="w-3 h-3" />
+                </span>
               </div>
 
               {/* Stack & Collaborations Strip */}
-              <div className="w-full lg:text-right space-y-1.5 sm:space-y-2">
-                <span className="text-[11px] font-medium text-neutral-500 block">
+              <div className="w-full max-w-[264px] sm:max-w-[276px] text-center lg:text-right space-y-1">
+                <span className="text-[10px] font-medium text-neutral-500 block">
                   Featured Builds &amp; Experience
                 </span>
-                <div className="flex flex-wrap lg:justify-end gap-x-3.5 sm:gap-x-4 gap-y-1.5 text-xs font-semibold text-neutral-800">
+                <div className="flex flex-wrap justify-center lg:justify-end gap-x-3 gap-y-1 text-[11px] font-semibold text-neutral-800">
                   {featuredBrands.map((brand) => (
                     <span key={brand} className="opacity-80 hover:opacity-100 transition-opacity">
                       {brand}
