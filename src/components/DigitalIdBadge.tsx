@@ -195,17 +195,27 @@ export const DigitalIdBadge: React.FC<DigitalIdBadgeProps> = ({ onOpenResume }) 
         whileDrag={{ cursor: 'grabbing', scale: 1.02 }}
         className="relative w-full cursor-grab touch-none z-30 -mt-3"
       >
-        {/* Real Photorealistic Chrome Swivel Clasp Holder hooking into punch hole */}
-        <div className="flex justify-center relative z-30 -mb-6 pointer-events-none">
+        {/* Real Photorealistic Chrome Swivel Clasp Holder — elevated in Z-space (translateZ) so 3D card tilt never clips/intersects it */}
+        <motion.div
+          style={
+            shouldReduceMotion
+              ? undefined
+              : {
+                  y: idleY,
+                  transform: 'translateZ(28px)'
+                }
+          }
+          className="flex justify-center relative z-40 -mb-6 pointer-events-none"
+        >
           <img
             src="/badge-clasp.png"
             alt=""
             draggable={false}
             className="w-7 h-auto object-contain drop-shadow-[0_6px_8px_rgba(0,0,0,0.32)]"
           />
-        </div>
+        </motion.div>
 
-        {/* 3D Tilt (X, Y, Z) + Inertia + Idle Float + Front/Back Flip Container */}
+        {/* 3D Tilt (X, Y, Z) + Inertia + Idle Float + Front/Back Flip Container (pivots around punch hole!) */}
         <motion.div
           ref={cardRef}
           onClick={() => {
@@ -222,10 +232,11 @@ export const DigitalIdBadge: React.FC<DigitalIdBadgeProps> = ({ onOpenResume }) 
                   rotateX: combinedRotateX,
                   rotateY: combinedRotateY,
                   rotateZ: combinedRotateZ,
+                  transformOrigin: '50% 16px',
                   transformStyle: 'preserve-3d'
                 }
           }
-          className="relative w-full h-[290px] sm:h-[304px]"
+          className="relative w-full h-[290px] sm:h-[304px] z-10"
         >
           {/* ==================== FRONT FACE (Creator Alert Lavender & Cobalt Collage) ==================== */}
           <div
