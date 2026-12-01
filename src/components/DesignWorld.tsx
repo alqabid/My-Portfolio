@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
 import { CursorType, DesignItem } from '../types';
+import { WebsitePreview } from './WebsitePreview';
 
 interface DesignWorldProps {
   onSetCursor?: (type: CursorType, text?: string) => void;
@@ -37,6 +38,7 @@ export const DesignWorld: React.FC<DesignWorldProps> = () => {
   // Lightbox modal state
   const [selectedDesign, setSelectedDesign] = useState<DesignItem | null>(null);
   const [zoomLevel, setZoomLevel] = useState<number>(1);
+  const [showCanvaPreview, setShowCanvaPreview] = useState<boolean>(false);
 
   // Keyboard navigation for lightbox
   useEffect(() => {
@@ -170,6 +172,76 @@ export const DesignWorld: React.FC<DesignWorldProps> = () => {
             </button>
           )}
         </div>
+      </div>
+
+      {/* Canva Templates Showcase Banner with Real Canva Logo */}
+      <div className="mb-10 rounded-3xl editorial-dark-card p-5 sm:p-7 space-y-5">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div className="flex items-center gap-4 min-w-0">
+            {/* Real Canva Circular Gradient Emblem */}
+            <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0 p-1.5">
+              <svg viewBox="0 0 64 64" className="w-full h-full" aria-label="Canva Logo" role="img">
+                <defs>
+                  <linearGradient id="canvaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#00C4CC" />
+                    <stop offset="55%" stopColor="#4F46E5" />
+                    <stop offset="100%" stopColor="#7D2AE8" />
+                  </linearGradient>
+                </defs>
+                <circle cx="32" cy="32" r="30" fill="url(#canvaGrad)" />
+                <path
+                  d="M42.8 39.2c-1.8 2.9-5.2 5.4-9.3 5.4-6.3 0-10.7-5.1-10.7-12.1 0-7.7 5.2-13.9 12.1-13.9 4.1 0 7.1 2 8.2 4.8.5 1.2-.2 2.4-1.4 2.7-1.1.3-2.2-.3-2.7-1.3-.8-1.5-2.1-2.3-4-2.3-4.3 0-7.4 4.3-7.4 9.9 0 4.9 2.6 8.3 6.5 8.3 2.7 0 4.8-1.5 6.1-3.5.7-1 2-1.3 3-.6.9.6 1.2 1.7.6 2.6z"
+                  fill="#FFFFFF"
+                />
+              </svg>
+            </div>
+
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 mb-1">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-sky-300 font-semibold">
+                  Canva Creator Templates
+                </span>
+              </div>
+              <h3 className="text-lg sm:text-xl font-display font-bold text-white leading-snug">
+                Explore &amp; Use My Canva Templates
+              </h3>
+              <p className="text-xs text-neutral-300 mt-0.5 line-clamp-2">
+                Browse ready-to-customize flyer, poster, and social design templates published directly on Canva.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => setShowCanvaPreview((prev) => !prev)}
+              className="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+            >
+              <Eye className="w-3.5 h-3.5" />
+              <span>{showCanvaPreview ? 'Hide Preview' : 'Preview Link'}</span>
+            </button>
+
+            <a
+              href="https://canva.link/albpow53rbk2wdp"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-5 py-2.5 rounded-full bg-white hover:bg-neutral-100 text-neutral-950 font-semibold text-xs flex items-center gap-1.5 transition-colors"
+            >
+              <span>Open Canva Templates</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
+        </div>
+
+        {showCanvaPreview && (
+          <WebsitePreview
+            url="https://canva.link/albpow53rbk2wdp"
+            title="Abdul Qabid — Canva Design Templates"
+            tagline="Editable flyers, posters, and brand templates on Canva"
+            heightClass="h-60 sm:h-96"
+            allowLiveIframe={false}
+          />
+        )}
       </div>
 
       {/* Masonry Gallery Grid — Each Flyer Takes Its Exact Natural Size */}
