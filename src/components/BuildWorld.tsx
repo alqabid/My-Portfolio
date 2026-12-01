@@ -314,11 +314,11 @@ MiniCardPreview.displayName = 'MiniCardPreview';
 export const BuildWorld: React.FC<BuildWorldProps> = ({ onOpenCaseStudy }) => {
   const { buildProjects: BUILD_PROJECTS } = usePortfolio();
 
-  // Ensure MedVision appears first, followed by Wonkyendi and the rest
+  // Ensure Proof2Pay appears first on the featured card, followed by MedVision and the rest
   const orderedProjects = useMemo(() => {
-    const medvision = BUILD_PROJECTS.find((p) => p.id === 'medvision');
-    const others = BUILD_PROJECTS.filter((p) => p.id !== 'medvision');
-    return medvision ? [medvision, ...others] : BUILD_PROJECTS;
+    const proof2pay = BUILD_PROJECTS.find((p) => p.id === 'proof2pay');
+    const others = BUILD_PROJECTS.filter((p) => p.id !== 'proof2pay');
+    return proof2pay ? [proof2pay, ...others] : BUILD_PROJECTS;
   }, [BUILD_PROJECTS]);
 
   const liveProjects = useMemo(
@@ -327,7 +327,7 @@ export const BuildWorld: React.FC<BuildWorldProps> = ({ onOpenCaseStudy }) => {
   );
 
   const [selectedProjectId, setSelectedProjectId] = useState<string>(
-    liveProjects[0]?.id || 'medvision'
+    liveProjects[0]?.id || 'proof2pay'
   );
   const [healthMap, setHealthMap] = useState<Record<string, HealthCheckResult>>({});
   const [isCheckingAll, setIsCheckingAll] = useState(false);

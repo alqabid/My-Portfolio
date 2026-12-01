@@ -223,15 +223,20 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
             projectsList.push(defaultWonkyendi);
           }
         }
+        const proof2payIdx = projectsList.findIndex((p) => p.id === 'proof2pay');
+        if (proof2payIdx > 0) {
+          const [proof2payItem] = projectsList.splice(proof2payIdx, 1);
+          projectsList.unshift(proof2payItem);
+        }
         const medvisionIdx = projectsList.findIndex((p) => p.id === 'medvision');
-        if (medvisionIdx > 0) {
+        if (medvisionIdx > 1) {
           const [medvisionItem] = projectsList.splice(medvisionIdx, 1);
-          projectsList.unshift(medvisionItem);
+          projectsList.splice(1, 0, medvisionItem);
         }
         const wonkyendiIdx = projectsList.findIndex((p) => p.id === 'wonkyendi');
-        if (wonkyendiIdx > 1) {
+        if (wonkyendiIdx > 2) {
           const [wonkyendiItem] = projectsList.splice(wonkyendiIdx, 1);
-          projectsList.splice(1, 0, wonkyendiItem);
+          projectsList.splice(2, 0, wonkyendiItem);
         }
 
         // Ensure skillNodes & services use Affinity instead of Adobe Photoshop
