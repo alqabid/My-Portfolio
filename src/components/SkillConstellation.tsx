@@ -46,7 +46,6 @@ export const SkillConstellation: React.FC<SkillConstellationProps> = () => {
         { name: 'Affinity', level: 'Advanced', pct: 90 },
         { name: 'Figma', level: 'Proficient', pct: 85 },
         { name: 'Visual Brand Identity', level: 'Advanced', pct: 92 },
-        { name: 'Event Flyer Design', level: 'Expert', pct: 95 },
         { name: 'High-CTR Asset Creation', level: 'Advanced', pct: 90 }
       ]
     },
