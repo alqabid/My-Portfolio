@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   Glasses,
@@ -397,13 +398,15 @@ export const ARWorld: React.FC<ARWorldProps> = () => {
         </div>
       </div>
 
-      {/* Snapcode Modal for Mobile / Fullscreen Scan */}
-      <AnimatePresence>
-        {selectedMobileSnapcode && (
-          <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
-            onClick={() => setSelectedMobileSnapcode(null)}
-          >
+      {/* Snapcode Modal for Mobile / Fullscreen Scan (portaled above fixed navbar) */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {selectedMobileSnapcode && (
+              <div
+                className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+                onClick={() => setSelectedMobileSnapcode(null)}
+              >
             <motion.div
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
@@ -459,7 +462,9 @@ export const ARWorld: React.FC<ARWorldProps> = () => {
             </motion.div>
           </div>
         )}
-      </AnimatePresence>
+      </AnimatePresence>,
+          document.body
+        )}
     </section>
   );
 };

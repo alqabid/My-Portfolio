@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   Palette,
@@ -214,23 +215,30 @@ export const DesignWorld: React.FC<DesignWorldProps> = () => {
         })}
       </div>
 
-      {/* Lightbox Modal */}
-      <AnimatePresence>
-        {selectedDesign && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-sm">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.98 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.98 }}
-              className="relative w-full max-w-5xl max-h-[92vh] bg-neutral-950 rounded-2xl overflow-hidden flex flex-col md:flex-row text-white"
-            >
-              {/* Close Button */}
-              <button
+      {/* Lightbox Modal (portaled to document.body so it sits above the fixed navbar) */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {selectedDesign && (
+              <div
+                className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-sm"
                 onClick={() => setSelectedDesign(null)}
-                className="absolute top-4 right-4 z-30 p-2 rounded-full bg-neutral-900 text-neutral-300 hover:text-white transition-colors cursor-pointer"
               >
-                <X className="w-5 h-5" />
-              </button>
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.98 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.98 }}
+                  className="relative w-full max-w-5xl max-h-[92vh] bg-neutral-950 rounded-2xl overflow-hidden flex flex-col md:flex-row text-white shadow-2xl"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  {/* Close Button */}
+                  <button
+                    onClick={() => setSelectedDesign(null)}
+                    aria-label="Close preview"
+                    className="absolute top-4 right-4 z-30 p-2 rounded-full bg-white/15 hover:bg-white/25 text-white transition-colors cursor-pointer"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
 
               {/* Prev / Next Arrows */}
               <button
@@ -305,7 +313,9 @@ export const DesignWorld: React.FC<DesignWorldProps> = () => {
             </motion.div>
           </div>
         )}
-      </AnimatePresence>
+      </AnimatePresence>,
+          document.body
+        )}
 
       {/* Horizontal Moving Canva Expertise Marquee */}
       <div className="mb-8 relative rounded-full bg-neutral-100 border border-neutral-200/80 py-3 overflow-hidden select-none">
