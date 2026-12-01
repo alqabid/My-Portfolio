@@ -187,8 +187,7 @@ export const WebsitePreview: React.FC<WebsitePreviewProps> = memo(({
         <div className="absolute inset-x-0 bottom-0 pt-14 pb-4 px-4 sm:px-5 bg-gradient-to-t from-black/85 via-black/45 to-transparent flex flex-wrap items-end justify-between gap-3">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="w-2 h-2 rounded-full bg-emerald-400" />
-              <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-300 font-bold">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-300 font-bold">
                 LINK PREVIEW
               </span>
             </div>

@@ -237,19 +237,10 @@ const MiniCardPreview: React.FC<MiniCardPreviewProps> = memo(({
           <span className="w-2 h-2 rounded-full bg-[#27C93F]" />
         </div>
 
-        <div className="flex-1 min-w-0 px-2 py-0.5 rounded-full bg-white/10 flex items-center justify-between gap-1.5">
+        <div className="flex-1 min-w-0 px-2.5 py-0.5 rounded-full bg-white/10 flex items-center justify-between gap-1.5">
           <span className="text-[10px] font-mono text-slate-200 truncate">
             {cleanDomain}
           </span>
-          <span
-            className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-              health?.status === 'online'
-                ? 'bg-emerald-400'
-                : health?.status === 'unreachable'
-                ? 'bg-amber-400'
-                : 'bg-slate-400'
-            }`}
-          />
         </div>
 
         <div className="flex items-center gap-1 shrink-0">
@@ -320,8 +311,7 @@ const MiniCardPreview: React.FC<MiniCardPreviewProps> = memo(({
 
         {/* Bottom Soft Frosted Overlay + White Pill Button */}
         <div className="absolute inset-x-0 bottom-0 z-20 pt-10 pb-3 px-3.5 bg-gradient-to-t from-black/80 via-black/40 to-transparent flex items-end justify-between gap-2">
-          <span className="text-[10px] font-mono text-emerald-300 bg-black/40 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/15 flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+          <span className="text-[10px] font-mono text-neutral-200 bg-black/40 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/15">
             {health?.status === 'online' && health.latencyMs
               ? `Preview · ${health.latencyMs}ms`
               : 'Link Preview'}
@@ -452,15 +442,6 @@ export const BuildWorld: React.FC<BuildWorldProps> = ({ onOpenCaseStudy }) => {
                         : 'text-neutral-300 hover:text-white hover:bg-white/10'
                     }`}
                   >
-                    <span
-                      className={`w-2 h-2 rounded-full shrink-0 ${
-                        health?.status === 'online'
-                          ? 'bg-emerald-500'
-                          : health?.status === 'unreachable'
-                          ? 'bg-amber-400'
-                          : 'bg-neutral-400'
-                      }`}
-                    />
                     <span>{proj.title}</span>
                     {isOngoing && (
                       <span

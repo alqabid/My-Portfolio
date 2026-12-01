@@ -168,24 +168,6 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onOpenContact, onOpen
               </div>
             </div>
           </div>
-
-          {/* Bottom Frosted Dark Status Bar */}
-          <div className="relative z-20 mt-6 lg:mt-auto editorial-frosted-bar rounded-2xl sm:rounded-full px-4 sm:px-5 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-neutral-200">
-            <span className="flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
-              <span className="truncate">Software Engineer @ Juni Ghana</span>
-            </span>
-            <span className="hidden sm:inline text-neutral-300">
-              · Based in Accra, Ghana
-            </span>
-            <button
-              type="button"
-              onClick={onExploreWork}
-              className="hover:text-white transition-colors cursor-pointer font-medium shrink-0"
-            >
-              · Scroll Down
-            </button>
-          </div>
         </div>
       </section>
 
