@@ -21,7 +21,7 @@ import {
   EXPERIENCE as DEFAULT_EXPERIENCE
 } from '../data/portfolioData';
 
-const STORAGE_KEY = 'abdul_portfolio_cms_v14';
+const STORAGE_KEY = 'abdul_portfolio_cms_v15';
 const AUTH_STORAGE_KEY = 'abdul_portfolio_auth_session';
 
 const DEFAULT_ADMIN_CONFIG: AdminConfig = {
@@ -116,6 +116,7 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       // Check current or previous storage keys
       const stored =
         localStorage.getItem(STORAGE_KEY) ||
+        localStorage.getItem('abdul_portfolio_cms_v14') ||
         localStorage.getItem('abdul_portfolio_cms_v13') ||
         localStorage.getItem('abdul_portfolio_cms_v12') ||
         localStorage.getItem('abdul_portfolio_cms_v11') ||
@@ -245,10 +246,18 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
           )
         }));
 
+        // Merge DEFAULT_DESIGN_ITEMS so newly added portfolio designs always appear even with cached localStorage
+        const storedDesigns: DesignItem[] = Array.isArray(parsed.designItems) ? parsed.designItems : [];
+        const storedDesignIds = new Set(storedDesigns.map((d) => d.id));
+        const mergedDesigns: DesignItem[] = [
+          ...storedDesigns,
+          ...DEFAULT_DESIGN_ITEMS.filter((d) => !storedDesignIds.has(d.id))
+        ];
+
         return {
           personalInfo: pInfo,
           buildProjects: projectsList,
-          designItems: parsed.designItems || DEFAULT_DESIGN_ITEMS,
+          designItems: mergedDesigns.length > 0 ? mergedDesigns : DEFAULT_DESIGN_ITEMS,
           arLenses: parsed.arLenses || DEFAULT_AR_LENSES,
           skillNodes: skillsList,
           services: servicesList,
