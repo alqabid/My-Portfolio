@@ -124,16 +124,16 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onOpenContact, onOpen
             {/* Center Spacer on Desktop for Portrait */}
             <div className="hidden lg:block lg:col-span-3" />
 
-            {/* Right Column: Compact 3D Interactive ID Badge + Mini Design & Code Strip */}
-            <div className="lg:col-span-4 flex flex-col items-center lg:items-end gap-4">
-              <DigitalIdBadge onClick={onOpenResume} />
+            {/* Right Column: Compact Hanging Elastic 3D ID Badge + Mini Design & Code Strip */}
+            <div className="lg:col-span-4 flex flex-col items-center lg:items-end gap-3 -mt-2 lg:-mt-8">
+              <DigitalIdBadge onOpenResume={onOpenResume} />
 
               {/* Compact Design & Code Pill */}
               <div
                 onClick={onExploreWork}
-                className="editorial-glass-card rounded-2xl px-3 py-2 flex items-center gap-2.5 w-full max-w-[264px] sm:max-w-[276px] cursor-pointer hover:scale-[1.02] transition-transform"
+                className="editorial-glass-card rounded-2xl px-3 py-2 flex items-center gap-2.5 w-full max-w-[230px] cursor-pointer hover:scale-[1.02] transition-transform"
               >
-                <div className="w-14 h-9 rounded-lg bg-neutral-950 px-1.5 flex items-center justify-center shrink-0">
+                <div className="w-12 h-8 rounded-lg bg-neutral-950 px-1.5 flex items-center justify-center shrink-0">
                   <img
                     src="/logo-white.png"
                     alt="Abdul Qabid"
@@ -149,11 +149,11 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onOpenContact, onOpen
               </div>
 
               {/* Stack & Collaborations Strip */}
-              <div className="w-full max-w-[264px] sm:max-w-[276px] text-center lg:text-right space-y-1">
+              <div className="w-full max-w-[230px] text-center lg:text-right space-y-1">
                 <span className="text-[10px] font-medium text-neutral-500 block">
                   Featured Builds &amp; Experience
                 </span>
-                <div className="flex flex-wrap justify-center lg:justify-end gap-x-3 gap-y-1 text-[11px] font-semibold text-neutral-800">
+                <div className="flex flex-wrap justify-center lg:justify-end gap-x-2.5 gap-y-1 text-[10px] font-semibold text-neutral-800">
                   {featuredBrands.map((brand) => (
                     <span key={brand} className="opacity-80 hover:opacity-100 transition-opacity">
                       {brand}
