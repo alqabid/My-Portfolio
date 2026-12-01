@@ -36,9 +36,18 @@ export const DigitalIdBadge: React.FC<DigitalIdBadgeProps> = ({ onOpenResume }) 
   const pointerTiltY = useTransform(smoothMouseX, [-0.5, 0.5], [-12, 12]);
   const dragSwingZ = useTransform(dragX, [-120, 120], [14, -14]);
 
-  // Dynamic lanyard strap angle & stretch following dragX / dragY
-  const strapRotate = useTransform(dragX, [-140, 140], [26, -26]);
-  const strapScaleY = useTransform(dragY, [-60, 120], [0.75, 1.85]);
+  // Anchor point sits 180px above the clasp ring (under the fixed top Navbar)
+  const ANCHOR_HEIGHT = 180;
+  const strapRotate = useTransform([dragX, dragY], ([dx, dy]) => {
+    const x = Number(dx);
+    const y = Number(dy) + ANCHOR_HEIGHT;
+    return `${-Math.atan2(x, Math.max(40, y)) * (180 / Math.PI)}deg`;
+  });
+  const strapHeight = useTransform([dragX, dragY], ([dx, dy]) => {
+    const x = Number(dx);
+    const y = Number(dy) + ANCHOR_HEIGHT;
+    return Math.hypot(x, Math.max(40, y)) + 14; // +14px tucks cleanly into the top of the chrome ring
+  });
 
   // Cursor-tracked glare
   const glareX = useTransform(smoothMouseX, [-0.5, 0.5], [10, 90]);
@@ -72,20 +81,24 @@ export const DigitalIdBadge: React.FC<DigitalIdBadgeProps> = ({ onOpenResume }) 
       className="relative flex flex-col items-center select-none w-[204px] sm:w-[216px]"
       style={{ perspective: 1100 }}
     >
-      {/* Top Anchor Lanyard Strap (stretches & pivots elastically with drag) */}
-      <div className="relative h-7 w-full flex justify-center items-start pointer-events-none z-20">
+      {/* Continuous Top Lanyard Strap extending from under the Navbar straight into the Chrome Ring */}
+      <div className="relative h-4 w-full flex justify-center items-start pointer-events-none z-20">
         <motion.div
           style={
             shouldReduceMotion
-              ? undefined
+              ? { height: ANCHOR_HEIGHT + 14 }
               : {
                   rotate: strapRotate,
-                  scaleY: strapScaleY,
+                  height: strapHeight,
                   transformOrigin: 'top center'
                 }
           }
-          className="w-4 h-8 bg-gradient-to-b from-neutral-800 to-neutral-950 rounded-b-sm shadow-sm flex items-center justify-center border-x border-white/15"
-        />
+          className="absolute -top-[180px] w-4 bg-gradient-to-b from-neutral-900 via-neutral-900 to-neutral-950 rounded-b-sm shadow-sm flex items-end justify-center pb-3 border-x border-white/15"
+        >
+          <span className="text-[5.5px] font-mono font-bold tracking-widest text-white/70 uppercase -rotate-90 whitespace-nowrap">
+            ABDUL QABID
+          </span>
+        </motion.div>
       </div>
 
       {/* Draggable Elastic Badge + Real Chrome Swivel Clasp Holder */}
@@ -109,7 +122,7 @@ export const DigitalIdBadge: React.FC<DigitalIdBadgeProps> = ({ onOpenResume }) 
               }
         }
         whileDrag={{ cursor: 'grabbing', scale: 1.02 }}
-        className="relative w-full cursor-grab touch-none z-30 -mt-2"
+        className="relative w-full cursor-grab touch-none z-30 -mt-3"
       >
         {/* Real Photorealistic Chrome Swivel Clasp Holder hooking into punch hole */}
         <div className="flex justify-center relative z-30 -mb-6 pointer-events-none">
