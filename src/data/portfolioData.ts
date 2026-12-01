@@ -284,7 +284,288 @@ export const BUILD_PROJECTS: Project[] = [
   }
 ];
 
-export const DESIGN_ITEMS: DesignItem[] = [];
+export const DESIGN_ITEMS: DesignItem[] = [
+  {
+    id: 'design-proof2pay-office',
+    title: 'Proof2Pay — Step Into Any Office',
+    category: 'posters',
+    clientOrProject: 'Proof2Pay',
+    tools: ['Affinity', 'Canva'],
+    imageUrl: '/design/design-01.jpg',
+    tags: ['poster', 'campaign', 'fintech', 'proof2pay'],
+    description: 'High-impact promotional poster for Proof2Pay highlighting verified online work experience.'
+  },
+  {
+    id: 'design-jupay-transfer',
+    title: 'Jupay — Send Money to Ghana & Beyond',
+    category: 'flyers',
+    clientOrProject: 'Jupay Money Transfer',
+    tools: ['Affinity', 'Canva'],
+    imageUrl: '/design/design-25.jpg',
+    tags: ['flyer', 'fintech', 'jupay', 'marketing'],
+    description: 'FinTech promotional flyer for Jupay cross-border mobile wallet and bank transfers.'
+  },
+  {
+    id: 'design-junipay-dev',
+    title: 'Junipay — Developer Incentive Programme',
+    category: 'flyers',
+    clientOrProject: 'Junipay',
+    tools: ['Affinity', 'Figma'],
+    imageUrl: '/design/design-26.jpg',
+    tags: ['flyer', 'fintech', 'junipay', 'developer'],
+    description: 'Editorial product flyer showcasing Junipay API integration rewards for developers.'
+  },
+  {
+    id: 'design-dc-laptops',
+    title: 'DC Laptops — Campus Laptop Plug',
+    category: 'flyers',
+    clientOrProject: 'DC Laptops',
+    tools: ['Affinity', 'Canva'],
+    imageUrl: '/design/design-29.jpg',
+    tags: ['flyer', 'tech', 'ecommerce', 'promo'],
+    description: 'Promotional product flyer with QR code and campus locations for DC Laptops.'
+  },
+  {
+    id: 'design-usag-ahmed-1',
+    title: 'Ahmed Dawud Mohammed — USAG General Secretary',
+    category: 'flyers',
+    clientOrProject: 'USAG Hopeful ’26',
+    tools: ['Affinity', 'Photoshop'],
+    imageUrl: '/design/design-05.jpg',
+    tags: ['flyer', 'campaign', 'editorial', 'usag'],
+    description: 'Monochrome and amber editorial campaign flyer for USAG General Secretary candidate.'
+  },
+  {
+    id: 'design-usag-ahmed-2',
+    title: 'Ahmed Dawud Mohammed #2 — USAG Campaign',
+    category: 'flyers',
+    clientOrProject: 'USAG Hopeful ’26',
+    tools: ['Affinity', 'Photoshop'],
+    imageUrl: '/design/design-07.jpg',
+    tags: ['flyer', 'campaign', 'ballot', 'usag'],
+    description: 'Ballot #2 campaign flyer featuring bold typography and high-contrast monochrome portrait.'
+  },
+  {
+    id: 'design-fatawu-asiya-flyer',
+    title: 'Fatawu Weds Asiya — FA Forever 2026',
+    category: 'flyers',
+    clientOrProject: 'FA Forever 2026',
+    tools: ['Affinity', 'Canva'],
+    imageUrl: '/design/design-06.jpg',
+    tags: ['flyer', 'wedding', 'event', '3d-type'],
+    description: 'Celebratory wedding flyer with custom 3D glossy lettering and Arabic calligraphy.'
+  },
+  {
+    id: 'design-yugogoo-showcase',
+    title: 'Yugogoo — App Icon & Wordmark Showcase',
+    category: 'branding',
+    clientOrProject: 'Yugogoo Platform',
+    tools: ['Affinity', 'Figma'],
+    imageUrl: '/design/design-08.jpg',
+    tags: ['logo', 'branding', 'app-icon', 'yugogoo'],
+    description: 'Complete brand identity showcase featuring the Yugogoo wordmark and iOS app icon mockup.'
+  },
+  {
+    id: 'design-yugogoo-mark-light',
+    title: 'Yugogoo — Location Pin Mark (Light)',
+    category: 'branding',
+    clientOrProject: 'Yugogoo Platform',
+    tools: ['Affinity'],
+    imageUrl: '/design/design-09.jpg',
+    tags: ['logo', 'mark', 'branding', 'yugogoo'],
+    description: 'Minimalist monochrome location-pin icon mark for Yugogoo on light surface.'
+  },
+  {
+    id: 'design-yugogoo-mark-dark',
+    title: 'Yugogoo — Location Pin Mark (Dark)',
+    category: 'branding',
+    clientOrProject: 'Yugogoo Platform',
+    tools: ['Affinity'],
+    imageUrl: '/design/design-10.jpg',
+    tags: ['logo', 'mark', 'branding', 'yugogoo'],
+    description: 'Inverted high-contrast location-pin icon mark for dark UI surfaces.'
+  },
+  {
+    id: 'design-yugogoo-wordmark',
+    title: 'Yugogoo — Primary Wordmark Logo',
+    category: 'branding',
+    clientOrProject: 'Yugogoo Platform',
+    tools: ['Affinity'],
+    imageUrl: '/design/design-11.jpg',
+    tags: ['logo', 'wordmark', 'branding', 'yugogoo'],
+    description: 'Custom geometric infinity-loop wordmark paired with the Yugogoo pin symbol.'
+  },
+  {
+    id: 'design-junipay-logo',
+    title: 'Junipay — FinTech Brand Wordmark',
+    category: 'branding',
+    clientOrProject: 'Junipay',
+    tools: ['Affinity', 'Figma'],
+    imageUrl: '/design/design-13.jpg',
+    tags: ['logo', 'wordmark', 'branding', 'fintech'],
+    description: 'Clean dual-tone FinTech logotype designed for Junipay.'
+  },
+  {
+    id: 'design-save-icon',
+    title: 'Save — App Icon Mark',
+    category: 'branding',
+    clientOrProject: 'Save App',
+    tools: ['Affinity', 'Figma'],
+    imageUrl: '/design/design-27.jpg',
+    tags: ['logo', 'app-icon', 'branding', 'fintech'],
+    description: 'Minimalist emerald-green squircle app icon mark for Save.'
+  },
+  {
+    id: 'design-save-wordmark',
+    title: 'Save — Brand Wordmark Logo',
+    category: 'branding',
+    clientOrProject: 'Save App',
+    tools: ['Affinity', 'Figma'],
+    imageUrl: '/design/design-28.jpg',
+    tags: ['logo', 'wordmark', 'branding', 'fintech'],
+    description: 'Full horizontal brand lockup combining the Save squircle mark and bold wordmark.'
+  },
+  {
+    id: 'design-proof2pay-slide-1',
+    title: 'Proof2Pay — Social Story Slide 1',
+    category: 'social',
+    clientOrProject: 'Proof2Pay',
+    tools: ['Canva', 'Affinity'],
+    imageUrl: '/design/design-02.jpg',
+    tags: ['social', 'carousel', 'storytelling', 'proof2pay'],
+    description: 'Illustrated social carousel opener addressing the entry-level experience barrier.'
+  },
+  {
+    id: 'design-proof2pay-slide-2',
+    title: 'Proof2Pay — Social Story Slide 2',
+    category: 'social',
+    clientOrProject: 'Proof2Pay',
+    tools: ['Canva', 'Affinity'],
+    imageUrl: '/design/design-03.jpg',
+    tags: ['social', 'carousel', 'storytelling', 'proof2pay'],
+    description: 'Carousel middle frame highlighting online earning and verified CV growth.'
+  },
+  {
+    id: 'design-proof2pay-slide-3',
+    title: 'Proof2Pay — Social Story Slide 3',
+    category: 'social',
+    clientOrProject: 'Proof2Pay',
+    tools: ['Canva', 'Affinity'],
+    imageUrl: '/design/design-04.jpg',
+    tags: ['social', 'carousel', 'cta', 'proof2pay'],
+    description: 'Carousel closing call-to-action card driving traffic to proof2pay.vercel.app.'
+  },
+  {
+    id: 'design-ar-calabash',
+    title: 'Calabash Color Festival 2025 — AR Frame',
+    category: 'ar-frames',
+    clientOrProject: 'Calabash Color Festival',
+    tools: ['Lens Studio', 'Affinity'],
+    imageUrl: '/design/design-14.jpg',
+    tags: ['ar', 'frame', 'festival', 'snapchat'],
+    description: 'Vibrant 3D festival AR overlay frame created for Calabash Color Festival 2025.'
+  },
+  {
+    id: 'design-ar-revival',
+    title: 'Revival (Kweku Smoke) — AR Frame',
+    category: 'ar-frames',
+    clientOrProject: 'Kweku Smoke Concert',
+    tools: ['Lens Studio', 'Affinity'],
+    imageUrl: '/design/design-15.jpg',
+    tags: ['ar', 'frame', 'concert', 'snapchat'],
+    description: 'Custom chrome typography AR concert frame for Revival 2025.'
+  },
+  {
+    id: 'design-ar-zaama',
+    title: 'Black Sherif Zaama Disco — AR Frame',
+    category: 'ar-frames',
+    clientOrProject: 'Zaama Disco Concert',
+    tools: ['Lens Studio', 'Affinity'],
+    imageUrl: '/design/design-16.jpg',
+    tags: ['ar', 'frame', 'concert', 'snapchat'],
+    description: 'Fiery concert AR overlay designed for Zaama Disco 2025.'
+  },
+  {
+    id: 'design-ar-hajia-zaliya',
+    title: 'Hajia Zaliya Musah — Evandy JCR AR Frame',
+    category: 'ar-frames',
+    clientOrProject: 'Evandy JCR Hopeful ’26',
+    tools: ['Lens Studio', 'Canva'],
+    imageUrl: '/design/design-17.jpg',
+    tags: ['ar', 'frame', 'campaign', 'snapchat'],
+    description: 'Interactive Snapchat campaign frame for Evandy JCR President candidate.'
+  },
+  {
+    id: 'design-ar-play-zone',
+    title: 'Play Zone (UMaT Geomatic) — AR Frame',
+    category: 'ar-frames',
+    clientOrProject: 'UMaT GESA',
+    tools: ['Lens Studio', 'Canva'],
+    imageUrl: '/design/design-18.jpg',
+    tags: ['ar', 'frame', 'event', 'umat'],
+    description: 'Event AR lens frame built for UMaT Geomatic Engineering Students Association.'
+  },
+  {
+    id: 'design-ar-hangout-rave',
+    title: 'Hangout Rave Summer Edition — AR Frame',
+    category: 'ar-frames',
+    clientOrProject: 'J Billionz',
+    tools: ['Lens Studio', 'Affinity'],
+    imageUrl: '/design/design-19.jpg',
+    tags: ['ar', 'frame', 'party', 'snapchat'],
+    description: 'Summer nightlife AR overlay frame featuring disco ball graphics and event details.'
+  },
+  {
+    id: 'design-ar-kenneth-nugs',
+    title: 'Adu Yeboah Kenneth — Local NUGS AR Frame',
+    category: 'ar-frames',
+    clientOrProject: 'LNUGS-UMaT Essikado',
+    tools: ['Lens Studio', 'Canva'],
+    imageUrl: '/design/design-20.jpg',
+    tags: ['ar', 'frame', 'campaign', 'nugs'],
+    description: 'Campus election AR lens overlay for Local NUGS President candidate.'
+  },
+  {
+    id: 'design-ar-ubuntu-src',
+    title: 'Ubuntu SRC Week ’26 (UMaT) — AR Frame',
+    category: 'ar-frames',
+    clientOrProject: 'SRC-UMaT',
+    tools: ['Lens Studio', 'Affinity'],
+    imageUrl: '/design/design-21.jpg',
+    tags: ['ar', 'frame', 'festival', 'umat'],
+    description: 'Official SRC Week ’26 Ubuntu themed AR lens overlay for UMaT.'
+  },
+  {
+    id: 'design-ar-kanita-tein',
+    title: 'Kanita Asaana #3 — TEIN President AR Frame',
+    category: 'ar-frames',
+    clientOrProject: 'TEIN UMaT',
+    tools: ['Lens Studio', 'Canva'],
+    imageUrl: '/design/design-22.jpg',
+    tags: ['ar', 'frame', 'campaign', 'snapchat'],
+    description: 'Campaign #3 Snapchat AR lens overlay for TEIN President.'
+  },
+  {
+    id: 'design-ar-medad-src',
+    title: 'Medad Kwame Aidoo #4 — UMaT SRC AR Frame',
+    category: 'ar-frames',
+    clientOrProject: 'SRC UMaT ’26',
+    tools: ['Lens Studio', 'Affinity'],
+    imageUrl: '/design/design-23.jpg',
+    tags: ['ar', 'frame', 'campaign', 'src'],
+    description: 'SRC President & Vice President #4 Snapchat AR lens frame.'
+  },
+  {
+    id: 'design-ar-fa-forever',
+    title: 'Fatawu & Asiya 2026 — Wedding AR Frame',
+    category: 'ar-frames',
+    clientOrProject: 'FA Forever 2026',
+    tools: ['Lens Studio', 'Affinity'],
+    imageUrl: '/design/design-24.jpg',
+    tags: ['ar', 'frame', 'wedding', 'snapchat'],
+    description: 'Custom wedding celebration AR photo frame with 3D hearts and calligraphy.'
+  }
+];
 
 
 export const AR_LENSES: ARLens[] = [

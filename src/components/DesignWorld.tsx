@@ -64,10 +64,10 @@ export const DesignWorld: React.FC<DesignWorldProps> = () => {
   const categories = useMemo(() => [
     { id: 'all', label: 'All Work' },
     { id: 'flyers', label: 'Flyers & Events' },
-    { id: 'posters', label: 'Posters & Art' },
-    { id: 'thumbnails', label: 'Thumbnails' },
-    { id: 'branding', label: 'Brand Identity' },
-    { id: 'social', label: 'Social Content' }
+    { id: 'branding', label: 'Logos & Branding' },
+    { id: 'posters', label: 'Posters' },
+    { id: 'social', label: 'Social Content' },
+    { id: 'ar-frames', label: 'AR Lens Frames' }
   ], []);
 
   const filteredDesigns = useMemo(() => {
@@ -77,12 +77,12 @@ export const DesignWorld: React.FC<DesignWorldProps> = () => {
         matchesCategory = item.category === 'flyers' || item.tags.some(t => t.toLowerCase().includes('flyer'));
       } else if (selectedCategory === 'posters') {
         matchesCategory = item.category === 'posters' || item.tags.some(t => t.toLowerCase().includes('poster'));
-      } else if (selectedCategory === 'thumbnails') {
-        matchesCategory = item.category === 'thumbnails' || item.tags.some(t => t.toLowerCase().includes('thumbnail'));
       } else if (selectedCategory === 'branding') {
-        matchesCategory = item.category === 'branding' || item.category === 'marketing';
+        matchesCategory = item.category === 'branding' || item.category === 'marketing' || item.tags.some(t => t.toLowerCase().includes('logo'));
       } else if (selectedCategory === 'social') {
         matchesCategory = item.category === 'social' || item.category === 'ui';
+      } else if (selectedCategory === 'ar-frames') {
+        matchesCategory = item.category === 'ar-frames' || item.tags.some(t => t.toLowerCase().includes('ar'));
       }
 
       const query = searchQuery.toLowerCase().trim();
