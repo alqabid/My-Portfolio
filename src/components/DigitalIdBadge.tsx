@@ -36,17 +36,19 @@ export const DigitalIdBadge: React.FC<DigitalIdBadgeProps> = ({ onOpenResume }) 
   const pointerTiltY = useTransform(smoothMouseX, [-0.5, 0.5], [-12, 12]);
   const dragSwingZ = useTransform(dragX, [-120, 120], [14, -14]);
 
-  // Anchor point sits 180px above the clasp ring (under the fixed top Navbar)
+  // Anchor point sits 180px above the chrome ring's top center (under the fixed top Navbar)
+  // Because the badge pivots from its top chrome ring (transformOrigin: '50% 6px'),
+  // the ring attachment point stays strictly at (dragX, dragY + 6) at all times!
   const ANCHOR_HEIGHT = 180;
   const strapRotate = useTransform([dragX, dragY], ([dx, dy]) => {
     const x = Number(dx);
-    const y = Number(dy) + ANCHOR_HEIGHT;
+    const y = Number(dy) + ANCHOR_HEIGHT + 8;
     return `${-Math.atan2(x, Math.max(40, y)) * (180 / Math.PI)}deg`;
   });
   const strapHeight = useTransform([dragX, dragY], ([dx, dy]) => {
     const x = Number(dx);
-    const y = Number(dy) + ANCHOR_HEIGHT;
-    return Math.hypot(x, Math.max(40, y)) + 14; // +14px tucks cleanly into the top of the chrome ring
+    const y = Number(dy) + ANCHOR_HEIGHT + 8;
+    return Math.hypot(x, Math.max(40, y)) + 6; // +6px loops cleanly into the top of the chrome ring
   });
 
   // Cursor-tracked glare
@@ -93,15 +95,15 @@ export const DigitalIdBadge: React.FC<DigitalIdBadgeProps> = ({ onOpenResume }) 
                   transformOrigin: 'top center'
                 }
           }
-          className="absolute -top-[180px] w-4 bg-gradient-to-b from-neutral-900 via-neutral-900 to-neutral-950 rounded-b-sm shadow-sm flex items-end justify-center pb-3 border-x border-white/15"
+          className="absolute -top-[180px] w-4 bg-gradient-to-b from-neutral-900 via-neutral-900 to-neutral-950 rounded-b-full shadow-sm flex items-end justify-center pb-12 border-x border-white/15"
         >
-          <span className="text-[5.5px] font-mono font-bold tracking-widest text-white/70 uppercase -rotate-90 whitespace-nowrap">
+          <span className="text-[5.5px] font-mono font-bold tracking-widest text-white/75 uppercase -rotate-90 whitespace-nowrap">
             ABDUL QABID
           </span>
         </motion.div>
       </div>
 
-      {/* Draggable Elastic Badge + Real Chrome Swivel Clasp Holder */}
+      {/* Draggable Elastic Badge + Real Chrome Swivel Clasp Holder (pivots from top ring!) */}
       <motion.div
         drag={!shouldReduceMotion}
         dragSnapToOrigin
@@ -118,6 +120,7 @@ export const DigitalIdBadge: React.FC<DigitalIdBadgeProps> = ({ onOpenResume }) 
                 x: dragX,
                 y: dragY,
                 rotateZ: dragSwingZ,
+                transformOrigin: '50% 6px',
                 transformStyle: 'preserve-3d'
               }
         }
