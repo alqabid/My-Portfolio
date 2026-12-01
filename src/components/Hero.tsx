@@ -129,8 +129,12 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onOpenContact, onOpen
                 onClick={onExploreWork}
                 className="editorial-glass-card rounded-2xl p-2.5 flex items-center gap-3.5 lg:max-w-xs w-full cursor-pointer hover:scale-[1.02] transition-transform"
               >
-                <div className="w-20 sm:w-24 h-16 sm:h-20 rounded-xl bg-neutral-950 text-white flex items-center justify-center font-display font-extrabold text-base sm:text-lg tracking-tight shrink-0">
-                  AQ<sup className="text-[9px] ml-0.5">®</sup>
+                <div className="w-20 sm:w-24 h-16 sm:h-20 rounded-xl bg-neutral-950 px-2.5 flex items-center justify-center shrink-0">
+                  <img
+                    src="/logo-white.png"
+                    alt="Abdul Qabid"
+                    className="w-full h-auto object-contain"
+                  />
                 </div>
                 <div className="flex flex-col justify-between py-0.5 pr-1 flex-1">
                   <div>

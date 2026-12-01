@@ -58,14 +58,13 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <header className="print:hidden fixed top-0 left-0 right-0 z-40 px-4 sm:px-8 py-3 sm:py-4 bg-white/80 backdrop-blur-md border-b border-neutral-200/60">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-        {/* Left: Minimal Editorial Brand Mark */}
-        <a href="#hero" className="flex items-center gap-2.5 text-left shrink-0 group">
-          <div className="w-7 h-7 rounded-full bg-neutral-950 text-white flex items-center justify-center font-display font-bold text-[11px] tracking-wider">
-            AQ
-          </div>
-          <span className="font-display font-bold text-sm tracking-tight text-neutral-950">
-            {personalInfo.name?.split(' ')[0] || 'Abdul-Qabid'}
-          </span>
+        {/* Left: Transparent Wordmark Logo */}
+        <a href="#hero" className="flex items-center text-left shrink-0 group">
+          <img
+            src="/logo.png"
+            alt={personalInfo.name || 'Abdul Qabid'}
+            className="h-5 sm:h-6 w-auto object-contain transition-opacity group-hover:opacity-80"
+          />
         </a>
 
         {/* Center: Clean Editorial Text Links */}
