@@ -6,7 +6,7 @@ import {
   useTransform,
   useReducedMotion
 } from 'motion/react';
-import { RotateCw, ShieldCheck } from 'lucide-react';
+import { MapPin, Briefcase, Lock, RotateCw, ShieldCheck, Star, Sparkles } from 'lucide-react';
 
 interface DigitalIdBadgeProps {
   onOpenResume?: () => void;
@@ -40,13 +40,13 @@ export const DigitalIdBadge: React.FC<DigitalIdBadgeProps> = ({ onOpenResume }) 
   const strapRotate = useTransform(dragX, [-140, 140], [26, -26]);
   const strapScaleY = useTransform(dragY, [-60, 120], [0.75, 1.85]);
 
-  // Cursor-tracked diagonal glare
+  // Cursor-tracked glare
   const glareX = useTransform(smoothMouseX, [-0.5, 0.5], [10, 90]);
   const glareY = useTransform(smoothMouseY, [-0.5, 0.5], [10, 90]);
   const glareBackground = useTransform(
     [glareX, glareY],
     ([gx, gy]) =>
-      `radial-gradient(circle 140px at ${gx}% ${gy}%, rgba(255,255,255,0.28), rgba(186,230,253,0.10) 45%, transparent 75%)`
+      `radial-gradient(circle 150px at ${gx}% ${gy}%, rgba(255,255,255,0.42), rgba(255,255,255,0.12) 45%, transparent 75%)`
   );
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -69,11 +69,11 @@ export const DigitalIdBadge: React.FC<DigitalIdBadgeProps> = ({ onOpenResume }) 
       initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.92, y: -10 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className="relative flex flex-col items-center select-none w-[196px] sm:w-[208px]"
+      className="relative flex flex-col items-center select-none w-[204px] sm:w-[216px]"
       style={{ perspective: 1100 }}
     >
       {/* Top Anchor Lanyard Strap (stretches & pivots elastically with drag) */}
-      <div className="relative h-9 w-full flex justify-center items-start pointer-events-none z-20">
+      <div className="relative h-7 w-full flex justify-center items-start pointer-events-none z-20">
         <motion.div
           style={
             shouldReduceMotion
@@ -84,15 +84,11 @@ export const DigitalIdBadge: React.FC<DigitalIdBadgeProps> = ({ onOpenResume }) 
                   transformOrigin: 'top center'
                 }
           }
-          className="w-5 h-10 bg-gradient-to-b from-[#4B6B82] to-[#3B576C] rounded-b-sm shadow-sm flex items-center justify-center overflow-hidden border-x border-white/20"
-        >
-          <span className="text-[5.5px] font-mono font-bold tracking-widest text-neutral-950/80 uppercase -rotate-90 whitespace-nowrap">
-            ABDUL QABID
-          </span>
-        </motion.div>
+          className="w-4 h-8 bg-gradient-to-b from-neutral-800 to-neutral-950 rounded-b-sm shadow-sm flex items-center justify-center border-x border-white/15"
+        />
       </div>
 
-      {/* Draggable Elastic Badge + Metallic Clasp */}
+      {/* Draggable Elastic Badge + Real Chrome Swivel Clasp Holder */}
       <motion.div
         drag={!shouldReduceMotion}
         dragSnapToOrigin
@@ -115,39 +111,14 @@ export const DigitalIdBadge: React.FC<DigitalIdBadgeProps> = ({ onOpenResume }) 
         whileDrag={{ cursor: 'grabbing', scale: 1.02 }}
         className="relative w-full cursor-grab touch-none z-30 -mt-2"
       >
-        {/* Metallic Swivel Clasp Holder */}
-        <div className="flex justify-center relative z-30 -mb-3 pointer-events-none">
-          <svg
-            width="28"
-            height="32"
-            viewBox="0 0 28 32"
-            fill="none"
-            className="drop-shadow-[0_3px_4px_rgba(0,0,0,0.35)]"
-            aria-hidden="true"
-          >
-            {/* D-Ring */}
-            <rect
-              x="5"
-              y="2"
-              width="18"
-              height="9"
-              rx="4"
-              stroke="#9CA3AF"
-              strokeWidth="2.4"
-              fill="none"
-            />
-            {/* Swivel Barrel */}
-            <rect x="10.5" y="10" width="7" height="4" rx="1.5" fill="#6B7280" />
-            {/* Hook Clasp */}
-            <path
-              d="M12.5 14 H15.5 V24 C15.5 26.8 11.5 27.5 11.5 24.5"
-              stroke="#D1D5DB"
-              strokeWidth="2.6"
-              strokeLinecap="round"
-              fill="none"
-            />
-            <circle cx="14" cy="17.5" r="1.4" fill="#4B5563" />
-          </svg>
+        {/* Real Photorealistic Chrome Swivel Clasp Holder hooking into punch hole */}
+        <div className="flex justify-center relative z-30 -mb-6 pointer-events-none">
+          <img
+            src="/badge-clasp.png"
+            alt=""
+            draggable={false}
+            className="w-7 h-auto object-contain drop-shadow-[0_6px_8px_rgba(0,0,0,0.32)]"
+          />
         </div>
 
         {/* 3D Tilt + Front/Back Flip Container */}
@@ -170,85 +141,156 @@ export const DigitalIdBadge: React.FC<DigitalIdBadgeProps> = ({ onOpenResume }) 
                   transformStyle: 'preserve-3d'
                 }
           }
-          className="relative w-full h-[268px] sm:h-[280px]"
+          className="relative w-full h-[290px] sm:h-[304px]"
         >
-          {/* ==================== FRONT FACE (BadgeFolio Style) ==================== */}
+          {/* ==================== FRONT FACE (Creator Alert Lavender & Cobalt Collage) ==================== */}
           <div
             style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
-            className="absolute inset-0 rounded-[18px] bg-gradient-to-br from-[#5B7B91]/90 via-[#446175]/95 to-[#2D4252] text-white border border-white/30 shadow-[0_22px_45px_-14px_rgba(15,23,42,0.45),inset_0_1px_1px_rgba(255,255,255,0.45)] overflow-hidden flex flex-col justify-between p-3.5"
+            className="absolute inset-0 rounded-[18px] bg-[#ECE7F4] text-neutral-950 border border-black/10 shadow-[0_24px_50px_-14px_rgba(15,23,42,0.32),inset_0_1px_0_rgba(255,255,255,0.85)] overflow-hidden flex flex-col justify-between p-3.5"
           >
-            {/* Diagonal Glass Sheen */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-10 -left-10 w-48 h-48 bg-gradient-to-br from-white/30 via-white/5 to-transparent rotate-12 blur-md"
-            />
-
-            {/* Cursor-tracked Glare */}
+            {/* Cursor-tracked Subtle Glare */}
             {!shouldReduceMotion && (
               <motion.div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 z-20"
+                className="pointer-events-none absolute inset-0 z-30"
                 style={{
                   background: glareBackground,
-                  opacity: isHovered ? 1 : 0.2
+                  opacity: isHovered ? 0.9 : 0.15
                 }}
               />
             )}
 
-            {/* Slot Hole */}
-            <div className="flex justify-center pt-0.5 relative z-10">
-              <div className="w-3.5 h-3.5 rounded-full bg-neutral-900/35 border border-white/25 shadow-inner" />
+            {/* Decorative Corner Accents */}
+            <svg
+              width="34"
+              height="18"
+              viewBox="0 0 34 18"
+              fill="none"
+              className="absolute top-2.5 left-3 pointer-events-none opacity-85"
+              aria-hidden="true"
+            >
+              <path
+                d="M2 14 C7 3, 12 16, 19 6 C23 1, 27 12, 32 7"
+                stroke="#EA7846"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              />
+            </svg>
+            <div
+              aria-hidden="true"
+              className="absolute -top-3 right-6 w-7 h-7 rounded-full bg-[#C68B6B]/85 pointer-events-none"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute -bottom-3 -right-2 w-10 h-7 rounded-full bg-[#9E7CD8]/85 pointer-events-none"
+            />
+
+            {/* Top Punch Hole + Mini Brand Mark */}
+            <div className="relative z-10 flex items-center justify-between pt-0.5">
+              <span className="w-4" />
+              <div className="w-4 h-4 rounded-full bg-[#D8D3E2] border border-black/15 shadow-inner" />
+              <div className="w-4 h-4 rounded-md bg-neutral-950 text-white flex items-center justify-center">
+                <Sparkles className="w-2.5 h-2.5 text-sky-300" />
+              </div>
             </div>
 
-            {/* Bold Stacked Name Overlapping Portrait */}
-            <div className="relative z-10 -mt-1">
-              <div className="leading-[0.88] tracking-tight font-display font-extrabold">
-                <span className="block text-[20px] text-neutral-950">ABDUL</span>
-                <span className="block text-[20px] text-white/95">QABID</span>
-              </div>
-
-              {/* Monochrome Portrait Inset */}
-              <div className="mt-1.5 rounded-xl overflow-hidden bg-neutral-900/40 border border-white/20 h-[126px] sm:h-[134px] shadow-inner">
-                <img
-                  src="/abdul-badge.jpg"
-                  alt="Abdul Qabid Siaka"
-                  className="w-full h-full object-cover object-top"
-                  draggable={false}
-                />
-              </div>
-            </div>
-
-            {/* Bottom ID & Barcode Strip */}
-            <div className="relative z-10 flex items-end justify-between gap-2 pt-1">
-              <div className="space-y-1">
-                <span className="text-[8px] font-mono font-semibold text-neutral-950/80 block leading-none">
-                  ID: 0090
+            {/* Bold Stacked Header ("Creator / Builder" + Pink Badge) */}
+            <div className="relative z-10 mt-1">
+              <div className="leading-[0.95] font-display font-extrabold tracking-tight text-[19px] text-neutral-950">
+                <span className="block">Creator</span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span>Builder</span>
+                  <span className="inline-flex items-center justify-center px-1.5 py-0.5 rounded-md bg-[#E663A8] text-white text-[9px] font-mono -rotate-3 shadow-sm">
+                    DEV
+                  </span>
                 </span>
-                {/* Crisp Vector Barcode */}
-                <svg width="78" height="16" viewBox="0 0 78 16" className="fill-neutral-950" aria-hidden="true">
-                  <rect x="0" y="0" width="2" height="16" />
-                  <rect x="4" y="0" width="1" height="16" />
-                  <rect x="7" y="0" width="3" height="16" />
-                  <rect x="12" y="0" width="1" height="16" />
-                  <rect x="15" y="0" width="2" height="16" />
-                  <rect x="19" y="0" width="1" height="16" />
-                  <rect x="22" y="0" width="3" height="16" />
-                  <rect x="27" y="0" width="2" height="16" />
-                  <rect x="31" y="0" width="1" height="16" />
-                  <rect x="34" y="0" width="2" height="16" />
-                  <rect x="38" y="0" width="1" height="16" />
-                  <rect x="41" y="0" width="3" height="16" />
-                  <rect x="46" y="0" width="1" height="16" />
-                  <rect x="49" y="0" width="2" height="16" />
-                  <rect x="54" y="0" width="4" height="16" />
-                  <rect x="61" y="0" width="3" height="16" />
-                  <rect x="67" y="0" width="4" height="16" />
-                </svg>
+              </div>
+            </div>
+
+            {/* Cobalt-Blue Torn-Paper Collage Frame + Monochrome Portrait */}
+            <div className="relative z-10 my-1.5 h-[120px] sm:h-[128px] w-full flex items-end justify-center overflow-hidden rounded-xl bg-[#1D74E8] shadow-inner">
+              {/* Subtle Torn Paper Top/Bottom Edges */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-2 bg-[#ECE7F4]"
+                style={{
+                  clipPath:
+                    'polygon(0 0, 100% 0, 100% 55%, 92% 90%, 84% 40%, 75% 85%, 64% 35%, 54% 85%, 44% 30%, 35% 90%, 24% 40%, 14% 80%, 5% 35%, 0 70%)'
+                }}
+              />
+              <img
+                src="/abdul-portrait.png"
+                alt="Abdul Qabid Siaka"
+                draggable={false}
+                className="relative z-10 h-[116px] sm:h-[124px] w-auto object-contain object-bottom"
+              />
+              {/* Playful Pink Swirl Accent */}
+              <svg
+                width="68"
+                height="26"
+                viewBox="0 0 68 26"
+                fill="none"
+                className="absolute bottom-1 right-1 z-20 pointer-events-none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4 20 C22 26, 54 18, 42 8 C35 2, 18 10, 32 16 C45 22, 60 12, 65 4"
+                  stroke="#EB89C5"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                />
+              </svg>
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 h-2 bg-[#ECE7F4] z-20"
+                style={{
+                  clipPath:
+                    'polygon(0 100%, 100% 100%, 100% 45%, 90% 15%, 80% 65%, 70% 20%, 58% 70%, 48% 15%, 36% 65%, 24% 20%, 12% 70%, 0 30%)'
+                }}
+              />
+            </div>
+
+            {/* Mini Stat Pills + View Resume Pill */}
+            <div className="relative z-10 flex items-center justify-between gap-1">
+              <div className="flex items-center gap-1">
+                <span className="px-1.5 py-0.5 rounded bg-[#E7BED6]/80 text-[8.5px] font-semibold text-neutral-900">
+                  850K+ AR
+                </span>
+                <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-[#EBC6AF]/85 text-[8.5px] font-semibold text-neutral-900">
+                  <Star className="w-2.5 h-2.5 fill-neutral-900" />
+                  <span>8+ Apps</span>
+                </span>
               </div>
 
-              <div className="text-right text-[8px] font-mono font-semibold text-neutral-950/85 leading-tight">
-                <span className="block">DEV &amp;</span>
-                <span className="block">DSGN.</span>
+              {onOpenResume && (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onOpenResume();
+                  }}
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white/90 hover:bg-white border border-black/10 text-[8px] font-semibold text-neutral-900 shadow-xs cursor-pointer"
+                >
+                  <Lock className="w-2 h-2" />
+                  <span>view resume</span>
+                </button>
+              )}
+            </div>
+
+            {/* Name & Location Footer */}
+            <div className="relative z-10 pt-1">
+              <h3 className="font-display font-bold text-[13px] text-neutral-950 leading-tight">
+                Abdul Qabid Siaka
+              </h3>
+              <div className="mt-0.5 flex items-center gap-2 text-[8.5px] text-neutral-700 font-medium">
+                <span className="inline-flex items-center gap-0.5 truncate">
+                  <MapPin className="w-2.5 h-2.5 text-neutral-900 shrink-0" />
+                  Accra, Ghana
+                </span>
+                <span className="inline-flex items-center gap-0.5 truncate">
+                  <Briefcase className="w-2.5 h-2.5 text-neutral-900 shrink-0" />
+                  Software &amp; Design
+                </span>
               </div>
             </div>
           </div>
@@ -260,12 +302,12 @@ export const DigitalIdBadge: React.FC<DigitalIdBadgeProps> = ({ onOpenResume }) 
               WebkitBackfaceVisibility: 'hidden',
               transform: 'rotateY(180deg)'
             }}
-            className="absolute inset-0 rounded-[18px] bg-[#0B0C10] text-white border border-white/20 shadow-[0_22px_45px_-14px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.2)] overflow-hidden flex flex-col justify-between p-3.5"
+            className="absolute inset-0 rounded-[18px] bg-[#0B0C10] text-white border border-white/20 shadow-[0_24px_50px_-14px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.2)] overflow-hidden flex flex-col justify-between p-3.5"
           >
-            {/* Top Slot + Wordmark */}
+            {/* Top Punch Hole + Wordmark */}
             <div className="space-y-2">
               <div className="flex justify-center pt-0.5">
-                <div className="w-3.5 h-3.5 rounded-full bg-neutral-900 border border-white/20" />
+                <div className="w-4 h-4 rounded-full bg-neutral-900 border border-white/20" />
               </div>
 
               <div className="flex items-center justify-between gap-2">
@@ -282,7 +324,7 @@ export const DigitalIdBadge: React.FC<DigitalIdBadgeProps> = ({ onOpenResume }) 
             </div>
 
             {/* Middle Details */}
-            <div className="space-y-2">
+            <div className="space-y-2.5">
               <div>
                 <h4 className="font-display font-bold text-xs text-white leading-tight">
                   Abdul Qabid Siaka
@@ -293,7 +335,7 @@ export const DigitalIdBadge: React.FC<DigitalIdBadgeProps> = ({ onOpenResume }) 
               </div>
 
               <div className="flex flex-wrap gap-1">
-                {['React', 'TS', 'Python AI', 'AR'].map((tag) => (
+                {['React', 'TypeScript', 'Python AI', 'Lens AR'].map((tag) => (
                   <span
                     key={tag}
                     className="px-1.5 py-0.5 rounded-full bg-white/10 border border-white/10 text-[8px] font-mono text-neutral-200"
@@ -320,7 +362,7 @@ export const DigitalIdBadge: React.FC<DigitalIdBadgeProps> = ({ onOpenResume }) 
             {/* Bottom QR + Flip Hint */}
             <div className="pt-2 border-t border-white/10 flex items-center justify-between gap-2">
               <div className="space-y-0.5">
-                <span className="text-[8px] font-mono text-neutral-500 block">ACCRA · GH</span>
+                <span className="text-[8px] font-mono text-neutral-500 block">ID: AQ-2026</span>
                 <span className="text-[8px] font-mono text-neutral-300 inline-flex items-center gap-1">
                   <RotateCw className="w-2.5 h-2.5" />
                   <span>Tap to flip</span>
