@@ -1007,6 +1007,19 @@ Interested in building scalable digital products and using technology, creativit
   },
   softwareProjects: [
     {
+      title: 'PROOF2PAY – WORK-TO-VERIFIED-EXPERIENCE PLATFORM',
+      role: 'Founder & Full-Stack Engineer (Startup)',
+      subtitle: 'Startup Platform Converting Online Work into Income & Verified CV Proof',
+      liveUrl: 'https://proof2pay.vercel.app/',
+      githubUrl: 'https://github.com/alqabid/Proof2Pay',
+      highlights: [
+        'Founded and actively building Proof2Pay to bridge the entry-level experience barrier by turning completed online tasks into verified proof of work.',
+        'Architected responsive React + TypeScript product workflows for task completion, deliverable verification, and real-income payouts.',
+        'Designed high-trust editorial UI/UX and promotional campaign collateral to drive early talent and employer adoption.'
+      ],
+      technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Product Design', 'Vercel']
+    },
+    {
       title: 'MEDVISION – AI-POWERED MEDICAL IMAGE DIAGNOSIS',
       role: 'Final-Year Project | Team Project',
       subtitle: 'Web-Based AI-Assisted Chest X-Ray & Chest CT Imaging Platform',
@@ -1049,6 +1062,17 @@ Interested in building scalable digital products and using technology, creativit
       technologies: ['React', 'TypeScript', 'Tailwind CSS', 'FastAPI', 'PostgreSQL', 'GenAI Workflows']
     },
     {
+      title: 'GRANDIOSE GLAM',
+      role: 'Frontend Developer & Visual Designer',
+      subtitle: 'Luxury Beauty & Glamour Digital E-Commerce Storefront',
+      liveUrl: 'https://grandioseglam.vercel.app/',
+      githubUrl: 'https://github.com/alqabid',
+      highlights: [
+        'Engineered a responsive luxury beauty storefront with curated product discovery, smooth motion transitions, and mobile-first checkout UX.'
+      ],
+      technologies: ['React', 'TypeScript', 'Tailwind CSS', 'UI/UX Design', 'Vercel']
+    },
+    {
       title: 'STUDENT RECORD MANAGEMENT',
       role: 'Software Developer',
       subtitle: 'Java Desktop Application (OOP Architecture)',
@@ -1078,9 +1102,9 @@ Interested in building scalable digital products and using technology, creativit
     {
       area: 'Graphic Design, Digital Branding & UI/UX',
       highlights: [
-        'Advanced Canva & Graphic Design: Execute elite-level visual communication strategies, producing striking promotional campaigns, corporate branding assets, and marketing materials. Apply deep understanding of typography, color theory, and visual hierarchy.',
+        'Advanced Canva & Affinity Design: Executed 30+ visual branding assets, event flyers, logos, and high-CTR YouTube thumbnails; published editable Canva Creator Templates (canva.link/albpow53rbk2wdp).',
         'Web Design: Bridge the gap between engineering and design, architecting intuitive, accessible, and responsive user interfaces utilizing Figma and modern CSS frameworks.',
-        'AR Content Creation: Develop engaging, interactive augmented-reality experiences and custom spatial filters utilizing Snapchat Lens Studio.'
+        'AR Content Creation: Published 17+ interactive augmented-reality lenses and spatial filters in Snapchat Lens Studio, accumulating 850,000+ views worldwide.'
       ]
     }
   ],
@@ -1197,6 +1221,18 @@ export const EXPERIENCE: ExperienceItem[] = [
     technologies: ['React', 'JavaScript', 'TypeScript', 'REST APIs', 'Frontend Engineering', 'Backend Integration', 'API Testing', 'FinTech']
   },
   {
+    period: '2025 — Present',
+    role: 'Founder & Full-Stack Engineer',
+    company: 'PROOF2PAY (STARTUP)',
+    location: 'Accra, Ghana',
+    category: 'software',
+    highlights: [
+      'Founded and engineering Proof2Pay (proof2pay.vercel.app), a startup turning verified online tasks into real income and employer-ready CV experience.',
+      'Designed and built the responsive React + TypeScript application, deliverable verification flows, and launch marketing collateral.'
+    ],
+    technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Product Design', 'Vercel']
+  },
+  {
     period: '2024 — Present',
     role: 'Co-founder & Product Lead',
     company: 'UGOGO / YUGOGOO',
@@ -1267,9 +1303,9 @@ export const EXPERIENCE: ExperienceItem[] = [
     location: 'Remote',
     category: 'design_ar',
     highlights: [
-      'Authored viral augmented reality experiences in Snapchat Lens Studio with custom 3D face tracking shaders and spatial VFX.',
+      'Authored 17+ viral augmented reality experiences in Snapchat Lens Studio (850,000+ total views) with custom 3D face tracking shaders and spatial VFX.',
       'Mastery in structuring complex prompts to command Large Language Models (LLMs) for high-fidelity code generation, system architecture design, and rapid prototyping.',
-      'Created elite-level visual communication strategies, high-converting promotional campaigns, corporate branding assets, and marketing materials in Canva & Affinity.'
+      'Created 30+ brand identities, logos, event flyers, and high-CTR YouTube thumbnails in Canva & Affinity, plus published Canva Creator Templates.'
     ],
     technologies: ['Lens Studio', 'Canva Advanced', 'Affinity', 'Figma', 'Prompt Engineering', 'GenAI']
   }

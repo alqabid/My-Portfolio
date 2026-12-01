@@ -139,6 +139,17 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         if (!hasJuni) {
           expList = [DEFAULT_EXPERIENCE[0], ...expList];
         }
+        const hasProof2PayExp = expList.some(
+          (e) => e.company && e.company.toUpperCase().includes('PROOF2PAY')
+        );
+        if (!hasProof2PayExp) {
+          const defaultP2PExp = DEFAULT_EXPERIENCE.find((e) =>
+            e.company.toUpperCase().includes('PROOF2PAY')
+          );
+          if (defaultP2PExp) {
+            expList.splice(1, 0, defaultP2PExp);
+          }
+        }
         const defaultMedvisionExp = DEFAULT_EXPERIENCE.find((e) =>
           e.company.toUpperCase().includes('MEDVISION')
         );
