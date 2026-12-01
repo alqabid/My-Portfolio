@@ -1,9 +1,10 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import {
   motion,
   useMotionValue,
   useSpring,
   useTransform,
+  useVelocity,
   useReducedMotion
 } from 'motion/react';
 import { MapPin, Briefcase, Lock, RotateCw, ShieldCheck, Star, Sparkles } from 'lucide-react';
@@ -22,19 +23,82 @@ export const DigitalIdBadge: React.FC<DigitalIdBadgeProps> = ({ onOpenResume }) 
   // Elastic drag offsets (snap back to 0,0)
   const dragX = useMotionValue(0);
   const dragY = useMotionValue(0);
+  const dragVelX = useVelocity(dragX);
 
   // Pointer tilt coordinates (-0.5 to 0.5)
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
-  const springConfig = { stiffness: 260, damping: 20, mass: 0.55 };
+  // Tuned spring physics: slight elastic delay + subtle natural overshoot on release
+  const springConfig = { stiffness: 155, damping: 14, mass: 0.78 };
   const smoothMouseX = useSpring(mouseX, springConfig);
   const smoothMouseY = useSpring(mouseY, springConfig);
 
-  // Tilt from pointer + slight swing from elastic drag
-  const pointerTiltX = useTransform(smoothMouseY, [-0.5, 0.5], [10, -10]);
-  const pointerTiltY = useTransform(smoothMouseX, [-0.5, 0.5], [-12, 12]);
-  const dragSwingZ = useTransform(dragX, [-120, 120], [14, -14]);
+  // Rotational inertia from cursor velocity (carries momentum on quick flicks / direction changes)
+  const velX = useVelocity(smoothMouseX);
+  const velY = useVelocity(smoothMouseY);
+  const inertiaConfig = { stiffness: 110, damping: 13, mass: 0.9 };
+  const smoothVelX = useSpring(velX, inertiaConfig);
+  const smoothVelY = useSpring(velY, inertiaConfig);
+
+  // Subtle idle floating & micro-sway driven by requestAnimationFrame
+  const idleY = useMotionValue(0);
+  const idleRotY = useMotionValue(0);
+  const idleRotZ = useMotionValue(0);
+
+  useEffect(() => {
+    if (shouldReduceMotion) return;
+    let rafId = 0;
+    const start = performance.now();
+
+    const tick = (now: number) => {
+      const t = (now - start) / 1000;
+      const damp = isDragging ? 0 : 1;
+      idleY.set(Math.sin(t * 1.15) * 2.4 * damp);
+      idleRotY.set(Math.cos(t * 0.7) * 1.6 * damp);
+      idleRotZ.set(Math.sin(t * 0.85) * 1.1 * damp);
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [shouldReduceMotion, isDragging, idleY, idleRotY, idleRotZ]);
+
+  // Smooth 3D flip spring (front <-> back)
+  const flipTarget = useMotionValue(0);
+  useEffect(() => {
+    flipTarget.set(isFlipped ? 180 : 0);
+  }, [isFlipped, flipTarget]);
+  const smoothFlipY = useSpring(flipTarget, { stiffness: 170, damping: 19, mass: 0.85 });
+
+  // Realistic 3D rotation across X, Y, and Z axes combining cursor tilt + velocity inertia + idle float
+  const combinedRotateX = useTransform([smoothMouseY, smoothVelY], ([my, vy]) => {
+    const base = -Number(my) * 22;
+    const momentum = Math.max(-6, Math.min(6, -Number(vy) * 1.8));
+    return base + momentum;
+  });
+
+  const combinedRotateY = useTransform(
+    [smoothMouseX, smoothVelX, smoothFlipY, idleRotY],
+    ([mx, vx, flip, iry]) => {
+      const base = Number(mx) * 26;
+      const momentum = Math.max(-7, Math.min(7, Number(vx) * 2.1));
+      return Number(flip) + base + momentum + Number(iry);
+    }
+  );
+
+  const combinedRotateZ = useTransform([smoothMouseX, smoothMouseY, smoothVelX, idleRotZ], ([mx, my, vx, irz]) => {
+    const twist = Number(mx) * Number(my) * 14 + Number(mx) * 3.5;
+    const momentum = Math.max(-5, Math.min(5, -Number(vx) * 1.5));
+    return twist + momentum + Number(irz);
+  });
+
+  // Pendulum swing on drag + velocity inertia
+  const rawDragSwing = useTransform([dragX, dragVelX], ([dx, dvx]) => {
+    const angle = -Number(dx) * 0.11 - Math.max(-10, Math.min(10, Number(dvx) * 0.012));
+    return Math.max(-22, Math.min(22, angle));
+  });
+  const dragSwingZ = useSpring(rawDragSwing, { stiffness: 190, damping: 16, mass: 0.7 });
 
   // Anchor point sits 180px above the chrome ring's top center (under the fixed top Navbar)
   // Because the badge pivots from its top chrome ring (transformOrigin: '50% 6px'),
@@ -51,13 +115,17 @@ export const DigitalIdBadge: React.FC<DigitalIdBadgeProps> = ({ onOpenResume }) 
     return Math.hypot(x, Math.max(40, y)) + 6; // +6px loops cleanly into the top of the chrome ring
   });
 
-  // Cursor-tracked glare
-  const glareX = useTransform(smoothMouseX, [-0.5, 0.5], [10, 90]);
-  const glareY = useTransform(smoothMouseY, [-0.5, 0.5], [10, 90]);
+  // Dynamic lighting & glare responding to spring-smoothed rotation
+  const glareX = useTransform([smoothMouseX, smoothVelX], ([mx, vx]) =>
+    Math.max(5, Math.min(95, 50 + Number(mx) * 80 + Number(vx) * 6))
+  );
+  const glareY = useTransform([smoothMouseY, smoothVelY], ([my, vy]) =>
+    Math.max(5, Math.min(95, 50 + Number(my) * 80 + Number(vy) * 6))
+  );
   const glareBackground = useTransform(
     [glareX, glareY],
     ([gx, gy]) =>
-      `radial-gradient(circle 150px at ${gx}% ${gy}%, rgba(255,255,255,0.42), rgba(255,255,255,0.12) 45%, transparent 75%)`
+      `radial-gradient(circle 160px at ${gx}% ${gy}%, rgba(255,255,255,0.44), rgba(255,255,255,0.14) 42%, transparent 76%)`
   );
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -137,7 +205,7 @@ export const DigitalIdBadge: React.FC<DigitalIdBadgeProps> = ({ onOpenResume }) 
           />
         </div>
 
-        {/* 3D Tilt + Front/Back Flip Container */}
+        {/* 3D Tilt (X, Y, Z) + Inertia + Idle Float + Front/Back Flip Container */}
         <motion.div
           ref={cardRef}
           onClick={() => {
@@ -146,14 +214,14 @@ export const DigitalIdBadge: React.FC<DigitalIdBadgeProps> = ({ onOpenResume }) 
           onPointerEnter={() => setIsHovered(true)}
           onPointerMove={handlePointerMove}
           onPointerLeave={handlePointerLeave}
-          animate={{ rotateY: isFlipped ? 180 : 0 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           style={
             shouldReduceMotion
               ? { transformStyle: 'preserve-3d' }
               : {
-                  rotateX: pointerTiltX,
-                  rotateY: isFlipped ? 180 : pointerTiltY,
+                  y: idleY,
+                  rotateX: combinedRotateX,
+                  rotateY: combinedRotateY,
+                  rotateZ: combinedRotateZ,
                   transformStyle: 'preserve-3d'
                 }
           }
