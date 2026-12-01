@@ -76,26 +76,25 @@ export const ShowcaseHub: React.FC<ShowcaseHubProps> = ({
   ];
 
   return (
-    <section id="work" className="py-12 px-4 sm:px-8 max-w-7xl mx-auto">
-      {/* Hub Navigation Bar (Zero borders, clean solid surfaces) */}
-      <div className="mb-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-          <div>
-            <span className="text-xs font-semibold text-neutral-500 uppercase tracking-wider block mb-1">
-              Interactive Portfolio Showcase
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-display font-bold text-neutral-950 tracking-tight">
-              Selected Works & Disciplines
-            </h2>
-          </div>
-          <p className="text-xs sm:text-sm text-neutral-500 max-w-sm">
-            Toggle between software engineering, graphic design, and augmented reality lenses.
-          </p>
+    <section id="work" className="py-16 px-4 sm:px-8 max-w-7xl mx-auto">
+      {/* Editorial Centered Header (Zenrixa-inspired) */}
+      <div className="mb-10 text-center space-y-4">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-neutral-100 text-[11px] font-medium text-neutral-700">
+          <span className="w-1.5 h-1.5 rounded-full bg-neutral-950" />
+          <span>Portfolio</span>
         </div>
 
-        {/* 3D Liquid Glass Capsule Tab Bar (Reference-inspired) */}
-        <div className="flex justify-start sm:justify-center">
-          <div className="liquid-glass-pill p-1.5 rounded-full flex items-center gap-1 overflow-x-auto max-w-full scrollbar-none">
+        <h2 className="text-3xl sm:text-5xl font-display font-bold text-neutral-950 tracking-tight">
+          Explore My Works
+        </h2>
+
+        <p className="text-xs sm:text-sm text-neutral-500 max-w-md mx-auto">
+          Switch between software engineering, graphic design, augmented reality lenses, and technical stack.
+        </p>
+
+        {/* Clean Editorial Pill Tabs */}
+        <div className="flex justify-center pt-2">
+          <div className="p-1.5 rounded-full bg-neutral-100 border border-neutral-200/80 flex items-center gap-1 overflow-x-auto max-w-full scrollbar-none">
             {tabs.map((tab) => {
               const Icon = tab.icon;
               const isActive = activeTab === tab.id;
@@ -105,19 +104,19 @@ export const ShowcaseHub: React.FC<ShowcaseHubProps> = ({
                   key={tab.id}
                   id={`tab-${tab.id}`}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`relative z-10 px-4 sm:px-5 py-2.5 rounded-full text-xs font-semibold flex items-center gap-2 transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
+                  className={`px-4 sm:px-5 py-2 rounded-full text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                     isActive
-                      ? 'liquid-glass-pill-active text-white'
-                      : 'text-slate-700 hover:text-slate-950 hover:bg-white/40'
+                      ? 'bg-neutral-950 text-white shadow-sm'
+                      : 'text-neutral-600 hover:text-neutral-950 hover:bg-white/70'
                   }`}
                 >
-                  <Icon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-slate-600'}`} />
+                  <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-white' : 'text-neutral-500'}`} />
                   <span>{tab.label}</span>
                   <span
                     className={`text-[10px] px-2 py-0.5 rounded-full font-mono ${
                       isActive
-                        ? 'bg-white/15 text-white border border-white/20'
-                        : 'bg-white/60 text-slate-700'
+                        ? 'bg-white/15 text-neutral-200'
+                        : 'bg-white text-neutral-500'
                     }`}
                   >
                     {tab.tag}

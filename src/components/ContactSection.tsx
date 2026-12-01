@@ -54,7 +54,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
   return (
     <section id="contact" className="py-20 px-4 sm:px-8 max-w-7xl mx-auto">
-      <div className="rounded-3xl liquid-glass-dark text-white p-8 sm:p-12 relative overflow-hidden">
+      <div className="rounded-3xl editorial-dark-card text-white p-8 sm:p-12 relative overflow-hidden">
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left Column: Direct Links & Narrative */}
           <div className="lg:col-span-6 space-y-6">
@@ -233,7 +233,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
                 <button
                   type="submit"
-                  className="w-full py-3 rounded-full liquid-btn-glass text-slate-950 font-semibold text-xs flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-3 rounded-full bg-white hover:bg-neutral-200 text-neutral-950 font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>Transmit Inquiry</span>

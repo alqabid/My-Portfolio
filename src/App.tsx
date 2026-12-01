@@ -5,7 +5,6 @@ import { ShowcaseHub, ShowcaseTabType } from './components/ShowcaseHub';
 import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
-import { InteractiveStickman } from './components/InteractiveStickman';
 import { usePortfolio } from './context/PortfolioContext';
 import { Project } from './types';
 
@@ -69,15 +68,7 @@ export function App() {
   }, [isRecruiterMode]);
 
   return (
-    <div className="relative min-h-screen liquid-canvas-bg text-slate-900 antialiased selection:bg-slate-900 selection:text-white overflow-x-hidden">
-      {/* Ambient 3D Depth Orbs for Liquid Glass Refraction */}
-      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden print:hidden" aria-hidden="true">
-        <div className="absolute -top-24 -left-20 w-[440px] h-[440px] rounded-full bg-sky-300/35 blur-3xl animate-float" />
-        <div className="absolute top-[18%] -right-24 w-[420px] h-[420px] rounded-full bg-emerald-300/30 blur-3xl animate-pulse-glow" />
-        <div className="absolute top-[52%] left-[8%] w-[360px] h-[360px] rounded-full bg-indigo-300/25 blur-3xl animate-pulse-glow" />
-        <div className="absolute bottom-[-8%] right-[14%] w-[460px] h-[460px] rounded-full bg-cyan-300/30 blur-3xl animate-float" />
-      </div>
-
+    <div className="relative min-h-screen bg-white text-neutral-950 antialiased selection:bg-neutral-950 selection:text-white overflow-x-hidden">
       {/* Global Navigation Bar */}
       <Navbar
         isRecruiterMode={isRecruiterMode}
@@ -93,9 +84,9 @@ export function App() {
         <Suspense
           fallback={
             <div className="relative z-10 min-h-screen pt-28 px-4 sm:px-8 max-w-4xl mx-auto space-y-6 animate-pulse">
-              <div className="h-14 rounded-2xl liquid-glass-card" />
-              <div className="h-64 rounded-2xl liquid-glass-card" />
-              <div className="h-64 rounded-2xl liquid-glass-card" />
+              <div className="h-14 rounded-2xl bg-neutral-100" />
+              <div className="h-64 rounded-2xl bg-neutral-50" />
+              <div className="h-64 rounded-2xl bg-neutral-50" />
             </div>
           }
         >
@@ -105,7 +96,7 @@ export function App() {
         </Suspense>
       ) : (
         <main className="relative z-10 flex flex-col">
-          {/* Hero Section with Interactive Abdul Stickman Stage Avatar */}
+          {/* Editorial Hero Section with Enhanced Portrait */}
           <Hero
             onExploreWork={() => scrollToSection('work')}
             onOpenContact={() => scrollToSection('contact')}
@@ -131,15 +122,6 @@ export function App() {
 
       {/* Global Footer (Print-hidden, stealth admin login) */}
       <Footer />
-
-      {/* Floating Interactive Stickman Companion (Abdul Characterized) */}
-      {!isRecruiterMode && (
-        <InteractiveStickman
-          variant="floating"
-          onOpenResume={() => setIsRecruiterMode(true)}
-          onNavigateSection={scrollToSection}
-        />
-      )}
 
       {/* Full Case Study Modal (Only loaded when opened) */}
       {selectedCaseStudy && (

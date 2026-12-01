@@ -81,25 +81,25 @@ export const SkillConstellation: React.FC<SkillConstellationProps> = () => {
         </p>
       </div>
 
-      {/* Categories Grid (3D Liquid Glass Cards with Visual Skill Bars) */}
+      {/* Categories Grid (Editorial Studio Cards) */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {skillCategories.map((category) => {
           const Icon = category.icon;
           return (
             <div
               key={category.title}
-              className="rounded-3xl liquid-glass-card liquid-glass-card-hover p-6 sm:p-8 flex flex-col justify-between"
+              className="rounded-3xl bg-neutral-100/80 border border-neutral-200/80 p-6 sm:p-8 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center gap-3.5 mb-5">
-                  <div className="w-11 h-11 rounded-2xl liquid-btn-dark text-white flex items-center justify-center shrink-0">
+                  <div className="w-11 h-11 rounded-2xl bg-neutral-950 text-white flex items-center justify-center shrink-0">
                     <Icon className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-xl font-display font-bold text-slate-950">
+                    <h3 className="text-xl font-display font-bold text-neutral-950">
                       {category.title}
                     </h3>
-                    <p className="text-xs text-slate-600">
+                    <p className="text-xs text-neutral-500">
                       {category.description}
                     </p>
                   </div>
@@ -110,17 +110,17 @@ export const SkillConstellation: React.FC<SkillConstellationProps> = () => {
                   {category.skills.map((skill) => (
                     <div
                       key={skill.name}
-                      className="p-3 rounded-2xl liquid-glass-subcard flex flex-col gap-2"
+                      className="p-3 rounded-2xl bg-white border border-neutral-200/70 flex flex-col gap-2"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-semibold text-slate-900 truncate">
+                        <span className="text-xs font-semibold text-neutral-950 truncate">
                           {skill.name}
                         </span>
-                        <span className="text-[10px] font-medium text-slate-500 shrink-0">
+                        <span className="text-[10px] font-medium text-neutral-500 shrink-0">
                           {skill.level}
                         </span>
                       </div>
-                      <div className="h-1.5 w-full rounded-full bg-slate-900/10 overflow-hidden">
+                      <div className="h-1.5 w-full rounded-full bg-neutral-100 overflow-hidden">
                         <div
                           className={`h-full rounded-full bg-gradient-to-r ${category.accent}`}
                           style={{ width: `${skill.pct}%` }}

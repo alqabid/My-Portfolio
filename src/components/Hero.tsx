@@ -1,16 +1,15 @@
 import React from 'react';
 import {
-  ArrowDownRight,
   ArrowRight,
-  MapPin,
-  Sparkles,
-  Rocket,
-  Glasses,
-  Cpu,
-  Briefcase
+  ArrowUpRight,
+  Github,
+  Linkedin,
+  Mail,
+  MessageSquare,
+  Star,
+  Globe
 } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
-import { InteractiveStickman } from './InteractiveStickman';
 
 interface HeroProps {
   onExploreWork: () => void;
@@ -21,128 +20,259 @@ interface HeroProps {
 export const Hero: React.FC<HeroProps> = ({ onExploreWork, onOpenContact, onOpenResume }) => {
   const { personalInfo: PERSONAL_INFO, buildProjects } = usePortfolio();
 
-  const quickStats = [
-    {
-      icon: Rocket,
-      value: `${buildProjects.length}+ Live`,
-      label: 'Shipped Apps',
-      tint: 'text-sky-600 bg-sky-500/15'
-    },
-    {
-      icon: Glasses,
-      value: '850K+',
-      label: 'AR Lens Views',
-      tint: 'text-emerald-600 bg-emerald-500/15'
-    },
-    {
-      icon: Cpu,
-      value: 'MedVision AI',
-      label: 'X-Ray & CT Grad-CAM',
-      tint: 'text-indigo-600 bg-indigo-500/15'
-    },
-    {
-      icon: Briefcase,
-      value: 'Juni Ghana',
-      label: 'FinTech Engineering',
-      tint: 'text-amber-600 bg-amber-500/15'
-    }
-  ];
+  const featuredBrands = ['Juni Ghana', 'MedVision AI', 'Wonkyendi', 'UGOGO', 'Yugogoo', 'Lens Studio'];
 
   return (
-    <section
-      id="hero"
-      className="relative min-h-[88vh] pt-28 pb-12 px-4 sm:px-8 max-w-7xl mx-auto flex flex-col justify-center"
-    >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        {/* Left Column: Punchy typography + 3D Liquid Glass Controls & Impact Cards */}
-        <div className="lg:col-span-7 flex flex-col items-start text-left">
-          {/* 3D Liquid Glass Status Capsule */}
-          <div className="liquid-glass-pill px-4 py-2 rounded-full flex flex-wrap items-center gap-2 text-xs font-medium text-slate-700 mb-6">
-            <span className="flex items-center gap-1.5 text-slate-900 font-semibold">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <MapPin className="w-3.5 h-3.5 text-slate-600" />
-              Accra, Ghana
+    <>
+      {/* ZENRIXA-INSPIRED STUDIO EDITORIAL HERO */}
+      <section
+        id="hero"
+        className="relative editorial-hero-bg pt-24 sm:pt-28 pb-6 px-4 sm:px-8 overflow-hidden"
+      >
+        <div className="max-w-7xl mx-auto relative min-h-[560px] lg:min-h-[640px] flex flex-col justify-between">
+          {/* Giant Subtle Background Watermark Typography */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute inset-x-0 bottom-12 sm:bottom-14 flex justify-center overflow-hidden z-0"
+          >
+            <span className="font-display font-extrabold text-[20vw] sm:text-[15vw] lg:text-[180px] leading-none tracking-tighter text-white/75 uppercase whitespace-nowrap">
+              QABID
             </span>
-            <span aria-hidden="true" className="text-slate-400">·</span>
-            <span>
-              Software Engineer at <strong className="text-slate-950 font-semibold">Juni Ghana Limited</strong>
-            </span>
-            <span aria-hidden="true" className="text-slate-400">·</span>
-            <span className="text-emerald-700 font-semibold">Available for Projects</span>
           </div>
 
-          {/* Strong Concise Headline */}
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-extrabold text-slate-950 tracking-tight leading-[1.06] mb-5">
-            Hi, I'm {PERSONAL_INFO.name?.split(' ')[0] || 'Abdul'}.<br />
-            <span className="bg-gradient-to-r from-slate-950 via-sky-800 to-emerald-700 bg-clip-text text-transparent">
-              I craft intelligent apps
-            </span>{' '}
-            &amp; creative digital products.
-          </h1>
-
-          {/* Crisp, Direct Intro */}
-          <p className="text-base sm:text-lg text-slate-700 leading-relaxed max-w-xl mb-8">
-            Computer Science &amp; Engineering graduate specializing in React, TypeScript, Python AI, and immersive UI/UX. Currently engineering FinTech solutions at Juni Ghana Limited.
-          </p>
-
-          {/* 3D Liquid Glass Action Buttons */}
-          <div className="flex flex-wrap items-center gap-3 mb-9">
-            <button
-              onClick={onExploreWork}
-              className="px-6 py-3.5 rounded-full liquid-btn-dark text-white font-semibold text-sm flex items-center gap-2 cursor-pointer"
-            >
-              <span>Explore My Work</span>
-              <ArrowDownRight className="w-4 h-4" />
-            </button>
-
-            <button
-              onClick={onOpenResume}
-              className="px-5 py-3.5 rounded-full liquid-btn-glass text-slate-900 font-semibold text-sm flex items-center gap-2 cursor-pointer"
-            >
-              <Sparkles className="w-4 h-4 text-sky-600" />
-              <span>View Resume</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-
-            <button
-              onClick={onOpenContact}
-              className="px-5 py-3.5 rounded-full liquid-btn-glass text-slate-700 hover:text-slate-950 font-semibold text-sm cursor-pointer"
-            >
-              Get in Touch
-            </button>
+          {/* Centered Enhanced Studio Portrait */}
+          <div className="pointer-events-none lg:absolute lg:inset-x-0 lg:bottom-0 flex justify-center z-10 order-2 lg:order-none mt-6 lg:mt-0">
+            <div className="relative w-72 sm:w-88 lg:w-[410px] h-[340px] sm:h-[420px] lg:h-[520px] flex items-end justify-center">
+              <img
+                src="/abdul-portrait.jpg"
+                alt={PERSONAL_INFO.name || 'Abdul-Qabid Siaka'}
+                className="w-full h-full object-cover object-top"
+                style={{
+                  maskImage:
+                    'radial-gradient(ellipse 76% 86% at 50% 45%, rgba(0,0,0,1) 62%, rgba(0,0,0,0) 98%)',
+                  WebkitMaskImage:
+                    'radial-gradient(ellipse 76% 86% at 50% 45%, rgba(0,0,0,1) 62%, rgba(0,0,0,0) 98%)'
+                }}
+              />
+            </div>
           </div>
 
-          {/* Visual Impact Snapshot Grid (4 Glass Mini-Cards) */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 w-full">
-            {quickStats.map((stat) => {
-              const Icon = stat.icon;
-              return (
-                <div
-                  key={stat.label}
-                  className="liquid-glass-card liquid-glass-card-hover rounded-2xl p-3.5 flex flex-col gap-2"
+          {/* Main 3-Zone Editorial Grid */}
+          <div className="relative z-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pt-4 lg:pt-10">
+            {/* Left Column: Headline, Rating/Impact, Pill CTAs */}
+            <div className="lg:col-span-5 space-y-5 text-left">
+              <div className="inline-flex items-center gap-2 text-xs font-medium text-neutral-600">
+                <span className="w-0.5 h-3.5 bg-neutral-900" />
+                <span>Software Engineer &amp; Creative Technologist</span>
+              </div>
+
+              <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-display font-bold text-neutral-950 tracking-tight leading-[1.04]">
+                I build from zero, delivering only what matters.
+              </h1>
+
+              {/* Impact Micro-Strip */}
+              <div className="flex items-center gap-2 text-xs text-neutral-700 font-medium">
+                <div className="flex items-center gap-0.5 text-amber-500">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-3.5 h-3.5 fill-current" />
+                  ))}
+                </div>
+                <span>{buildProjects.length}+ Shipped Apps · 850K+ AR Views</span>
+              </div>
+
+              {/* Signature Pill Buttons */}
+              <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                <button
+                  onClick={onOpenContact}
+                  className="pl-5 pr-2 py-2 rounded-full bg-neutral-950 hover:bg-neutral-800 text-white text-xs font-semibold flex items-center gap-3 transition-colors cursor-pointer"
                 >
-                  <div className={`w-8 h-8 rounded-xl flex items-center justify-center ${stat.tint}`}>
-                    <Icon className="w-4 h-4" />
-                  </div>
+                  <span>Chat With Me</span>
+                  <span className="w-6 h-6 rounded-full bg-white text-neutral-950 flex items-center justify-center">
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
+                </button>
+
+                <button
+                  onClick={onExploreWork}
+                  className="px-5 py-2.5 rounded-full bg-neutral-300/70 hover:bg-neutral-300 text-neutral-900 text-xs font-semibold transition-colors cursor-pointer"
+                >
+                  My Works
+                </button>
+              </div>
+            </div>
+
+            {/* Center Spacer on Desktop for Portrait */}
+            <div className="hidden lg:block lg:col-span-3" />
+
+            {/* Right Column: Floating Editorial Mini-Card + Stack Strip */}
+            <div className="lg:col-span-4 flex flex-col items-start lg:items-end gap-8">
+              <div
+                onClick={onExploreWork}
+                className="editorial-glass-card rounded-2xl p-2.5 flex items-center gap-3.5 max-w-xs w-full cursor-pointer hover:scale-[1.02] transition-transform"
+              >
+                <div className="w-24 h-20 rounded-xl bg-neutral-950 text-white flex items-center justify-center font-display font-extrabold text-lg tracking-tight shrink-0">
+                  AQ<sup className="text-[9px] ml-0.5">®</sup>
+                </div>
+                <div className="flex flex-col justify-between py-0.5 pr-1 flex-1">
                   <div>
-                    <span className="font-display font-bold text-sm text-slate-950 block leading-tight">
-                      {stat.value}
+                    <span className="text-xs font-semibold text-neutral-950 block leading-snug">
+                      Design &amp; Code<br />to explore.
                     </span>
-                    <span className="text-[11px] text-slate-600 block mt-0.5">
-                      {stat.label}
+                  </div>
+                  <div className="flex items-center justify-end gap-1.5 mt-3">
+                    <span className="w-6 h-6 rounded-full bg-neutral-900/10 flex items-center justify-center text-neutral-800 text-[10px]">
+                      +
+                    </span>
+                    <span className="w-6 h-6 rounded-full bg-neutral-950 text-white flex items-center justify-center">
+                      <ArrowUpRight className="w-3 h-3" />
                     </span>
                   </div>
                 </div>
-              );
-            })}
+              </div>
+
+              {/* Stack & Collaborations Strip */}
+              <div className="w-full lg:text-right space-y-2">
+                <span className="text-[11px] font-medium text-neutral-500 block">
+                  Featured Builds &amp; Experience
+                </span>
+                <div className="flex flex-wrap lg:justify-end gap-x-4 gap-y-1.5 text-xs font-semibold text-neutral-800">
+                  {featuredBrands.map((brand) => (
+                    <span key={brand} className="opacity-80 hover:opacity-100 transition-opacity">
+                      {brand}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Frosted Dark Status Bar */}
+          <div className="relative z-20 mt-8 lg:mt-auto editorial-frosted-bar rounded-full px-5 py-3 flex flex-wrap items-center justify-between gap-3 text-[11px] text-neutral-200">
+            <span className="flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+              Software Engineer @ Juni Ghana Limited
+            </span>
+            <span className="hidden sm:inline text-neutral-300">
+              · Based in Accra, Ghana
+            </span>
+            <button
+              type="button"
+              onClick={onExploreWork}
+              className="hover:text-white transition-colors cursor-pointer font-medium"
+            >
+              · Scroll Down
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* EDITORIAL ABOUT STATEMENT + 4-PILL ROW ("We Create → Future") */}
+      <section className="bg-white py-20 px-4 sm:px-8 max-w-7xl mx-auto space-y-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          {/* Left: Subtle Dotted Globe Graphic */}
+          <div className="lg:col-span-5 flex flex-col items-start gap-6">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-100 text-[11px] font-medium text-neutral-700">
+              <span className="w-1.5 h-1.5 rounded-full bg-neutral-900" />
+              <span>About Me</span>
+            </div>
+
+            <div className="flex items-center gap-4">
+              <div className="w-16 h-16 rounded-full border border-neutral-200 flex items-center justify-center text-neutral-800">
+                <Globe className="w-7 h-7 stroke-[1.5]" />
+              </div>
+              <div className="text-xs text-neutral-500 leading-relaxed max-w-[200px]">
+                Engineering FinTech, AI &amp; AR products from Accra for users worldwide.
+              </div>
+            </div>
+          </div>
+
+          {/* Right: Mixed-weight Editorial Narrative + Social Icons */}
+          <div className="lg:col-span-7 space-y-8">
+            <p className="text-2xl sm:text-3xl lg:text-4xl font-display leading-[1.2] tracking-tight text-neutral-950">
+              I help teams elevate their value through{' '}
+              <span className="text-neutral-400 font-normal">
+                custom software engineering, product design, applied AI and interactive AR experiences.
+              </span>
+            </p>
+
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-neutral-200/80">
+              <div className="flex items-center gap-2">
+                {PERSONAL_INFO.github && (
+                  <a
+                    href={PERSONAL_INFO.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-9 h-9 rounded-full editorial-copper-pill flex items-center justify-center hover:opacity-90 transition-opacity"
+                    title="GitHub"
+                  >
+                    <Github className="w-4 h-4" />
+                  </a>
+                )}
+                {PERSONAL_INFO.linkedin && (
+                  <a
+                    href={PERSONAL_INFO.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-9 h-9 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-800 flex items-center justify-center transition-colors"
+                    title="LinkedIn"
+                  >
+                    <Linkedin className="w-4 h-4" />
+                  </a>
+                )}
+                {PERSONAL_INFO.whatsapp && (
+                  <a
+                    href={PERSONAL_INFO.whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-9 h-9 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-800 flex items-center justify-center transition-colors"
+                    title="WhatsApp"
+                  >
+                    <MessageSquare className="w-4 h-4" />
+                  </a>
+                )}
+                {PERSONAL_INFO.email && (
+                  <a
+                    href={`mailto:${PERSONAL_INFO.email}`}
+                    className="w-9 h-9 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-800 flex items-center justify-center transition-colors"
+                    title="Email"
+                  >
+                    <Mail className="w-4 h-4" />
+                  </a>
+                )}
+              </div>
+
+              <button
+                onClick={onOpenResume}
+                className="px-5 py-2.5 rounded-full border border-neutral-200 hover:border-neutral-950 text-xs font-semibold text-neutral-900 flex items-center gap-2 transition-colors cursor-pointer"
+              >
+                <span>View Resume</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
         </div>
 
-        {/* Right Column: Interactive Stickman in 3D Liquid Glass Stage */}
-        <div className="lg:col-span-5 flex justify-center">
-          <InteractiveStickman variant="hero" />
+        {/* 4-Pill Editorial Statement Row */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+          <div className="h-24 sm:h-28 rounded-full bg-neutral-100 flex items-center justify-center font-display text-2xl sm:text-3xl font-medium text-neutral-950">
+            We
+          </div>
+          <div className="h-24 sm:h-28 rounded-full editorial-copper-pill flex items-center justify-center font-display text-2xl sm:text-3xl font-medium">
+            Create
+          </div>
+          <button
+            type="button"
+            onClick={onExploreWork}
+            className="h-24 sm:h-28 rounded-full bg-neutral-950 hover:bg-neutral-800 text-white flex items-center justify-center transition-colors cursor-pointer"
+            aria-label="Explore Works"
+          >
+            <ArrowRight className="w-9 h-9 stroke-[1.5]" />
+          </button>
+          <div className="h-24 sm:h-28 rounded-full bg-neutral-200/75 flex items-center justify-center font-display text-2xl sm:text-3xl font-medium text-neutral-500">
+            Future
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 };
