@@ -320,6 +320,16 @@ export const BUILD_PROJECTS: Project[] = [
 
 export const DESIGN_ITEMS: DesignItem[] = [
   {
+    id: 'design-proof2pay-founder-poster',
+    title: 'Proof2Pay — Skills & Portfolios Over Experience',
+    category: 'posters',
+    clientOrProject: 'Proof2Pay Africa',
+    tools: ['Affinity', 'Canva'],
+    imageUrl: '/design/design-32.jpg',
+    tags: ['poster', 'startup', 'fintech', 'proof2pay'],
+    description: 'Founder campaign poster for Proof2Pay Africa highlighting milestone escrow and verified Proof of Work.'
+  },
+  {
     id: 'design-larruso-vapour-thumb',
     title: 'Fun Corner — Larruso Vapour',
     category: 'thumbnails',
