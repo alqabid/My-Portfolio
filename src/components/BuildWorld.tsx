@@ -404,12 +404,12 @@ export const BuildWorld: React.FC<BuildWorldProps> = ({ onOpenCaseStudy }) => {
 
   return (
     <section id="build" className="py-6 space-y-10 w-full min-w-0">
-      {/* Main Featured Project Showcase Stage (Editorial Dark Card) */}
+      {/* Main Featured Project Showcase Stage (Matches Small Card Light Studio Coloring) */}
       {activeProject && (
-        <div id="live-preview-stage" className="rounded-3xl editorial-dark-card p-4 sm:p-8 space-y-6 w-full min-w-0 overflow-hidden">
+        <div id="live-preview-stage" className="rounded-3xl bg-neutral-100/80 border border-neutral-200/80 p-4 sm:p-8 space-y-6 w-full min-w-0 overflow-hidden">
           {/* Top Switcher Bar */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 w-full min-w-0">
-            <div className="p-1.5 rounded-2xl sm:rounded-full bg-white/10 border border-white/10 flex flex-wrap sm:flex-nowrap items-center gap-1 w-full sm:w-auto sm:max-w-full sm:overflow-x-auto scrollbar-none">
+            <div className="p-1.5 rounded-2xl sm:rounded-full bg-white border border-neutral-200/80 flex flex-wrap sm:flex-nowrap items-center gap-1 w-full sm:w-auto sm:max-w-full sm:overflow-x-auto scrollbar-none">
               {liveProjects.map((proj) => {
                 const isSelected = proj.id === activeProject.id;
                 const health = healthMap[proj.id];
@@ -422,22 +422,22 @@ export const BuildWorld: React.FC<BuildWorldProps> = ({ onOpenCaseStudy }) => {
                     onClick={() => setSelectedProjectId(proj.id)}
                     className={`px-3.5 py-2 rounded-full text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                       isSelected
-                        ? 'bg-white text-neutral-950'
-                        : 'text-neutral-300 hover:text-white hover:bg-white/10'
+                        ? 'bg-neutral-950 text-white'
+                        : 'text-neutral-600 hover:text-neutral-950 hover:bg-neutral-100'
                     }`}
                   >
                     <span>{proj.title}</span>
                     {isOngoing && (
                       <span
                         className={`text-[10px] px-1.5 py-0.5 rounded-full font-mono ${
-                          isSelected ? 'bg-neutral-900 text-white' : 'bg-white/15 text-neutral-200'
+                          isSelected ? 'bg-white/15 text-neutral-200' : 'bg-neutral-100 text-neutral-700'
                         }`}
                       >
                         NEW
                       </span>
                     )}
                     {health?.status === 'online' && health.latencyMs && (
-                      <span className={`text-[10px] font-mono ${isSelected ? 'text-neutral-500' : 'text-neutral-400'}`}>
+                      <span className={`text-[10px] font-mono ${isSelected ? 'text-neutral-300' : 'text-neutral-400'}`}>
                         {health.latencyMs}ms
                       </span>
                     )}
@@ -450,7 +450,7 @@ export const BuildWorld: React.FC<BuildWorldProps> = ({ onOpenCaseStudy }) => {
               type="button"
               onClick={checkAllDeployments}
               disabled={isCheckingAll}
-              className="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer self-start sm:self-auto shrink-0 disabled:opacity-60 transition-colors"
+              className="px-4 py-2 rounded-full bg-white hover:bg-neutral-200/70 border border-neutral-200 text-neutral-900 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer self-start sm:self-auto shrink-0 disabled:opacity-60 transition-colors"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isCheckingAll ? 'animate-spin' : ''}`} />
               <span>{isCheckingAll ? 'Checking...' : 'Check Status'}</span>
@@ -460,18 +460,18 @@ export const BuildWorld: React.FC<BuildWorldProps> = ({ onOpenCaseStudy }) => {
           {/* Active Project Header & Quick Actions */}
           <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-5">
             <div className="space-y-2 max-w-2xl">
-              <div className="flex flex-wrap items-center gap-2 text-xs text-neutral-400">
-                <span className="font-semibold text-white inline-flex items-center gap-1.5">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-neutral-500">
+                <span className="font-semibold text-neutral-900 inline-flex items-center gap-1.5">
                   {activeProject.id === 'wonkyendi' ? (
-                    <Gamepad2 className="w-3.5 h-3.5 text-amber-400" />
+                    <Gamepad2 className="w-3.5 h-3.5 text-amber-600" />
                   ) : (
-                    <Globe className="w-3.5 h-3.5 text-neutral-300" />
+                    <Globe className="w-3.5 h-3.5 text-neutral-600" />
                   )}
                   {activeProject.subtitle}
                 </span>
                 <span aria-hidden="true">·</span>
-                <span className="inline-flex items-center gap-1 font-mono text-[11px] text-neutral-300">
-                  <Activity className="w-3 h-3 text-emerald-400" />
+                <span className="inline-flex items-center gap-1 font-mono text-[11px] text-neutral-600">
+                  <Activity className="w-3 h-3 text-emerald-600" />
                   {activeHealth?.status === 'online'
                     ? `Online (${activeHealth.latencyMs}ms)`
                     : activeHealth?.status === 'unreachable'
@@ -480,11 +480,11 @@ export const BuildWorld: React.FC<BuildWorldProps> = ({ onOpenCaseStudy }) => {
                 </span>
               </div>
 
-              <h3 className="text-2xl sm:text-3xl font-display font-bold text-white">
+              <h3 className="text-2xl sm:text-3xl font-display font-bold text-neutral-950">
                 {activeProject.title}
               </h3>
 
-              <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+              <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
                 {activeProject.description}
               </p>
 
@@ -492,8 +492,8 @@ export const BuildWorld: React.FC<BuildWorldProps> = ({ onOpenCaseStudy }) => {
               {activeProject.features && activeProject.features.length > 0 && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1">
                   {activeProject.features.slice(0, 4).map((feat, idx) => (
-                    <div key={idx} className="flex items-start gap-1.5 text-[11px] text-neutral-300">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-white shrink-0 mt-0.5" />
+                    <div key={idx} className="flex items-start gap-1.5 text-[11px] text-neutral-700">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-neutral-950 shrink-0 mt-0.5" />
                       <span>{feat}</span>
                     </div>
                   ))}
@@ -505,7 +505,7 @@ export const BuildWorld: React.FC<BuildWorldProps> = ({ onOpenCaseStudy }) => {
               <button
                 type="button"
                 onClick={() => onOpenCaseStudy(activeProject)}
-                className="px-4 py-2.5 rounded-full bg-white hover:bg-neutral-200 text-neutral-950 font-semibold text-xs cursor-pointer flex items-center gap-1.5 transition-colors"
+                className="px-4 py-2.5 rounded-full bg-neutral-950 hover:bg-neutral-800 text-white font-semibold text-xs cursor-pointer flex items-center gap-1.5 transition-colors"
               >
                 <span>Case Study</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -516,7 +516,7 @@ export const BuildWorld: React.FC<BuildWorldProps> = ({ onOpenCaseStudy }) => {
                   href={activeProject.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white font-semibold text-xs flex items-center gap-1.5 transition-colors"
+                  className="px-4 py-2.5 rounded-full bg-white hover:bg-neutral-200/70 border border-neutral-200 text-neutral-900 font-semibold text-xs flex items-center gap-1.5 transition-colors"
                 >
                   <span>Open Live App</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -528,7 +528,7 @@ export const BuildWorld: React.FC<BuildWorldProps> = ({ onOpenCaseStudy }) => {
                   href={activeProject.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white transition-colors"
+                  className="w-9 h-9 rounded-full bg-white hover:bg-neutral-200/70 border border-neutral-200 flex items-center justify-center text-neutral-700 transition-colors"
                   title="View on GitHub"
                 >
                   <Github className="w-4 h-4" />
@@ -541,9 +541,9 @@ export const BuildWorld: React.FC<BuildWorldProps> = ({ onOpenCaseStudy }) => {
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-2">
               {(activeProject.metrics || []).map((metric, idx) => (
-                <div key={idx} className="px-3 py-1.5 rounded-full bg-white/10 border border-white/10 text-xs">
-                  <span className="text-neutral-400 mr-1.5">{metric.label}:</span>
-                  <span className="font-semibold text-white">{metric.value}</span>
+                <div key={idx} className="px-3 py-1.5 rounded-full bg-white border border-neutral-200/70 text-xs">
+                  <span className="text-neutral-500 mr-1.5">{metric.label}:</span>
+                  <span className="font-semibold text-neutral-950">{metric.value}</span>
                 </div>
               ))}
             </div>
@@ -552,7 +552,7 @@ export const BuildWorld: React.FC<BuildWorldProps> = ({ onOpenCaseStudy }) => {
               {(activeProject.technologies || []).map((tech) => (
                 <span
                   key={tech}
-                  className="px-3 py-1 rounded-full border border-white/15 text-[11px] font-medium text-neutral-300"
+                  className="px-3 py-1 rounded-full bg-white border border-neutral-200/70 text-[11px] font-medium text-neutral-700"
                 >
                   {tech}
                 </span>
