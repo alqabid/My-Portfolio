@@ -656,7 +656,7 @@ export const AR_LENSES: ARLens[] = [
     },
     accentColor: '#C9B8FF',
     interactiveType: 'aura',
-    previewGifOrImg: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=600&q=80',
+    previewGifOrImg: '/design/design-23.jpg',
     lensUrl: 'https://www.snapchat.com/unlock/?type=SNAPCODE&uuid=78e7a717e2064e0ebea77f007a8b8431&metadata=01'
   },
   {
@@ -692,7 +692,7 @@ export const AR_LENSES: ARLens[] = [
     },
     accentColor: '#B9F5D0',
     interactiveType: 'particles',
-    previewGifOrImg: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80',
+    previewGifOrImg: '/design/design-22.jpg',
     lensUrl: 'https://www.snapchat.com/unlock/?type=SNAPCODE&uuid=7f20fcf0b65d450c90ffcf37971dcf32&metadata=01'
   },
   {
@@ -710,7 +710,7 @@ export const AR_LENSES: ARLens[] = [
     },
     accentColor: '#FFF35C',
     interactiveType: 'cyberpunk',
-    previewGifOrImg: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=600&q=80',
+    previewGifOrImg: '/design/design-21.jpg',
     lensUrl: 'https://www.snapchat.com/unlock/?type=SNAPCODE&uuid=a72a7449c1df4471b1a930cf4b20ccb5&metadata=01'
   },
   {
@@ -728,7 +728,7 @@ export const AR_LENSES: ARLens[] = [
     },
     accentColor: '#C9B8FF',
     interactiveType: 'aura',
-    previewGifOrImg: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=600&q=80',
+    previewGifOrImg: '/design/design-20.jpg',
     lensUrl: 'https://www.snapchat.com/unlock/?type=SNAPCODE&uuid=3189663e609c4597a7bfba13886c22ef&metadata=01'
   },
   {
@@ -763,7 +763,7 @@ export const AR_LENSES: ARLens[] = [
     },
     accentColor: '#B9F5D0',
     interactiveType: 'cyberpunk',
-    previewGifOrImg: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80',
+    previewGifOrImg: '/design/design-19.jpg',
     lensUrl: 'https://creator.snapchat.com/creator/zVAqoADqQn9UCriV-MlElg'
   },
   {
@@ -814,7 +814,7 @@ export const AR_LENSES: ARLens[] = [
     },
     accentColor: '#C9B8FF',
     interactiveType: 'particles',
-    previewGifOrImg: 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=600&q=80',
+    previewGifOrImg: '/design/design-17.jpg',
     lensUrl: 'https://creator.snapchat.com/creator/zVAqoADqQn9UCriV-MlElg'
   },
   {
@@ -899,7 +899,7 @@ export const AR_LENSES: ARLens[] = [
     },
     accentColor: '#B9F5D0',
     interactiveType: 'particles',
-    previewGifOrImg: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80',
+    previewGifOrImg: '/design/design-16.jpg',
     lensUrl: 'https://creator.snapchat.com/creator/zVAqoADqQn9UCriV-MlElg'
   },
   {
@@ -916,7 +916,7 @@ export const AR_LENSES: ARLens[] = [
     },
     accentColor: '#FFF35C',
     interactiveType: 'aura',
-    previewGifOrImg: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=600&q=80',
+    previewGifOrImg: '/design/design-15.jpg',
     lensUrl: 'https://creator.snapchat.com/creator/zVAqoADqQn9UCriV-MlElg'
   }
 ];

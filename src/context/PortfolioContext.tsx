@@ -265,11 +265,19 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
           ...DEFAULT_DESIGN_ITEMS.filter((d) => !storedDesignIds.has(d.id))
         ];
 
+        const defaultLensMap = new Map(DEFAULT_AR_LENSES.map((l) => [l.id, l]));
+        const mergedLenses: ARLens[] = (Array.isArray(parsed.arLenses) ? parsed.arLenses : DEFAULT_AR_LENSES).map((l: ARLens) => {
+          const def = defaultLensMap.get(l.id);
+          return def?.previewGifOrImg?.startsWith('/design/')
+            ? { ...l, previewGifOrImg: def.previewGifOrImg }
+            : l;
+        });
+
         return {
           personalInfo: pInfo,
           buildProjects: projectsList,
           designItems: mergedDesigns.length > 0 ? mergedDesigns : DEFAULT_DESIGN_ITEMS,
-          arLenses: parsed.arLenses || DEFAULT_AR_LENSES,
+          arLenses: mergedLenses,
           skillNodes: skillsList,
           services: servicesList,
           experience: expList,

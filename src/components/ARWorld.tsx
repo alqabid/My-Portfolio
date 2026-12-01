@@ -252,18 +252,51 @@ export const ARWorld: React.FC<ARWorldProps> = () => {
           </div>
         </div>
 
-        {/* Snapchat Web Unlock Preview (WebsitePreview) */}
-        {activeUnlockUrl && (
-          <div className="w-full">
-            <WebsitePreview
-              key={activeLens.id}
-              url={activeUnlockUrl}
-              title={`${activeLens.name} — Snapchat AR Lens`}
-              tagline={activeLens.description}
-              heightClass="h-60 sm:h-96 lg:h-[480px]"
-              allowLiveIframe={false}
-            />
+        {/* Lens Visual Preview (Uses real matched AR frame when available, else WebsitePreview) */}
+        {activeLens.previewGifOrImg?.startsWith('/design/') ? (
+          <div className="w-full rounded-3xl overflow-hidden bg-neutral-950 relative">
+            <div className="w-full h-72 sm:h-96 lg:h-[480px] flex items-center justify-center bg-neutral-950 p-3 sm:p-6">
+              <img
+                src={activeLens.previewGifOrImg}
+                alt={`${activeLens.name} — Snapchat AR Lens Preview`}
+                className="max-h-full w-auto rounded-2xl object-contain shadow-2xl"
+              />
+            </div>
+            <div className="absolute inset-x-0 bottom-0 pt-14 pb-4 px-4 sm:px-6 bg-gradient-to-t from-black/85 via-black/45 to-transparent flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-300 font-bold block mb-1">
+                  AR LENS PREVIEW · {activeLens.type}
+                </span>
+                <h4 className="text-white font-display font-extrabold text-base sm:text-lg">
+                  {activeLens.name}
+                </h4>
+              </div>
+              {activeUnlockUrl && (
+                <a
+                  href={activeUnlockUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2 rounded-full bg-white hover:bg-neutral-100 text-neutral-950 font-semibold text-xs flex items-center gap-1.5 shadow-lg"
+                >
+                  <span>Unlock on Snapchat</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              )}
+            </div>
           </div>
+        ) : (
+          activeUnlockUrl && (
+            <div className="w-full">
+              <WebsitePreview
+                key={activeLens.id}
+                url={activeUnlockUrl}
+                title={`${activeLens.name} — Snapchat AR Lens`}
+                tagline={activeLens.description}
+                heightClass="h-60 sm:h-96 lg:h-[480px]"
+                allowLiveIframe={false}
+              />
+            </div>
+          )
         )}
 
         {/* Dual Information & Official Snapcode Card */}
