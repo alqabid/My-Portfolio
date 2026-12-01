@@ -247,7 +247,11 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         }));
 
         // Merge DEFAULT_DESIGN_ITEMS so newly added portfolio designs always appear even with cached localStorage
-        const storedDesigns: DesignItem[] = Array.isArray(parsed.designItems) ? parsed.designItems : [];
+        const storedDesigns: DesignItem[] = (Array.isArray(parsed.designItems) ? parsed.designItems : []).map((d: DesignItem) =>
+          d.id === 'design-usag-ahmed-1' || d.id === 'design-usag-ahmed-2'
+            ? { ...d, tools: ['Canva'] }
+            : d
+        );
         const storedDesignIds = new Set(storedDesigns.map((d) => d.id));
         const mergedDesigns: DesignItem[] = [
           ...storedDesigns,

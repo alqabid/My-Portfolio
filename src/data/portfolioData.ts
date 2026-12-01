@@ -330,7 +330,7 @@ export const DESIGN_ITEMS: DesignItem[] = [
     title: 'Ahmed Dawud Mohammed — USAG General Secretary',
     category: 'flyers',
     clientOrProject: 'USAG Hopeful ’26',
-    tools: ['Affinity', 'Photoshop'],
+    tools: ['Canva'],
     imageUrl: '/design/design-05.jpg',
     tags: ['flyer', 'campaign', 'editorial', 'usag'],
     description: 'Monochrome and amber editorial campaign flyer for USAG General Secretary candidate.'
@@ -340,7 +340,7 @@ export const DESIGN_ITEMS: DesignItem[] = [
     title: 'Ahmed Dawud Mohammed #2 — USAG Campaign',
     category: 'flyers',
     clientOrProject: 'USAG Hopeful ’26',
-    tools: ['Affinity', 'Photoshop'],
+    tools: ['Canva'],
     imageUrl: '/design/design-07.jpg',
     tags: ['flyer', 'campaign', 'ballot', 'usag'],
     description: 'Ballot #2 campaign flyer featuring bold typography and high-contrast monochrome portrait.'
