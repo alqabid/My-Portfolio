@@ -57,7 +57,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onOpenContact, onOpen
           </div>
 
           {/* Main 3-Zone Editorial Grid */}
-          <div className="relative z-20 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start pt-2 sm:pt-4 lg:pt-10">
+          <div className="relative z-20 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch pt-2 sm:pt-4 lg:pt-10 lg:flex-1">
             {/* Left Column: Headline, Rating/Impact, Pill CTAs */}
             <div className="lg:col-span-5 space-y-4 sm:space-y-5 text-left">
               <div className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-medium text-neutral-600">
@@ -124,41 +124,43 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onOpenContact, onOpen
             {/* Center Spacer on Desktop for Portrait */}
             <div className="hidden lg:block lg:col-span-3" />
 
-            {/* Right Column: Compact Hanging Elastic 3D ID Badge + Mini Design & Code Strip */}
-            <div className="lg:col-span-4 flex flex-col items-center lg:items-end gap-3 -mt-2 lg:-mt-8">
+            {/* Right Column: Compact Hanging Elastic 3D ID Badge (top) + Design & Code Strip (bottom) */}
+            <div className="lg:col-span-4 flex flex-col items-center lg:items-end justify-between gap-10 lg:gap-16 -mt-2 lg:-mt-8 pb-2 lg:pb-6">
               <DigitalIdBadge onOpenResume={onOpenResume} />
 
-              {/* Compact Design & Code Pill */}
-              <div
-                onClick={onExploreWork}
-                className="editorial-glass-card rounded-2xl px-3 py-2 flex items-center gap-2.5 w-full max-w-[230px] cursor-pointer hover:scale-[1.02] transition-transform"
-              >
-                <div className="w-12 h-8 rounded-lg bg-neutral-950 px-1.5 flex items-center justify-center shrink-0">
-                  <img
-                    src="/logo-white.png"
-                    alt="Abdul Qabid"
-                    className="w-full h-auto object-contain"
-                  />
+              <div className="flex flex-col items-center lg:items-end gap-3 w-full">
+                {/* Compact Design & Code Pill */}
+                <div
+                  onClick={onExploreWork}
+                  className="editorial-glass-card rounded-2xl px-3 py-2 flex items-center gap-2.5 w-full max-w-[230px] cursor-pointer hover:scale-[1.02] transition-transform"
+                >
+                  <div className="w-12 h-8 rounded-lg bg-neutral-950 px-1.5 flex items-center justify-center shrink-0">
+                    <img
+                      src="/logo-white.png"
+                      alt="Abdul Qabid"
+                      className="w-full h-auto object-contain"
+                    />
+                  </div>
+                  <span className="text-[11px] font-semibold text-neutral-950 leading-tight flex-1">
+                    Design &amp; Code to explore.
+                  </span>
+                  <span className="w-6 h-6 rounded-full bg-neutral-950 text-white flex items-center justify-center shrink-0">
+                    <ArrowUpRight className="w-3 h-3" />
+                  </span>
                 </div>
-                <span className="text-[11px] font-semibold text-neutral-950 leading-tight flex-1">
-                  Design &amp; Code to explore.
-                </span>
-                <span className="w-6 h-6 rounded-full bg-neutral-950 text-white flex items-center justify-center shrink-0">
-                  <ArrowUpRight className="w-3 h-3" />
-                </span>
-              </div>
 
-              {/* Stack & Collaborations Strip */}
-              <div className="w-full max-w-[230px] text-center lg:text-right space-y-1">
-                <span className="text-[10px] font-medium text-neutral-500 block">
-                  Featured Builds &amp; Experience
-                </span>
-                <div className="flex flex-wrap justify-center lg:justify-end gap-x-2.5 gap-y-1 text-[10px] font-semibold text-neutral-800">
-                  {featuredBrands.map((brand) => (
-                    <span key={brand} className="opacity-80 hover:opacity-100 transition-opacity">
-                      {brand}
-                    </span>
-                  ))}
+                {/* Stack & Collaborations Strip */}
+                <div className="w-full max-w-[230px] text-center lg:text-right space-y-1">
+                  <span className="text-[10px] font-medium text-neutral-500 block">
+                    Featured Builds &amp; Experience
+                  </span>
+                  <div className="flex flex-wrap justify-center lg:justify-end gap-x-2.5 gap-y-1 text-[10px] font-semibold text-neutral-800">
+                    {featuredBrands.map((brand) => (
+                      <span key={brand} className="opacity-80 hover:opacity-100 transition-opacity">
+                        {brand}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
