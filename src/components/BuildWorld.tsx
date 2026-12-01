@@ -216,13 +216,13 @@ const MiniCardPreview: React.FC<MiniCardPreviewProps> = memo(({
 
   return (
     <div
-      className="w-full rounded-2xl liquid-glass-dark overflow-hidden flex flex-col"
+      className="w-full rounded-2xl bg-white border border-neutral-200/80 shadow-xs overflow-hidden flex flex-col"
       style={{ contain: 'layout paint style' }}
     >
-      {/* Mini Glass Browser Chrome */}
-      <div className="bg-slate-900/75 px-2.5 py-1.5 flex items-center justify-between gap-2 select-none border-b border-white/10">
-        <div className="flex-1 min-w-0 px-2.5 py-0.5 rounded-full bg-white/10 flex items-center justify-between gap-1.5">
-          <span className="text-[10px] font-mono text-slate-200 truncate">
+      {/* Mini White Browser Chrome */}
+      <div className="bg-white px-2.5 py-1.5 flex items-center justify-between gap-2 select-none border-b border-neutral-200/80">
+        <div className="flex-1 min-w-0 px-2.5 py-0.5 rounded-full bg-neutral-100 flex items-center justify-between gap-1.5">
+          <span className="text-[10px] font-mono text-neutral-700 truncate">
             {cleanDomain}
           </span>
         </div>
@@ -236,7 +236,7 @@ const MiniCardPreview: React.FC<MiniCardPreviewProps> = memo(({
               setImageLoaded(false);
               setReloadKey((k) => k + 1);
             }}
-            className="p-1 rounded-full text-slate-300 hover:text-white hover:bg-white/15 transition-colors cursor-pointer"
+            className="p-1 rounded-full text-neutral-500 hover:text-neutral-950 hover:bg-neutral-100 transition-colors cursor-pointer"
             title="Refresh snapshot preview"
           >
             <RefreshCw className="w-2.5 h-2.5" />
@@ -246,7 +246,7 @@ const MiniCardPreview: React.FC<MiniCardPreviewProps> = memo(({
             target="_blank"
             rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
-            className="p-1 rounded-full text-slate-300 hover:text-white hover:bg-white/15 transition-colors"
+            className="p-1 rounded-full text-neutral-500 hover:text-neutral-950 hover:bg-neutral-100 transition-colors"
             title={`Open ${project.title}`}
           >
             <ExternalLink className="w-2.5 h-2.5" />
