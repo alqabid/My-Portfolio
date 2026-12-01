@@ -209,6 +209,13 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
           }
           return proj;
         });
+        const hasProof2Pay = projectsList.some((p) => p.id === 'proof2pay');
+        if (!hasProof2Pay) {
+          const defaultProof2Pay = DEFAULT_BUILD_PROJECTS.find((p) => p.id === 'proof2pay');
+          if (defaultProof2Pay) {
+            projectsList.splice(1, 0, defaultProof2Pay);
+          }
+        }
         const hasWonkyendi = projectsList.some((p) => p.id === 'wonkyendi');
         if (!hasWonkyendi) {
           const defaultWonkyendi = DEFAULT_BUILD_PROJECTS.find((p) => p.id === 'wonkyendi');

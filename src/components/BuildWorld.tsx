@@ -429,7 +429,7 @@ export const BuildWorld: React.FC<BuildWorldProps> = ({ onOpenCaseStudy }) => {
               {liveProjects.map((proj) => {
                 const isSelected = proj.id === activeProject.id;
                 const health = healthMap[proj.id];
-                const isOngoing = proj.id === 'wonkyendi';
+                const isOngoing = proj.id === 'wonkyendi' || proj.id === 'proof2pay';
 
                 return (
                   <button
@@ -623,6 +623,11 @@ export const BuildWorld: React.FC<BuildWorldProps> = ({ onOpenCaseStudy }) => {
                       <span className="font-semibold text-neutral-900 truncate">
                         {project.role.split('|')[0].trim()}
                       </span>
+                      {project.id === 'proof2pay' && (
+                        <span className="px-2 py-0.5 rounded-full editorial-copper-pill font-mono text-[10px] font-semibold shrink-0">
+                          Startup · Building
+                        </span>
+                      )}
                       {project.id === 'wonkyendi' && (
                         <span className="px-2 py-0.5 rounded-full editorial-copper-pill font-mono text-[10px] font-semibold shrink-0">
                           Ongoing Dev

@@ -81,6 +81,40 @@ export const BUILD_PROJECTS: Project[] = [
     githubUrl: 'https://github.com/alqabid/Medvision-web'
   },
   {
+    id: 'proof2pay',
+    title: 'Proof2Pay',
+    category: 'build',
+    subtitle: 'Startup · Work-to-Verified-Experience Platform (In Active Development)',
+    tagline: 'Turn verified online work into real income and credible CV experience.',
+    description: 'Building Proof2Pay, a startup connecting talent with real online tasks that convert every completed deliverable into verified proof of work, real income, and credible CV experience.',
+    problem: 'Graduates and emerging talent face a catch-22 where entry-level roles demand prior experience, while freelance/online work often lacks structured verification for employers.',
+    solution: 'Designing and engineering Proof2Pay end-to-end — enabling users to complete real online tasks, earn payouts, and automatically build a verified proof-of-work portfolio for their CV.',
+    architecture: [
+      'Frontend: React + TypeScript with responsive editorial product UI and task workflows',
+      'Verification Engine: Structured deliverable tracking converting completed tasks into verified CV proof',
+      'Payments & Payouts: Integrated workflow supporting real income for completed online work',
+      'Deployment: Continuous iteration and live staging on Vercel (proof2pay.vercel.app)'
+    ],
+    features: [
+      'Verified online work tasks that build real, employer-ready CV experience',
+      'End-to-end task completion, verification, and payout workflow',
+      'Clean, high-trust talent & portfolio presentation',
+      'Active startup product iteration with live feedback loop on Vercel'
+    ],
+    technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Product Design', 'Vercel'],
+    metrics: [
+      { label: 'Status', value: 'Startup · Building' },
+      { label: 'Focus', value: 'Work & Proof' },
+      { label: 'Role', value: 'Founder & Engineer' }
+    ],
+    previewType: 'interactive',
+    previewUrl: 'https://api.microlink.io?url=https%3A%2F%2Fproof2pay.vercel.app&screenshot=true&meta=false&embed=screenshot.url',
+    accentColor: '#84CC16',
+    role: 'Founder & Full-Stack Engineer',
+    liveUrl: 'https://proof2pay.vercel.app/',
+    githubUrl: 'https://github.com/alqabid/Proof2Pay'
+  },
+  {
     id: 'wonkyendi',
     title: 'Wonkyendi',
     category: 'build',

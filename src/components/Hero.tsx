@@ -20,7 +20,7 @@ interface HeroProps {
 export const Hero: React.FC<HeroProps> = ({ onExploreWork, onOpenContact, onOpenResume }) => {
   const { personalInfo: PERSONAL_INFO, buildProjects } = usePortfolio();
 
-  const featuredBrands = ['Juni Ghana', 'MedVision AI', 'Wonkyendi', 'UGOGO', 'Yugogoo', 'Lens Studio'];
+  const featuredBrands = ['Juni Ghana', 'Proof2Pay', 'MedVision AI', 'Wonkyendi', 'UGOGO', 'Lens Studio'];
 
   return (
     <>
