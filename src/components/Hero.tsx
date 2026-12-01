@@ -40,13 +40,13 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onOpenContact, onOpen
             </span>
           </div>
 
-          {/* Centered Enhanced Studio Portrait — Full Hero Scale */}
+          {/* Centered Enhanced Monochrome Studio Portrait — Full Hero Scale */}
           <div className="pointer-events-none lg:absolute lg:inset-x-0 lg:top-2 lg:bottom-0 flex justify-center items-end z-10 order-2 lg:order-none mt-4 lg:mt-0">
-            <div className="relative w-full max-w-[380px] sm:max-w-[460px] lg:max-w-[600px] h-[420px] sm:h-[520px] lg:h-[660px] flex items-end justify-center">
+            <div className="relative w-full max-w-[400px] sm:max-w-[500px] lg:max-w-[680px] h-[420px] sm:h-[520px] lg:h-[660px] flex items-end justify-center">
               <img
                 src="/abdul-portrait.png"
                 alt={PERSONAL_INFO.name || 'Abdul-Qabid Siaka'}
-                className="w-full h-full object-contain object-bottom drop-shadow-[0_24px_40px_rgba(0,0,0,0.18)]"
+                className="w-full h-full object-contain object-bottom drop-shadow-[0_24px_40px_rgba(0,0,0,0.22)]"
                 style={{
                   maskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 84%, rgba(0,0,0,0) 100%)',
                   WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 84%, rgba(0,0,0,0) 100%)'
