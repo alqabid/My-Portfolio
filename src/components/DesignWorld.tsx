@@ -318,18 +318,18 @@ export const DesignWorld: React.FC<DesignWorldProps> = () => {
         )}
 
       {/* Horizontal Moving Canva Expertise Marquee */}
-      <div className="mb-8 relative rounded-full bg-neutral-100 border border-neutral-200/80 py-3 overflow-hidden select-none">
+      <div className="mb-8 relative py-3 overflow-hidden select-none">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-neutral-100 to-transparent z-10"
+          className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-16 bg-gradient-to-r from-white to-transparent z-10"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-neutral-100 to-transparent z-10"
+          className="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-16 bg-gradient-to-l from-white to-transparent z-10"
         />
-        <div className="animate-marquee flex items-center gap-6 whitespace-nowrap text-xs font-semibold tracking-wide text-neutral-800">
+        <div className="animate-marquee flex items-center gap-8 whitespace-nowrap text-base sm:text-lg md:text-xl font-semibold tracking-tight text-neutral-800">
           {[0, 1].map((dup) => (
-            <div key={dup} className="flex items-center gap-6 pr-6">
+            <div key={dup} className="flex items-center gap-8 pr-8">
               <span className="text-neutral-950 font-display font-bold uppercase">
                 Canva Expert
               </span>
