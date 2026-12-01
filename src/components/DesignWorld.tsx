@@ -73,20 +73,8 @@ export const DesignWorld: React.FC<DesignWorldProps> = () => {
 
   const filteredDesigns = useMemo(() => {
     return designItems.filter((item) => {
-      let matchesCategory = true;
-      if (selectedCategory === 'flyers') {
-        matchesCategory = item.category === 'flyers' || item.tags.some(t => t.toLowerCase().includes('flyer'));
-      } else if (selectedCategory === 'thumbnails') {
-        matchesCategory = item.category === 'thumbnails' || item.tags.some(t => t.toLowerCase().includes('thumbnail'));
-      } else if (selectedCategory === 'posters') {
-        matchesCategory = item.category === 'posters' || item.tags.some(t => t.toLowerCase().includes('poster'));
-      } else if (selectedCategory === 'branding') {
-        matchesCategory = item.category === 'branding' || item.category === 'marketing' || item.tags.some(t => t.toLowerCase().includes('logo'));
-      } else if (selectedCategory === 'social') {
-        matchesCategory = item.category === 'social' || item.category === 'ui';
-      } else if (selectedCategory === 'ar-frames') {
-        matchesCategory = item.category === 'ar-frames' || item.tags.some(t => t.toLowerCase().includes('ar'));
-      }
+      const matchesCategory =
+        selectedCategory === 'all' || item.category === selectedCategory;
 
       const query = searchQuery.toLowerCase().trim();
       const matchesSearch = !query ||
