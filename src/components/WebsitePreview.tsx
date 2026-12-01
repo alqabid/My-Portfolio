@@ -183,8 +183,8 @@ export const WebsitePreview: React.FC<WebsitePreviewProps> = memo(({
           </div>
         )}
 
-        {/* Bottom Glass Overlay Info Banner */}
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/55 to-transparent p-4 sm:p-5 flex flex-wrap items-end justify-between gap-3">
+        {/* Bottom Soft Frosted Overlay + Crisp White Pill CTA */}
+        <div className="absolute inset-x-0 bottom-0 pt-14 pb-4 px-4 sm:px-5 bg-gradient-to-t from-black/85 via-black/45 to-transparent flex flex-wrap items-end justify-between gap-3">
           <div>
             <div className="flex items-center gap-2 mb-1">
               <span className="w-2 h-2 rounded-full bg-emerald-400" />
@@ -196,7 +196,7 @@ export const WebsitePreview: React.FC<WebsitePreviewProps> = memo(({
               {title}
             </h4>
             {tagline && (
-              <p className="text-slate-300 text-xs font-medium max-w-md line-clamp-1">
+              <p className="text-white/80 text-xs font-medium max-w-md line-clamp-1">
                 {tagline}
               </p>
             )}
@@ -206,7 +206,7 @@ export const WebsitePreview: React.FC<WebsitePreviewProps> = memo(({
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-4 py-2 rounded-full liquid-btn-glass text-slate-950 font-semibold text-xs flex items-center gap-1.5"
+            className="px-4 py-2 rounded-full bg-white hover:bg-neutral-100 text-neutral-950 font-semibold text-xs flex items-center gap-1.5 shadow-[0_8px_20px_rgba(0,0,0,0.28)] transition-transform active:scale-95"
           >
             <span>Visit Site</span>
             <ExternalLink className="w-3.5 h-3.5" />

@@ -318,16 +318,16 @@ const MiniCardPreview: React.FC<MiniCardPreviewProps> = memo(({
           </div>
         )}
 
-        {/* Bottom Glass Overlay */}
-        <div className="absolute inset-0 z-20 flex items-end justify-between p-2.5 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent">
-          <span className="text-[10px] font-mono text-emerald-300 bg-slate-950/70 backdrop-blur-sm px-2.5 py-0.5 rounded-full border border-white/10 flex items-center gap-1">
+        {/* Bottom Soft Frosted Overlay + White Pill Button */}
+        <div className="absolute inset-x-0 bottom-0 z-20 pt-10 pb-3 px-3.5 bg-gradient-to-t from-black/80 via-black/40 to-transparent flex items-end justify-between gap-2">
+          <span className="text-[10px] font-mono text-emerald-300 bg-black/40 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/15 flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
             {health?.status === 'online' && health.latencyMs
               ? `Preview · ${health.latencyMs}ms`
               : 'Link Preview'}
           </span>
-          <span className="text-[10px] font-semibold text-white bg-slate-950/70 backdrop-blur-sm border border-white/15 group-hover:bg-white group-hover:text-slate-950 px-2.5 py-0.5 rounded-full transition-colors">
-            Expand
+          <span className="text-[11px] font-semibold text-neutral-950 bg-white group-hover:bg-neutral-100 px-3 py-1 rounded-full shadow-md transition-colors">
+            + Expand
           </span>
         </div>
       </div>
