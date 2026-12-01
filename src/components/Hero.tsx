@@ -44,14 +44,12 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onOpenContact, onOpen
           <div className="pointer-events-none lg:absolute lg:inset-x-0 lg:bottom-0 flex justify-center z-10 order-2 lg:order-none mt-6 lg:mt-0">
             <div className="relative w-72 sm:w-88 lg:w-[410px] h-[340px] sm:h-[420px] lg:h-[520px] flex items-end justify-center">
               <img
-                src="/abdul-portrait.jpg"
+                src="/abdul-portrait.png"
                 alt={PERSONAL_INFO.name || 'Abdul-Qabid Siaka'}
-                className="w-full h-full object-cover object-top"
+                className="w-full h-full object-contain object-bottom drop-shadow-[0_24px_40px_rgba(0,0,0,0.18)]"
                 style={{
-                  maskImage:
-                    'radial-gradient(ellipse 76% 86% at 50% 45%, rgba(0,0,0,1) 62%, rgba(0,0,0,0) 98%)',
-                  WebkitMaskImage:
-                    'radial-gradient(ellipse 76% 86% at 50% 45%, rgba(0,0,0,1) 62%, rgba(0,0,0,0) 98%)'
+                  maskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 82%, rgba(0,0,0,0) 100%)',
+                  WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 82%, rgba(0,0,0,0) 100%)'
                 }}
               />
             </div>
