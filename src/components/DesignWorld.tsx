@@ -126,8 +126,8 @@ export const DesignWorld: React.FC<DesignWorldProps> = () => {
         </p>
       </div>
 
-      {/* Filter and Search Bar: Clean Soft Neutral Surface, Zero Borders */}
-      <div className="mb-10 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 p-2 rounded-2xl bg-neutral-50">
+      {/* Filter and Search Bar: 3D Liquid Glass Capsule */}
+      <div className="mb-10 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 p-2.5 rounded-3xl liquid-glass-card">
         {/* Category Controls */}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
           {categories.map((cat) => {
@@ -136,10 +136,10 @@ export const DesignWorld: React.FC<DesignWorldProps> = () => {
               <button
                 key={cat.id}
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                   isSelected
-                    ? 'bg-neutral-900 text-white'
-                    : 'text-neutral-600 hover:text-neutral-950 hover:bg-neutral-200/50'
+                    ? 'liquid-glass-pill-active text-white'
+                    : 'text-slate-700 hover:text-slate-950 hover:bg-white/50'
                 }`}
               >
                 {cat.label}
@@ -150,13 +150,13 @@ export const DesignWorld: React.FC<DesignWorldProps> = () => {
 
         {/* Search Input */}
         <div className="relative flex items-center md:w-64">
-          <Search className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             placeholder="Search designs..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-8 py-2 rounded-xl bg-white text-xs text-neutral-900 placeholder:text-neutral-400 focus:outline-none"
+            className="w-full pl-9 pr-8 py-2 rounded-full liquid-glass-subcard text-xs text-slate-900 placeholder:text-slate-500 focus:outline-none"
           />
           {searchQuery && (
             <button
@@ -169,7 +169,7 @@ export const DesignWorld: React.FC<DesignWorldProps> = () => {
         </div>
       </div>
 
-      {/* Gallery Grid (Soft neutral cards, zero borders) */}
+      {/* Gallery Grid (3D Liquid Glass Cards) */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
         {filteredDesigns.map((design) => {
           const isFlyer = design.category === 'flyers' || design.category === 'posters' || design.aspectRatio === '4/5';
@@ -177,7 +177,7 @@ export const DesignWorld: React.FC<DesignWorldProps> = () => {
           return (
             <div
               key={design.id}
-              className="rounded-2xl bg-neutral-50 overflow-hidden flex flex-col justify-between group transition-colors"
+              className="rounded-3xl liquid-glass-card liquid-glass-card-hover overflow-hidden flex flex-col justify-between group"
             >
               {/* Image Frame */}
               <div

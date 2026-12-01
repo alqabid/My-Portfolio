@@ -66,35 +66,35 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="print:hidden bg-white py-12 px-4 sm:px-8 select-none">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+    <footer className="print:hidden relative z-10 pb-24 lg:pb-10 pt-6 px-4 sm:px-8 select-none">
+      <div className="max-w-7xl mx-auto liquid-glass-card rounded-3xl px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-6">
         {/* Brand & Quiet Details */}
         <div className="space-y-1 text-center md:text-left">
           <div className="flex items-center justify-center md:justify-start gap-2 text-sm">
-            <span className="font-display font-bold text-neutral-900">
+            <span className="font-display font-bold text-slate-950">
               {PERSONAL_INFO.name}
             </span>
-            <span aria-hidden="true" className="text-neutral-300">·</span>
-            <span className="text-xs text-neutral-500">
+            <span aria-hidden="true" className="text-slate-400">·</span>
+            <span className="text-xs text-slate-600">
               {PERSONAL_INFO.location}
             </span>
           </div>
-          <p className="text-xs text-neutral-500">
+          <p className="text-xs text-slate-600">
             {PERSONAL_INFO.titles}
           </p>
-          <p className="text-[11px] text-neutral-400">
+          <p className="text-[11px] text-slate-500">
             Accra, Ghana · Local Time: <GhanaClock />
           </p>
         </div>
 
-        {/* Social Links Bar (Zero borders) */}
+        {/* Social Links Bar (3D Liquid Glass Buttons) */}
         <div className="flex items-center justify-center gap-2">
           {PERSONAL_INFO.github && (
             <a
               href={PERSONAL_INFO.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-9 h-9 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-neutral-700 hover:text-neutral-900 flex items-center justify-center transition-colors"
+              className="w-9 h-9 rounded-full liquid-btn-glass text-slate-700 hover:text-slate-950 flex items-center justify-center"
               title="GitHub Profile"
             >
               <Github className="w-4 h-4" />
@@ -106,7 +106,7 @@ export const Footer: React.FC = () => {
               href={PERSONAL_INFO.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-9 h-9 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-neutral-700 hover:text-neutral-900 flex items-center justify-center transition-colors"
+              className="w-9 h-9 rounded-full liquid-btn-glass text-slate-700 hover:text-slate-950 flex items-center justify-center"
               title="LinkedIn Profile"
             >
               <Linkedin className="w-4 h-4" />
@@ -118,7 +118,7 @@ export const Footer: React.FC = () => {
               href={PERSONAL_INFO.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-9 h-9 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-neutral-700 hover:text-neutral-900 flex items-center justify-center transition-colors"
+              className="w-9 h-9 rounded-full liquid-btn-glass text-slate-700 hover:text-slate-950 flex items-center justify-center"
               title="WhatsApp Direct"
             >
               <MessageSquare className="w-4 h-4" />
@@ -128,7 +128,7 @@ export const Footer: React.FC = () => {
           {PERSONAL_INFO.email && (
             <a
               href={`mailto:${PERSONAL_INFO.email}`}
-              className="w-9 h-9 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-neutral-700 hover:text-neutral-900 flex items-center justify-center transition-colors"
+              className="w-9 h-9 rounded-full liquid-btn-glass text-slate-700 hover:text-slate-950 flex items-center justify-center"
               title="Email"
             >
               <Mail className="w-4 h-4" />
@@ -137,7 +137,7 @@ export const Footer: React.FC = () => {
 
           <button
             onClick={scrollToTop}
-            className="w-9 h-9 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-neutral-700 hover:text-neutral-900 flex items-center justify-center transition-colors cursor-pointer ml-2"
+            className="w-9 h-9 rounded-full liquid-btn-dark text-white flex items-center justify-center cursor-pointer ml-2"
             title="Back to Top"
           >
             <ArrowUp className="w-4 h-4" />

@@ -54,12 +54,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
   return (
     <section id="contact" className="py-20 px-4 sm:px-8 max-w-7xl mx-auto">
-      <div className="rounded-2xl bg-neutral-900 text-white p-8 sm:p-12 relative overflow-hidden">
+      <div className="rounded-3xl liquid-glass-dark text-white p-8 sm:p-12 relative overflow-hidden">
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left Column: Direct Links & Narrative */}
           <div className="lg:col-span-6 space-y-6">
             <div>
-              <span className="text-xs font-semibold text-neutral-400 uppercase tracking-wider block mb-2">
+              <span className="text-xs font-semibold text-sky-300 uppercase tracking-wider block mb-2">
                 Get In Touch
               </span>
               <h2 className="text-3xl sm:text-5xl font-display font-bold text-white tracking-tight leading-tight">
@@ -67,18 +67,18 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
               </h2>
             </div>
 
-            <p className="text-sm sm:text-base text-neutral-400 leading-relaxed max-w-md">
+            <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-md">
               Have an engineering opportunity, digital product, or creative campaign in mind? Reach out directly via WhatsApp, email, or through the inquiry form.
             </p>
 
-            {/* Direct Email Box (No borders) */}
-            <div className="p-4 rounded-xl bg-neutral-800 flex items-center justify-between gap-3 max-w-md">
+            {/* Direct Email Box */}
+            <div className="p-4 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 flex items-center justify-between gap-3 max-w-md">
               <div className="flex items-center gap-3 truncate">
-                <div className="w-9 h-9 rounded-lg bg-neutral-700 flex items-center justify-center text-white shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-white shrink-0">
                   <Mail className="w-4 h-4" />
                 </div>
                 <div className="truncate">
-                  <span className="text-[10px] text-neutral-400 block uppercase font-medium">
+                  <span className="text-[10px] text-slate-300 block uppercase font-medium">
                     Direct Email
                   </span>
                   <span className="text-xs sm:text-sm font-medium text-white truncate block">
@@ -90,7 +90,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="px-3 py-1.5 rounded-lg bg-neutral-700 hover:bg-neutral-600 text-white text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
+                className="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
               >
                 {copiedEmail ? (
                   <>
@@ -112,7 +112,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 href={PERSONAL_INFO.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium flex items-center gap-2 transition-colors cursor-pointer"
+                className="px-4 py-2.5 rounded-full bg-emerald-500/85 hover:bg-emerald-500 border border-emerald-300/30 text-white text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer"
               >
                 <MessageSquare className="w-4 h-4" />
                 <span>WhatsApp Direct</span>
@@ -120,7 +120,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
               <a
                 href={`mailto:${PERSONAL_INFO.email}?subject=Project%20Inquiry`}
-                className="px-4 py-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-medium flex items-center gap-2 transition-colors cursor-pointer"
+                className="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer"
               >
                 <Mail className="w-4 h-4" />
                 <span>Email Client</span>
@@ -130,7 +130,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 href={PERSONAL_INFO.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white transition-colors"
+                className="p-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 hover:text-white transition-colors"
                 title="LinkedIn"
               >
                 <Linkedin className="w-4 h-4" />
@@ -140,7 +140,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 href={PERSONAL_INFO.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white transition-colors"
+                className="p-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 hover:text-white transition-colors"
                 title="GitHub"
               >
                 <Github className="w-4 h-4" />
@@ -148,8 +148,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
             </div>
           </div>
 
-          {/* Right Column: Interactive Form */}
-          <div className="lg:col-span-6 bg-neutral-800/60 p-6 sm:p-8 rounded-2xl">
+          {/* Right Column: Interactive Glass Form */}
+          <div className="lg:col-span-6 bg-white/10 backdrop-blur-md border border-white/15 p-6 sm:p-8 rounded-3xl">
             {isSubmitted ? (
               <div className="p-8 text-center space-y-4">
                 <div className="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto">
@@ -174,7 +174,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label className="text-xs text-neutral-400 block mb-1">
+                  <label className="text-xs text-slate-300 block mb-1.5">
                     Your Name
                   </label>
                   <input
@@ -183,12 +183,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     placeholder="e.g. Samuel Mensah"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl bg-neutral-900 text-white placeholder:text-neutral-500 text-xs focus:outline-none focus:ring-1 focus:ring-white transition-all"
+                    className="w-full px-4 py-2.5 rounded-2xl bg-white/10 border border-white/15 text-white placeholder:text-slate-400 text-xs focus:outline-none focus:ring-2 focus:ring-sky-400/60 transition-all"
                   />
                 </div>
 
                 <div>
-                  <label className="text-xs text-neutral-400 block mb-1">
+                  <label className="text-xs text-slate-300 block mb-1.5">
                     Your Email
                   </label>
                   <input
@@ -197,18 +197,18 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     placeholder="e.g. samuel@company.com"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl bg-neutral-900 text-white placeholder:text-neutral-500 text-xs focus:outline-none focus:ring-1 focus:ring-white transition-all"
+                    className="w-full px-4 py-2.5 rounded-2xl bg-white/10 border border-white/15 text-white placeholder:text-slate-400 text-xs focus:outline-none focus:ring-2 focus:ring-sky-400/60 transition-all"
                   />
                 </div>
 
                 <div>
-                  <label className="text-xs text-neutral-400 block mb-1">
+                  <label className="text-xs text-slate-300 block mb-1.5">
                     Focus / Discipline
                   </label>
                   <select
                     value={formData.projectType}
                     onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl bg-neutral-900 text-white text-xs focus:outline-none focus:ring-1 focus:ring-white transition-all"
+                    className="w-full px-4 py-2.5 rounded-2xl bg-slate-900/90 border border-white/15 text-white text-xs focus:outline-none focus:ring-2 focus:ring-sky-400/60 transition-all"
                   >
                     <option value="Full-Stack Web App">Software Engineering (React, TS, Python)</option>
                     <option value="Event Flyer / Branding">Graphic Design & Marketing Collateral</option>
@@ -218,7 +218,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 </div>
 
                 <div>
-                  <label className="text-xs text-neutral-400 block mb-1">
+                  <label className="text-xs text-slate-300 block mb-1.5">
                     Project Overview or Note
                   </label>
                   <textarea
@@ -227,13 +227,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     placeholder="Briefly describe what you are looking to build or achieve..."
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl bg-neutral-900 text-white placeholder:text-neutral-500 text-xs focus:outline-none focus:ring-1 focus:ring-white transition-all"
+                    className="w-full px-4 py-2.5 rounded-2xl bg-white/10 border border-white/15 text-white placeholder:text-slate-400 text-xs focus:outline-none focus:ring-2 focus:ring-sky-400/60 transition-all"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full py-3 rounded-xl bg-white hover:bg-neutral-100 text-neutral-950 font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  className="w-full py-3 rounded-full liquid-btn-glass text-slate-950 font-semibold text-xs flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>Transmit Inquiry</span>

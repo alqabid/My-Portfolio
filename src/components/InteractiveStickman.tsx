@@ -116,14 +116,14 @@ export const InteractiveStickman: React.FC<InteractiveStickmanProps> = memo(({
 
   if (variant === 'floating') {
     return (
-      <div className="fixed bottom-5 right-5 z-40 print:hidden select-none">
+      <div className="fixed bottom-20 lg:bottom-5 right-5 z-40 print:hidden select-none">
         {!minimized ? (
           <div className="flex flex-col items-end gap-2">
             {/* Speech Bubble */}
             {showBubble && (
-              <div className="bg-neutral-900 text-white text-xs rounded-2xl p-3.5 max-w-xs relative animate-fade-in">
+              <div className="liquid-glass-dark text-white text-xs rounded-2xl p-3.5 max-w-xs relative animate-fade-in">
                 <p className="leading-relaxed">{currentQuote}</p>
-                <div className="mt-2.5 pt-2 border-t border-neutral-800 flex items-center justify-between text-[10px] text-neutral-400">
+                <div className="mt-2.5 pt-2 border-t border-white/15 flex items-center justify-between text-[10px] text-slate-300">
                   <button
                     type="button"
                     onClick={handleNextQuote}
@@ -140,7 +140,6 @@ export const InteractiveStickman: React.FC<InteractiveStickmanProps> = memo(({
                     Dismiss
                   </button>
                 </div>
-                <div className="absolute -bottom-1.5 right-6 w-3 h-3 bg-neutral-900 rotate-45" />
               </div>
             )}
 
@@ -149,7 +148,7 @@ export const InteractiveStickman: React.FC<InteractiveStickmanProps> = memo(({
               <button
                 type="button"
                 onClick={() => setMinimized(true)}
-                className="text-[10px] text-neutral-400 hover:text-neutral-700 bg-neutral-100 px-2 py-1 rounded-md cursor-pointer transition-colors"
+                className="text-[10px] text-slate-600 hover:text-slate-900 liquid-btn-glass px-2.5 py-1 rounded-full cursor-pointer"
                 title="Minimize companion"
               >
                 Hide
@@ -157,7 +156,7 @@ export const InteractiveStickman: React.FC<InteractiveStickmanProps> = memo(({
               <div
                 ref={containerRef}
                 onClick={handleNextQuote}
-                className="w-15 h-15 rounded-full bg-neutral-100 hover:bg-neutral-200/80 flex items-center justify-center cursor-pointer active:scale-95 transition-transform relative"
+                className="w-15 h-15 rounded-full liquid-glass-card flex items-center justify-center cursor-pointer active:scale-95 transition-transform relative"
                 title="Click Abdul for a new thought!"
               >
                 <StickmanSVG
@@ -174,7 +173,7 @@ export const InteractiveStickman: React.FC<InteractiveStickmanProps> = memo(({
           <button
             type="button"
             onClick={() => setMinimized(false)}
-            className="w-11 h-11 rounded-full bg-neutral-900 text-white flex items-center justify-center hover:bg-neutral-800 transition-colors cursor-pointer"
+            className="w-11 h-11 rounded-full liquid-btn-dark text-white flex items-center justify-center cursor-pointer"
             title="Show Abdul Companion"
           >
             <span className="text-xs font-bold font-mono">AQ</span>
@@ -190,31 +189,30 @@ export const InteractiveStickman: React.FC<InteractiveStickmanProps> = memo(({
       ref={containerRef}
       className="relative w-full max-w-md mx-auto flex flex-col items-center select-none"
     >
-      {/* Speech Bubble */}
+      {/* 3D Liquid Glass Speech Bubble */}
       {showBubble && (
         <div
           key={quoteIndex}
-          className="mb-4 bg-neutral-900 text-white rounded-2xl p-4 sm:p-5 max-w-sm w-full text-center relative animate-fade-in"
+          className="mb-4 liquid-glass-dark text-white rounded-3xl p-4 sm:p-5 max-w-sm w-full text-center relative animate-fade-in"
         >
           <p className="text-xs sm:text-sm font-medium leading-relaxed">
             "{currentQuote}"
           </p>
-          <div className="mt-3 flex items-center justify-center gap-2 text-[11px] text-neutral-400">
+          <div className="mt-3 flex items-center justify-center gap-2 text-[11px] text-slate-300">
             <button
               type="button"
               onClick={handleNextQuote}
-              className="hover:text-white px-2.5 py-0.5 rounded bg-neutral-800 flex items-center gap-1 transition-colors cursor-pointer"
+              className="hover:text-white px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <span>Tap for next</span>
               <RefreshCw className="w-3 h-3" />
             </button>
           </div>
-          <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-neutral-900 rotate-45" />
         </div>
       )}
 
-      {/* Main Stickman Stage Card (Zero borders, soft neutral surface) */}
-      <div className="w-full bg-neutral-50 rounded-2xl p-6 sm:p-8 flex flex-col items-center justify-center relative overflow-hidden">
+      {/* Main Stickman 3D Liquid Glass Stage Card */}
+      <div className="w-full liquid-glass-card rounded-3xl p-6 sm:p-8 flex flex-col items-center justify-center relative overflow-hidden">
         <div
           onClick={handleNextQuote}
           className="cursor-pointer flex flex-col items-center animate-stickman-bob"
@@ -227,28 +225,28 @@ export const InteractiveStickman: React.FC<InteractiveStickmanProps> = memo(({
           />
 
           <div className="mt-4 flex items-center gap-2">
-            <span className="text-xs font-semibold text-neutral-900 font-display">
-              Abdul-Qabid (Stickman Edition)
+            <span className="text-xs font-semibold text-slate-900 font-display">
+              Abdul-Qabid (Interactive)
             </span>
-            <span className="text-[10px] text-neutral-400 font-mono bg-white px-2 py-0.5 rounded">
+            <span className="text-[10px] text-slate-700 font-mono liquid-glass-subcard px-2.5 py-0.5 rounded-full">
               {pose.toUpperCase()}
             </span>
           </div>
-          <span className="text-[11px] text-neutral-500 mt-0.5">
-            Tap avatar to interact & switch actions
+          <span className="text-[11px] text-slate-600 mt-1">
+            Tap avatar to interact &amp; switch actions
           </span>
         </div>
 
-        {/* Action Gesture Selector Chips */}
-        <div className="mt-6 pt-4 border-t border-neutral-200/50 flex flex-wrap items-center justify-center gap-1.5 w-full">
+        {/* 3D Liquid Glass Action Gesture Selector Pill */}
+        <div className="mt-6 p-1.5 rounded-full liquid-glass-pill flex flex-wrap items-center justify-center gap-1 w-full">
           <button
             type="button"
             onClick={() => {
               setPose('waving');
               setShowBubble(true);
             }}
-            className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors cursor-pointer flex items-center gap-1.5 ${
-              pose === 'waving' ? 'bg-neutral-900 text-white' : 'bg-white hover:bg-neutral-200/60 text-neutral-700'
+            className={`relative z-10 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+              pose === 'waving' ? 'liquid-glass-pill-active text-white' : 'text-slate-700 hover:bg-white/40'
             }`}
           >
             <span>Wave</span>
@@ -260,8 +258,8 @@ export const InteractiveStickman: React.FC<InteractiveStickmanProps> = memo(({
               setPose('coding');
               setShowBubble(true);
             }}
-            className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors cursor-pointer flex items-center gap-1.5 ${
-              pose === 'coding' ? 'bg-neutral-900 text-white' : 'bg-white hover:bg-neutral-200/60 text-neutral-700'
+            className={`relative z-10 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+              pose === 'coding' ? 'liquid-glass-pill-active text-white' : 'text-slate-700 hover:bg-white/40'
             }`}
           >
             <Code2 className="w-3.5 h-3.5" />
@@ -274,8 +272,8 @@ export const InteractiveStickman: React.FC<InteractiveStickmanProps> = memo(({
               setPose('glasses');
               setShowBubble(true);
             }}
-            className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors cursor-pointer flex items-center gap-1.5 ${
-              pose === 'glasses' ? 'bg-neutral-900 text-white' : 'bg-white hover:bg-neutral-200/60 text-neutral-700'
+            className={`relative z-10 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+              pose === 'glasses' ? 'liquid-glass-pill-active text-white' : 'text-slate-700 hover:bg-white/40'
             }`}
           >
             <Glasses className="w-3.5 h-3.5" />
@@ -288,8 +286,8 @@ export const InteractiveStickman: React.FC<InteractiveStickmanProps> = memo(({
               setPose('coffee');
               setShowBubble(true);
             }}
-            className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors cursor-pointer flex items-center gap-1.5 ${
-              pose === 'coffee' ? 'bg-neutral-900 text-white' : 'bg-white hover:bg-neutral-200/60 text-neutral-700'
+            className={`relative z-10 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+              pose === 'coffee' ? 'liquid-glass-pill-active text-white' : 'text-slate-700 hover:bg-white/40'
             }`}
           >
             <Coffee className="w-3.5 h-3.5" />

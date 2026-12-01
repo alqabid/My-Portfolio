@@ -74,16 +74,16 @@ export const ARWorld: React.FC<ARWorldProps> = () => {
           I design interactive augmented reality lenses, student campaign experiences, campus election filters, and festival visual systems using Lens Studio. Explore, test, and scan the live lenses below.
         </p>
 
-        {/* Aggregate Stats Cards (Clean Soft Neutral Surfaces, Zero Borders) */}
+        {/* Aggregate Stats Cards (3D Liquid Glass) */}
         <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="p-5 rounded-2xl bg-neutral-50">
-            <span className="font-display font-bold text-2xl text-neutral-950">{AR_LENSES.length}+</span>
-            <span className="text-xs text-neutral-500 block uppercase mt-1">Lenses Created</span>
+          <div className="p-5 rounded-3xl liquid-glass-card liquid-glass-card-hover">
+            <span className="font-display font-bold text-2xl text-slate-950">{AR_LENSES.length}+</span>
+            <span className="text-xs text-slate-600 block uppercase mt-1">Lenses Created</span>
           </div>
 
-          <div className="p-5 rounded-2xl bg-neutral-50">
-            <span className="font-display font-bold text-2xl text-neutral-950">850,000+</span>
-            <span className="text-xs text-neutral-500 block uppercase mt-1">Total Lens Views</span>
+          <div className="p-5 rounded-3xl liquid-glass-card liquid-glass-card-hover">
+            <span className="font-display font-bold text-2xl text-slate-950">850,000+</span>
+            <span className="text-xs text-slate-600 block uppercase mt-1">Total Lens Views</span>
           </div>
 
           {/* Snapchat Creator Link */}
@@ -91,14 +91,14 @@ export const ARWorld: React.FC<ARWorldProps> = () => {
             href={PERSONAL_INFO.snapchatCreator}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-5 rounded-2xl bg-neutral-50 hover:bg-neutral-100 transition-colors flex items-center justify-between group cursor-pointer"
+            className="p-5 rounded-3xl liquid-glass-card liquid-glass-card-hover flex items-center justify-between group cursor-pointer"
             title="Visit Snapchat Creator Hub"
           >
             <div>
-              <span className="font-display font-bold text-base text-neutral-950 block">Creator Hub</span>
-              <span className="text-xs text-neutral-500">Official Lens Profile →</span>
+              <span className="font-display font-bold text-base text-slate-950 block">Creator Hub</span>
+              <span className="text-xs text-slate-600">Official Lens Profile →</span>
             </div>
-            <ExternalLink className="w-4 h-4 text-neutral-400 group-hover:text-neutral-950 transition-colors" />
+            <ExternalLink className="w-4 h-4 text-slate-500 group-hover:text-slate-950 transition-colors" />
           </a>
 
           {/* Direct Snapchat Account */}
@@ -106,29 +106,29 @@ export const ARWorld: React.FC<ARWorldProps> = () => {
             href={PERSONAL_INFO.snapchatAccount}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-5 rounded-2xl bg-neutral-50 hover:bg-neutral-100 transition-colors flex items-center justify-between group cursor-pointer"
+            className="p-5 rounded-3xl liquid-glass-card liquid-glass-card-hover flex items-center justify-between group cursor-pointer"
             title="Add @big_qabid on Snapchat"
           >
             <div>
-              <span className="font-display font-bold text-base text-neutral-950 block">Add @big_qabid</span>
-              <span className="text-xs text-neutral-500">Snapchat Account →</span>
+              <span className="font-display font-bold text-base text-slate-950 block">Add @big_qabid</span>
+              <span className="text-xs text-slate-600">Snapchat Account →</span>
             </div>
-            <ExternalLink className="w-4 h-4 text-neutral-400 group-hover:text-neutral-950 transition-colors" />
+            <ExternalLink className="w-4 h-4 text-slate-500 group-hover:text-slate-950 transition-colors" />
           </a>
         </div>
       </div>
 
-      {/* Filter and Search Bar (Zero borders) */}
-      <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-2 rounded-2xl bg-neutral-50">
+      {/* Filter and Search Bar (3D Liquid Glass) */}
+      <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-2.5 rounded-3xl liquid-glass-card">
         <div className="flex flex-wrap items-center gap-1.5">
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setFilterCategory(cat)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
+              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                 filterCategory === cat
-                  ? 'bg-neutral-900 text-white'
-                  : 'text-neutral-600 hover:text-neutral-950 hover:bg-neutral-200/50'
+                  ? 'liquid-glass-pill-active text-white'
+                  : 'text-slate-700 hover:text-slate-950 hover:bg-white/50'
               }`}
             >
               {cat}
@@ -137,48 +137,48 @@ export const ARWorld: React.FC<ARWorldProps> = () => {
         </div>
 
         <div className="relative min-w-[200px] sm:w-64">
-          <Search className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             placeholder="Search lenses (e.g. SRC, RAVE)..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl bg-white text-neutral-900 placeholder:text-neutral-400 focus:outline-none"
+            className="w-full pl-9 pr-3 py-2 text-xs rounded-full liquid-glass-subcard text-slate-900 placeholder:text-slate-500 focus:outline-none"
           />
         </div>
       </div>
 
       {/* Lens Selector Grid */}
       <div className="mb-8 space-y-3">
-        <div className="flex items-center justify-between text-xs text-neutral-500">
-          <span className="font-medium text-neutral-900">
+        <div className="flex items-center justify-between text-xs text-slate-600">
+          <span className="font-semibold text-slate-900">
             Select Lens to Preview ({filteredLenses.length} Available)
           </span>
           <span>Click any lens to load its interactive unlock and scanner</span>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5 max-h-[300px] overflow-y-auto p-2 rounded-2xl bg-neutral-50">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5 max-h-[300px] overflow-y-auto p-3 rounded-3xl liquid-glass-card">
           {filteredLenses.map((lens, index) => {
             const isSelected = activeLens.id === lens.id;
             return (
               <button
                 key={lens.id}
                 onClick={() => setActiveLens(lens)}
-                className={`p-3 rounded-xl text-left transition-colors flex flex-col justify-between gap-2 cursor-pointer ${
+                className={`p-3 rounded-2xl text-left transition-all flex flex-col justify-between gap-2 cursor-pointer ${
                   isSelected
-                    ? 'bg-white shadow-sm font-semibold'
-                    : 'hover:bg-white/60 text-neutral-700'
+                    ? 'liquid-glass-pill-active text-white font-semibold'
+                    : 'liquid-glass-subcard hover:bg-white/75 text-slate-800'
                 }`}
               >
                 <div>
-                  <span className="text-[10px] text-neutral-400 block mb-0.5">
+                  <span className={`text-[10px] block mb-0.5 ${isSelected ? 'text-slate-300' : 'text-slate-400'}`}>
                     0{index + 1}
                   </span>
-                  <h4 className="text-xs text-neutral-950 line-clamp-1">
+                  <h4 className={`text-xs line-clamp-1 ${isSelected ? 'text-white' : 'text-slate-950'}`}>
                     {lens.name}
                   </h4>
                 </div>
-                <span className="text-[10px] text-neutral-500 truncate">
+                <span className={`text-[10px] truncate ${isSelected ? 'text-slate-300' : 'text-slate-500'}`}>
                   {lens.type}
                 </span>
               </button>
@@ -187,8 +187,8 @@ export const ARWorld: React.FC<ARWorldProps> = () => {
         </div>
       </div>
 
-      {/* MAIN AR LENS LIVE VIEWPORT (Restored earlier full preview experience) */}
-      <div className="rounded-2xl bg-neutral-50 p-6 sm:p-8 space-y-8">
+      {/* MAIN AR LENS LIVE VIEWPORT */}
+      <div className="rounded-3xl liquid-glass-card p-6 sm:p-8 space-y-8">
         {/* Header bar of selected lens */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-2">
           <div className="space-y-1">

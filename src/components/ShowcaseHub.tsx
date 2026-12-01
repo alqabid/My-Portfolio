@@ -93,35 +93,39 @@ export const ShowcaseHub: React.FC<ShowcaseHubProps> = ({
           </p>
         </div>
 
-        {/* Tab Pills (Clean, modern, interactive) */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
-          {tabs.map((tab) => {
-            const Icon = tab.icon;
-            const isActive = activeTab === tab.id;
+        {/* 3D Liquid Glass Capsule Tab Bar (Reference-inspired) */}
+        <div className="flex justify-start sm:justify-center">
+          <div className="liquid-glass-pill p-1.5 rounded-full flex items-center gap-1 overflow-x-auto max-w-full scrollbar-none">
+            {tabs.map((tab) => {
+              const Icon = tab.icon;
+              const isActive = activeTab === tab.id;
 
-            return (
-              <button
-                key={tab.id}
-                id={`tab-${tab.id}`}
-                onClick={() => setActiveTab(tab.id)}
-                className={`px-4 py-3 rounded-xl text-xs font-medium flex items-center gap-2.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                  isActive
-                    ? 'bg-neutral-900 text-white'
-                    : 'bg-neutral-100 hover:bg-neutral-200/80 text-neutral-700'
-                }`}
-              >
-                <Icon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-neutral-500'}`} />
-                <span className="font-semibold">{tab.label}</span>
-                <span
-                  className={`text-[10px] px-1.5 py-0.5 rounded font-mono ${
-                    isActive ? 'bg-neutral-800 text-neutral-300' : 'bg-white text-neutral-500'
+              return (
+                <button
+                  key={tab.id}
+                  id={`tab-${tab.id}`}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`relative z-10 px-4 sm:px-5 py-2.5 rounded-full text-xs font-semibold flex items-center gap-2 transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
+                    isActive
+                      ? 'liquid-glass-pill-active text-white'
+                      : 'text-slate-700 hover:text-slate-950 hover:bg-white/40'
                   }`}
                 >
-                  {tab.tag}
-                </span>
-              </button>
-            );
-          })}
+                  <Icon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-slate-600'}`} />
+                  <span>{tab.label}</span>
+                  <span
+                    className={`text-[10px] px-2 py-0.5 rounded-full font-mono ${
+                      isActive
+                        ? 'bg-white/15 text-white border border-white/20'
+                        : 'bg-white/60 text-slate-700'
+                    }`}
+                  >
+                    {tab.tag}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 
