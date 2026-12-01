@@ -69,13 +69,6 @@ export const WebsitePreview: React.FC<WebsitePreviewProps> = memo(({
     >
       {/* Glass Browser Chrome Header */}
       <div className="bg-slate-900/75 backdrop-blur-md px-3.5 py-2.5 border-b border-white/10 flex items-center justify-between gap-3 select-none">
-        {/* Window controls */}
-        <div className="flex items-center gap-1.5 shrink-0">
-          <div className="w-3 h-3 rounded-full bg-[#FF5F56]" />
-          <div className="w-3 h-3 rounded-full bg-[#FFBD2E]" />
-          <div className="w-3 h-3 rounded-full bg-[#27C93F]" />
-        </div>
-
         {/* Address Bar */}
         <div
           onClick={handleCopyUrl}

@@ -46,11 +46,6 @@ const StudentRecordsMiniUI: React.FC = memo(() => {
   return (
     <div className="w-full rounded-xl bg-[#111111] overflow-hidden flex flex-col" style={{ contain: 'layout paint style' }}>
       <div className="bg-[#1C1C1C] px-2.5 py-1.5 flex items-center justify-between text-[10px] font-mono text-neutral-300">
-        <div className="flex items-center gap-1">
-          <span className="w-2 h-2 rounded-full bg-[#FF5F56]" />
-          <span className="w-2 h-2 rounded-full bg-[#FFBD2E]" />
-          <span className="w-2 h-2 rounded-full bg-[#27C93F]" />
-        </div>
         <span className="truncate text-neutral-400">StudentRecords.jar — Java SE</span>
         <span className="text-emerald-400">OOP</span>
       </div>
@@ -120,11 +115,6 @@ const MusicPlayerMiniUI: React.FC = memo(() => {
   return (
     <div className="w-full rounded-xl bg-[#111111] overflow-hidden flex flex-col" style={{ contain: 'layout paint style' }}>
       <div className="bg-[#1C1C1C] px-2.5 py-1.5 flex items-center justify-between text-[10px] font-mono text-neutral-300">
-        <div className="flex items-center gap-1">
-          <span className="w-2 h-2 rounded-full bg-[#FF5F56]" />
-          <span className="w-2 h-2 rounded-full bg-[#FFBD2E]" />
-          <span className="w-2 h-2 rounded-full bg-[#27C93F]" />
-        </div>
         <span className="truncate text-neutral-400">QueuePlayer.exe — C# .NET</span>
         <span className="text-emerald-400">FIFO</span>
       </div>
@@ -231,12 +221,6 @@ const MiniCardPreview: React.FC<MiniCardPreviewProps> = memo(({
     >
       {/* Mini Glass Browser Chrome */}
       <div className="bg-slate-900/75 px-2.5 py-1.5 flex items-center justify-between gap-2 select-none border-b border-white/10">
-        <div className="flex items-center gap-1 shrink-0">
-          <span className="w-2 h-2 rounded-full bg-[#FF5F56]" />
-          <span className="w-2 h-2 rounded-full bg-[#FFBD2E]" />
-          <span className="w-2 h-2 rounded-full bg-[#27C93F]" />
-        </div>
-
         <div className="flex-1 min-w-0 px-2.5 py-0.5 rounded-full bg-white/10 flex items-center justify-between gap-1.5">
           <span className="text-[10px] font-mono text-slate-200 truncate">
             {cleanDomain}
