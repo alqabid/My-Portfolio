@@ -319,6 +319,36 @@ export const DesignWorld: React.FC<DesignWorldProps> = () => {
         )}
       </AnimatePresence>
 
+      {/* Horizontal Moving Canva Expertise Marquee */}
+      <div className="mb-8 relative rounded-full bg-neutral-100 border border-neutral-200/80 py-3 overflow-hidden select-none">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-neutral-100 to-transparent z-10"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-neutral-100 to-transparent z-10"
+        />
+        <div className="animate-marquee flex items-center gap-6 whitespace-nowrap text-xs font-semibold tracking-wide text-neutral-800">
+          {[0, 1].map((dup) => (
+            <div key={dup} className="flex items-center gap-6 pr-6">
+              <span className="text-neutral-950 font-display font-bold uppercase">
+                Canva Expert
+              </span>
+              <span className="text-neutral-400">·</span>
+              <span>5+ Years Experience in Canva</span>
+              <span className="text-neutral-400">·</span>
+              <span>Designing for Freelance &amp; Corporate Clients</span>
+              <span className="text-neutral-400">·</span>
+              <span>Event Flyers · Brand Identities · High-CTR Thumbnails</span>
+              <span className="text-neutral-400">·</span>
+              <span>Editable Canva Creator Templates</span>
+              <span className="text-neutral-400">·</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
       {/* Small Rectangular Canva Templates Card (Below Flyers) */}
       <div className="mb-10 flex justify-center">
         <div className="w-full max-w-md rounded-3xl bg-white border border-neutral-200/90 shadow-[0_20px_50px_-16px_rgba(15,23,42,0.14)] overflow-hidden">
