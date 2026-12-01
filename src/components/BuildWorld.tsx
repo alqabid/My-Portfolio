@@ -602,7 +602,7 @@ export const BuildWorld: React.FC<BuildWorldProps> = ({ onOpenCaseStudy }) => {
               url={activeProject.liveUrl}
               title={activeProject.title}
               tagline={activeProject.tagline}
-              heightClass="h-96 sm:h-[480px]"
+              heightClass="h-60 sm:h-96 lg:h-[480px]"
               allowLiveIframe={false}
             />
           )}

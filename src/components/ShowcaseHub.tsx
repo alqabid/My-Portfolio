@@ -92,9 +92,9 @@ export const ShowcaseHub: React.FC<ShowcaseHubProps> = ({
           Switch between software engineering, graphic design, augmented reality lenses, and technical stack.
         </p>
 
-        {/* Clean Editorial Pill Tabs */}
+        {/* Clean Editorial Pill Tabs (2x2 Grid on Mobile, Capsule on Desktop) */}
         <div className="flex justify-center pt-2">
-          <div className="p-1.5 rounded-full bg-neutral-100 border border-neutral-200/80 flex items-center gap-1 overflow-x-auto max-w-full scrollbar-none">
+          <div className="w-full sm:w-auto p-1.5 rounded-2xl sm:rounded-full bg-neutral-100 border border-neutral-200/80 grid grid-cols-2 sm:inline-flex items-center gap-1">
             {tabs.map((tab) => {
               const Icon = tab.icon;
               const isActive = activeTab === tab.id;
@@ -104,16 +104,16 @@ export const ShowcaseHub: React.FC<ShowcaseHubProps> = ({
                   key={tab.id}
                   id={`tab-${tab.id}`}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`px-4 sm:px-5 py-2 rounded-full text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+                  className={`px-3 sm:px-5 py-2.5 sm:py-2 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1.5 sm:gap-2 transition-all cursor-pointer whitespace-nowrap ${
                     isActive
                       ? 'bg-neutral-950 text-white shadow-sm'
                       : 'text-neutral-600 hover:text-neutral-950 hover:bg-white/70'
                   }`}
                 >
-                  <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-white' : 'text-neutral-500'}`} />
-                  <span>{tab.label}</span>
+                  <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-white' : 'text-neutral-500'}`} />
+                  <span className="truncate">{tab.label}</span>
                   <span
-                    className={`text-[10px] px-2 py-0.5 rounded-full font-mono ${
+                    className={`hidden md:inline-block text-[10px] px-2 py-0.5 rounded-full font-mono ${
                       isActive
                         ? 'bg-white/15 text-neutral-200'
                         : 'bg-white text-neutral-500'

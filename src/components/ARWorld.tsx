@@ -260,7 +260,7 @@ export const ARWorld: React.FC<ARWorldProps> = () => {
               url={activeUnlockUrl}
               title={`${activeLens.name} — Snapchat AR Lens`}
               tagline={activeLens.description}
-              heightClass="h-96 sm:h-[480px]"
+              heightClass="h-60 sm:h-96 lg:h-[480px]"
               allowLiveIframe={false}
             />
           </div>

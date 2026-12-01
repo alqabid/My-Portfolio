@@ -17,7 +17,7 @@ export const AboutSection: React.FC = () => {
   ) || experience[0];
 
   return (
-    <section id="about" className="py-16 px-4 sm:px-8 max-w-7xl mx-auto space-y-8">
+    <section id="about" className="py-12 sm:py-16 px-4 sm:px-8 max-w-7xl mx-auto space-y-6 sm:space-y-8">
       {/* Section Header */}
       <div>
         <span className="text-xs font-semibold text-neutral-500 uppercase tracking-wider block mb-1">

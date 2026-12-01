@@ -53,9 +53,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   };
 
   return (
-    <section id="contact" className="py-20 px-4 sm:px-8 max-w-7xl mx-auto">
-      <div className="rounded-3xl editorial-dark-card text-white p-8 sm:p-12 relative overflow-hidden">
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+    <section id="contact" className="py-12 sm:py-20 px-4 sm:px-8 max-w-7xl mx-auto">
+      <div className="rounded-3xl editorial-dark-card text-white p-5 sm:p-10 lg:p-12 relative overflow-hidden">
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left Column: Direct Links & Narrative */}
           <div className="lg:col-span-6 space-y-6">
             <div>
@@ -149,7 +149,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
           </div>
 
           {/* Right Column: Interactive Glass Form */}
-          <div className="lg:col-span-6 bg-white/10 backdrop-blur-md border border-white/15 p-6 sm:p-8 rounded-3xl">
+          <div className="lg:col-span-6 bg-white/10 backdrop-blur-md border border-white/15 p-4 sm:p-8 rounded-2xl sm:rounded-3xl">
             {isSubmitted ? (
               <div className="p-8 text-center space-y-4">
                 <div className="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto">
