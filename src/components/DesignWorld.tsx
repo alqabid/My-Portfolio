@@ -64,6 +64,7 @@ export const DesignWorld: React.FC<DesignWorldProps> = () => {
   const categories = useMemo(() => [
     { id: 'all', label: 'All Work' },
     { id: 'flyers', label: 'Flyers & Events' },
+    { id: 'thumbnails', label: 'Thumbnails' },
     { id: 'branding', label: 'Logos & Branding' },
     { id: 'posters', label: 'Posters' },
     { id: 'social', label: 'Social Content' },
@@ -75,6 +76,8 @@ export const DesignWorld: React.FC<DesignWorldProps> = () => {
       let matchesCategory = true;
       if (selectedCategory === 'flyers') {
         matchesCategory = item.category === 'flyers' || item.tags.some(t => t.toLowerCase().includes('flyer'));
+      } else if (selectedCategory === 'thumbnails') {
+        matchesCategory = item.category === 'thumbnails' || item.tags.some(t => t.toLowerCase().includes('thumbnail'));
       } else if (selectedCategory === 'posters') {
         matchesCategory = item.category === 'posters' || item.tags.some(t => t.toLowerCase().includes('poster'));
       } else if (selectedCategory === 'branding') {

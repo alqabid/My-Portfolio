@@ -320,6 +320,26 @@ export const BUILD_PROJECTS: Project[] = [
 
 export const DESIGN_ITEMS: DesignItem[] = [
   {
+    id: 'design-larruso-vapour-thumb',
+    title: 'Fun Corner — Larruso Vapour',
+    category: 'thumbnails',
+    clientOrProject: 'Fun Corner YouTube',
+    tools: ['Affinity', 'Canva'],
+    imageUrl: '/design/design-30.jpg',
+    tags: ['thumbnail', 'youtube', 'high-ctr', 'entertainment'],
+    description: 'High-CTR YouTube thumbnail featuring bold 3D typography, social proof collage, and focal subject compositing.'
+  },
+  {
+    id: 'design-come-with-chow',
+    title: 'Come with Chow — Aku Sika Agyarko Nora',
+    category: 'flyers',
+    clientOrProject: 'UMaT SRC · Essikado',
+    tools: ['Canva', 'Affinity'],
+    imageUrl: '/design/design-31.jpg',
+    tags: ['flyer', 'event', 'umat', 'src'],
+    description: 'Vibrant food & campus engagement event flyer for UMaT Essikado SRC campaign.'
+  },
+  {
     id: 'design-proof2pay-office',
     title: 'Proof2Pay — Step Into Any Office',
     category: 'posters',
