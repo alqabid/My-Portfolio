@@ -320,6 +320,96 @@ export const BUILD_PROJECTS: Project[] = [
 
 export const DESIGN_ITEMS: DesignItem[] = [
   {
+    id: 'design-adk-western-bakery-logo',
+    title: 'ADK Western Bakery — Brand Logo & Mascot',
+    category: 'logos',
+    clientOrProject: 'ADK Western Bakery',
+    tools: ['Canva', 'Affinity'],
+    imageUrl: '/design/design-33.jpg',
+    tags: ['logo', 'branding', 'mascot', 'bakery', 'adk'],
+    description: 'Warm illustrated baker mascot logo and wordmark for ADK Western Bakery ("Quality in Every Slice").'
+  },
+  {
+    id: 'design-adk-takoradi-launch',
+    title: 'ADK Western Bakery — Coming to Takoradi',
+    category: 'flyers',
+    clientOrProject: 'ADK Western Bakery',
+    tools: ['Canva'],
+    imageUrl: '/design/design-34.jpg',
+    tags: ['flyer', 'launch', 'takoradi', 'bakery', 'adk'],
+    description: 'Launch announcement flyer for ADK Western Bakery expanding to Takoradi with bold typography and contact CTA.'
+  },
+  {
+    id: 'design-continental-christmas',
+    title: 'Continental Money Transfer — Merry Christmas',
+    category: 'social',
+    clientOrProject: 'Continental Money Transfer',
+    tools: ['Canva', 'Affinity'],
+    imageUrl: '/design/design-35.jpg',
+    tags: ['social', 'fintech', 'christmas', 'festive', 'continental'],
+    description: 'Festive holiday campaign graphic for Continental Money Transfer featuring floating notification cards and cheerful lifestyle imagery.'
+  },
+  {
+    id: 'design-junipay-christmas',
+    title: 'Junipay — Season of Joy Merry Christmas',
+    category: 'social',
+    clientOrProject: 'Juni Ghana Limited · Junipay',
+    tools: ['Canva', 'Affinity'],
+    imageUrl: '/design/design-39.jpg',
+    tags: ['social', 'fintech', 'christmas', 'junipay', 'festive'],
+    description: 'Holiday greeting visual for Junipay celebrating seamless payments and festive cheer with 3D ornaments and rich crimson depth.'
+  },
+  {
+    id: 'design-adk-tell-a-friend',
+    title: 'ADK Western Bakery — Tell a Friend',
+    category: 'social',
+    clientOrProject: 'ADK Western Bakery',
+    tools: ['Canva'],
+    imageUrl: '/design/design-36.jpg',
+    tags: ['social', 'campaign', 'bakery', 'takoradi', 'adk'],
+    description: 'Social teaser post featuring a branded kraft bread bag and glassmorphic callout overlays for ADK Western Bakery.'
+  },
+  {
+    id: 'design-adk-fresh-from-oven',
+    title: 'ADK Western Bakery — Fresh From the Oven',
+    category: 'social',
+    clientOrProject: 'ADK Western Bakery',
+    tools: ['Canva'],
+    imageUrl: '/design/design-37.jpg',
+    tags: ['social', 'lifestyle', 'bakery', 'adk'],
+    description: 'Conversational lifestyle social graphic highlighting soft, warm loaves fresh from the oven.'
+  },
+  {
+    id: 'design-adk-wait-did-you-hear',
+    title: 'ADK Western Bakery — Coming This Saturday',
+    category: 'social',
+    clientOrProject: 'ADK Western Bakery',
+    tools: ['Canva'],
+    imageUrl: '/design/design-38.jpg',
+    tags: ['social', 'teaser', 'takoradi', 'bakery', 'adk'],
+    description: 'Word-of-mouth campaign visual building anticipation for ADK Western Bakery’s Saturday arrival in Takoradi.'
+  },
+  {
+    id: 'design-adk-want-breads-dark',
+    title: 'ADK Western Bakery — You Want Breads? (Dark Edition)',
+    category: 'flyers',
+    clientOrProject: 'ADK Western Bakery',
+    tools: ['Canva'],
+    imageUrl: '/design/design-40.jpg',
+    tags: ['flyer', 'promo', 'bakery', 'takoradi', 'adk'],
+    description: 'Rich espresso-brown promotional flyer for ADK Western Bakery showcasing artisanal loaves and direct ordering details.'
+  },
+  {
+    id: 'design-adk-want-breads-light',
+    title: 'ADK Western Bakery — You Want Breads? (Warm Edition)',
+    category: 'flyers',
+    clientOrProject: 'ADK Western Bakery',
+    tools: ['Canva'],
+    imageUrl: '/design/design-41.jpg',
+    tags: ['flyer', 'promo', 'bakery', 'takoradi', 'adk'],
+    description: 'Warm golden-cream promotional flyer variant for ADK Western Bakery with high-contrast ordering bar.'
+  },
+  {
     id: 'design-proof2pay-founder-poster',
     title: 'Proof2Pay — Skills & Portfolios Over Experience',
     category: 'posters',
