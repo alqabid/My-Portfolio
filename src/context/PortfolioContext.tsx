@@ -227,6 +227,13 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
             projectsList.splice(1, 0, defaultProof2Pay);
           }
         }
+        const hasQabStudio = projectsList.some((p) => p.id === 'qab-studio');
+        if (!hasQabStudio) {
+          const defaultQabStudio = DEFAULT_BUILD_PROJECTS.find((p) => p.id === 'qab-studio');
+          if (defaultQabStudio) {
+            projectsList.splice(1, 0, defaultQabStudio);
+          }
+        }
         const hasWonkyendi = projectsList.some((p) => p.id === 'wonkyendi');
         if (!hasWonkyendi) {
           const defaultWonkyendi = DEFAULT_BUILD_PROJECTS.find((p) => p.id === 'wonkyendi');

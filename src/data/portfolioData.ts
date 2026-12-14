@@ -115,6 +115,40 @@ export const BUILD_PROJECTS: Project[] = [
     githubUrl: 'https://github.com/alqabid/Proof2Pay'
   },
   {
+    id: 'qab-studio',
+    title: 'QAB Studio',
+    category: 'build',
+    subtitle: 'AI-Powered YouTube Content Production & Automation Platform (Active Dev)',
+    tagline: 'Automating YouTube research, clipping, news, documentaries, 2D cartoons, and publishing in one dashboard.',
+    description: 'QAB Studio is a personal AI-powered content production platform designed to automate and simplify the YouTube content creation process—from research and content discovery to video production, rendering, and publishing—with a self-healing GitHub Actions backend.',
+    problem: 'Handling research, clipping, scripting, voiceovers, video editing, and YouTube publishing manually across separate tools slows down consistent multi-format content production.',
+    solution: 'Built a unified production dashboard integrating Smart Video & Movie Clipping, Automated News Production, AI Documentary Studio, 2D Cartoon Studio, YouTube Data API v3 publishing, and a self-healing GitHub Actions backend that diagnoses errors, attempts fixes, and runs tests.',
+    architecture: [
+      'Dashboard & Rendering: React frontend on Vercel paired with Remotion, FFmpeg, yt-dlp, and Deno media pipelines',
+      'AI & Audio Intelligence: Gemini for research & scripting, Whisper/Groq for fast transcription, captioning & translation',
+      'Automated Publishing: Direct YouTube Data API v3 integration pushing Shorts and long-form uploads to @qabid1',
+      'Self-Healing Backend: Experimental GitHub Actions pipeline that analyses workflow errors, attempts code fixes, and runs recovery tests'
+    ],
+    features: [
+      'Smart Video & Movie Clipping: Finds key moments, extracts clips, translates captions, and formats vertical Shorts',
+      'Automated News Production: Monitors trending topics, researches stories, sources footage, and generates voiced videos',
+      'AI Documentary & 2D Cartoon Studios: Researches & verifies sources for documentaries and experiments with lip-synced 2D animation',
+      'Self-Healing Automation & Publishing: Automated YouTube publishing plus GitHub Actions error analysis and recovery'
+    ],
+    technologies: ['React', 'Vercel', 'GitHub Actions', 'Remotion', 'FFmpeg', 'yt-dlp', 'Deno', 'Whisper/Groq', 'Gemini', 'YouTube Data API v3'],
+    metrics: [
+      { label: 'Status', value: 'Active Dev' },
+      { label: 'Workflows', value: '4 Studios' },
+      { label: 'Channel', value: '@qabid1' }
+    ],
+    previewType: 'interactive',
+    previewUrl: 'https://api.microlink.io?url=https%3A%2F%2Fqab-studio-sage.vercel.app&screenshot=true&meta=false&embed=screenshot.url',
+    accentColor: '#111111',
+    role: 'Creator & Full-Stack AI Engineer',
+    liveUrl: 'https://qab-studio-sage.vercel.app/',
+    githubUrl: 'https://github.com/alqabid'
+  },
+  {
     id: 'wonkyendi',
     title: 'Wonkyendi',
     category: 'build',
@@ -1118,6 +1152,19 @@ Interested in building scalable digital products and using technology, creativit
         'Designed high-trust editorial UI/UX and promotional campaign collateral to drive early talent and employer adoption.'
       ],
       technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Product Design', 'Vercel']
+    },
+    {
+      title: 'QAB STUDIO – AI YOUTUBE PRODUCTION & AUTOMATION PLATFORM',
+      role: 'Creator & Full-Stack AI Engineer (Active Development)',
+      subtitle: 'Unified AI Dashboard for Clipping, News, Documentaries, 2D Cartoons & YouTube Publishing',
+      liveUrl: 'https://qab-studio-sage.vercel.app/',
+      githubUrl: 'https://github.com/alqabid',
+      highlights: [
+        'Built an end-to-end AI content production platform uniting Smart Video & Movie Clipping, Automated News, AI Documentary Studio, and 2D Cartoon Studio.',
+        'Engineered media & AI pipelines using Remotion, FFmpeg, yt-dlp, Deno, Whisper/Groq, Gemini, and YouTube Data API v3.',
+        'Implemented an experimental self-healing GitHub Actions backend that analyses production errors, attempts fixes, and runs recovery tests.'
+      ],
+      technologies: ['React', 'Vercel', 'GitHub Actions', 'Remotion', 'FFmpeg', 'yt-dlp', 'Deno', 'Whisper/Groq', 'Gemini', 'YouTube Data API v3']
     },
     {
       title: 'MEDVISION – AI-POWERED MEDICAL IMAGE DIAGNOSIS',

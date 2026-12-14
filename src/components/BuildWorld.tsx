@@ -413,7 +413,7 @@ export const BuildWorld: React.FC<BuildWorldProps> = ({ onOpenCaseStudy }) => {
               {liveProjects.map((proj) => {
                 const isSelected = proj.id === activeProject.id;
                 const health = healthMap[proj.id];
-                const isOngoing = proj.id === 'wonkyendi' || proj.id === 'proof2pay';
+                const isOngoing = proj.id === 'wonkyendi' || proj.id === 'proof2pay' || proj.id === 'qab-studio';
 
                 return (
                   <button
