@@ -6,20 +6,35 @@ interface SkillConstellationProps {
   onSetCursor?: (type: CursorType, text?: string) => void;
 }
 
+interface SkillItem {
+  name: string;
+  level: string;
+  pct: number;
+  logo: string;
+}
+
+interface SkillCategory {
+  title: string;
+  icon: React.ComponentType<{ className?: string }>;
+  accent: string;
+  description: string;
+  skills: SkillItem[];
+}
+
 export const SkillConstellation: React.FC<SkillConstellationProps> = () => {
-  const skillCategories = [
+  const skillCategories: SkillCategory[] = [
     {
       title: 'Frontend Engineering',
       icon: Code2,
       accent: 'from-sky-500 to-cyan-400',
       description: 'Modern component-driven web interfaces, state management, and responsive layouts.',
       skills: [
-        { name: 'React', level: 'Advanced', pct: 92 },
-        { name: 'TypeScript', level: 'Proficient', pct: 86 },
-        { name: 'JavaScript (ES6+)', level: 'Advanced', pct: 94 },
-        { name: 'Tailwind CSS', level: 'Advanced', pct: 95 },
-        { name: 'Vite', level: 'Proficient', pct: 88 },
-        { name: 'HTML5 & CSS3', level: 'Advanced', pct: 96 }
+        { name: 'React', level: 'Advanced', pct: 92, logo: '/skills/react.svg' },
+        { name: 'TypeScript', level: 'Proficient', pct: 86, logo: '/skills/typescript.svg' },
+        { name: 'JavaScript (ES6+)', level: 'Advanced', pct: 94, logo: '/skills/javascript.svg' },
+        { name: 'Tailwind CSS', level: 'Advanced', pct: 95, logo: '/skills/tailwindcss.svg' },
+        { name: 'Vite', level: 'Proficient', pct: 88, logo: '/skills/vite.svg' },
+        { name: 'HTML5 & CSS3', level: 'Advanced', pct: 96, logo: '/skills/html5.svg' }
       ]
     },
     {
@@ -28,12 +43,12 @@ export const SkillConstellation: React.FC<SkillConstellationProps> = () => {
       accent: 'from-emerald-500 to-teal-400',
       description: 'REST API design, backend integration, and microservices.',
       skills: [
-        { name: 'Python', level: 'Proficient', pct: 88 },
-        { name: 'FastAPI', level: 'Proficient', pct: 85 },
-        { name: 'REST APIs & Integration', level: 'Proficient', pct: 90 },
-        { name: 'SQL & Databases', level: 'Working', pct: 80 },
-        { name: 'Node.js', level: 'Working', pct: 78 },
-        { name: 'Java, C++, C#, PHP', level: 'Academic/Working', pct: 82 }
+        { name: 'Python', level: 'Proficient', pct: 88, logo: '/skills/python.svg' },
+        { name: 'FastAPI', level: 'Proficient', pct: 85, logo: '/skills/fastapi.svg' },
+        { name: 'REST APIs & Integration', level: 'Proficient', pct: 90, logo: '/skills/postman.svg' },
+        { name: 'SQL & Databases', level: 'Working', pct: 80, logo: '/skills/postgresql.svg' },
+        { name: 'Node.js', level: 'Working', pct: 78, logo: '/skills/nodejs.svg' },
+        { name: 'Java, C++, C#, PHP', level: 'Academic/Working', pct: 82, logo: '/skills/java.svg' }
       ]
     },
     {
@@ -42,11 +57,11 @@ export const SkillConstellation: React.FC<SkillConstellationProps> = () => {
       accent: 'from-violet-500 to-fuchsia-400',
       description: 'High-converting promotional marketing materials, flyers, and interface design.',
       skills: [
-        { name: 'Canva (Advanced)', level: 'Expert', pct: 96 },
-        { name: 'Affinity', level: 'Advanced', pct: 90 },
-        { name: 'Figma', level: 'Proficient', pct: 85 },
-        { name: 'Visual Brand Identity', level: 'Advanced', pct: 92 },
-        { name: 'High-CTR Asset Creation', level: 'Advanced', pct: 90 }
+        { name: 'Canva (Advanced)', level: 'Expert', pct: 96, logo: '/skills/canva.svg' },
+        { name: 'Affinity', level: 'Advanced', pct: 90, logo: '/skills/affinity.svg' },
+        { name: 'Figma', level: 'Proficient', pct: 85, logo: '/skills/figma.svg' },
+        { name: 'FFmpeg & Video Media', level: 'Proficient', pct: 86, logo: '/skills/ffmpeg.svg' },
+        { name: 'GitHub & Design Ops', level: 'Advanced', pct: 90, logo: '/skills/github.svg' }
       ]
     },
     {
@@ -55,12 +70,12 @@ export const SkillConstellation: React.FC<SkillConstellationProps> = () => {
       accent: 'from-amber-500 to-orange-400',
       description: 'Computer vision classification, augmented reality lenses, and rapid AI tooling.',
       skills: [
-        { name: 'Snapchat Lens Studio', level: 'Advanced', pct: 92 },
-        { name: 'Computer Vision (CNNs)', level: 'Applied', pct: 84 },
-        { name: 'Prompt Engineering', level: 'Advanced', pct: 94 },
-        { name: 'Model Evaluation', level: 'Applied', pct: 82 },
-        { name: '3D AR Assets', level: 'Proficient', pct: 86 },
-        { name: 'Rapid Prototyping', level: 'Advanced', pct: 93 }
+        { name: 'Snapchat Lens Studio', level: 'Advanced', pct: 92, logo: '/skills/snapchat.svg' },
+        { name: 'TensorFlow / CNNs', level: 'Applied', pct: 84, logo: '/skills/tensorflow.svg' },
+        { name: 'Gemini & Prompt AI', level: 'Advanced', pct: 94, logo: '/skills/gemini.svg' },
+        { name: 'OpenCV Vision', level: 'Applied', pct: 82, logo: '/skills/opencv.svg' },
+        { name: 'Blender / 3D AR Assets', level: 'Proficient', pct: 86, logo: '/skills/blender.svg' },
+        { name: 'Vercel Cloud Deploy', level: 'Advanced', pct: 93, logo: '/skills/vercel.svg' }
       ]
     }
   ];
@@ -104,17 +119,26 @@ export const SkillConstellation: React.FC<SkillConstellationProps> = () => {
                   </div>
                 </div>
 
-                {/* Visual Skills Grid */}
+                {/* Visual Skills Grid with Raw App & Tech Logos */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
                   {category.skills.map((skill) => (
                     <div
                       key={skill.name}
-                      className="p-3 rounded-2xl bg-white border border-neutral-200/70 flex flex-col gap-2"
+                      className="p-3 rounded-2xl bg-white border border-neutral-200/70 flex flex-col gap-2.5"
                     >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-semibold text-neutral-950 truncate">
-                          {skill.name}
-                        </span>
+                      <div className="flex items-center justify-between gap-2.5">
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <div className="w-8 h-8 rounded-xl bg-neutral-50 border border-neutral-200/70 flex items-center justify-center p-1.5 shrink-0">
+                            <img
+                              src={skill.logo}
+                              alt={`${skill.name} logo`}
+                              className="w-full h-full object-contain"
+                            />
+                          </div>
+                          <span className="text-xs font-semibold text-neutral-950 truncate">
+                            {skill.name}
+                          </span>
+                        </div>
                         <span className="text-[10px] font-medium text-neutral-500 shrink-0">
                           {skill.level}
                         </span>
