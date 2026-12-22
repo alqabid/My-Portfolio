@@ -312,7 +312,7 @@ export const BUILD_PROJECTS: Project[] = [
       { label: 'Platform', value: 'Desktop App' }
     ],
     previewType: 'image',
-    previewUrl: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80',
+    previewUrl: '',
     accentColor: '#FFF35C',
     role: 'Software Developer',
     githubUrl: 'https://github.com/alqabid'
@@ -345,7 +345,7 @@ export const BUILD_PROJECTS: Project[] = [
       { label: 'Language', value: 'C# / .NET' }
     ],
     previewType: 'image',
-    previewUrl: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80',
+    previewUrl: '',
     accentColor: '#C9B8FF',
     role: 'Software Developer',
     githubUrl: 'https://github.com/alqabid'
@@ -772,7 +772,7 @@ export const AR_LENSES: ARLens[] = [
     },
     accentColor: '#FFF35C',
     interactiveType: 'cyberpunk',
-    previewGifOrImg: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=600&q=80',
+    previewGifOrImg: '',
     lensUrl: 'https://www.snapchat.com/unlock/?type=SNAPCODE&uuid=2045837fbd664d02a436160ffec77fb7&metadata=01'
   },
   {
@@ -808,7 +808,7 @@ export const AR_LENSES: ARLens[] = [
     },
     accentColor: '#FFB7D5',
     interactiveType: 'sunglasses',
-    previewGifOrImg: 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=600&q=80',
+    previewGifOrImg: '',
     lensUrl: 'https://www.snapchat.com/unlock/?type=SNAPCODE&uuid=db5abd7c2e904146a347d83f5e79aeae&metadata=01'
   },
   {
@@ -880,7 +880,7 @@ export const AR_LENSES: ARLens[] = [
     },
     accentColor: '#FFB7D5',
     interactiveType: 'particles',
-    previewGifOrImg: 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=600&q=80',
+    previewGifOrImg: '',
     lensUrl: 'https://www.snapchat.com/unlock/?type=SNAPCODE&uuid=4e34baff42974e21ad5a79d5ef5ac533&metadata=01'
   },
   {
@@ -914,7 +914,7 @@ export const AR_LENSES: ARLens[] = [
     },
     accentColor: '#FFF35C',
     interactiveType: 'aura',
-    previewGifOrImg: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=600&q=80',
+    previewGifOrImg: '',
     lensUrl: 'https://creator.snapchat.com/creator/zVAqoADqQn9UCriV-MlElg'
   },
   {
@@ -931,7 +931,7 @@ export const AR_LENSES: ARLens[] = [
     },
     accentColor: '#FFB7D5',
     interactiveType: 'aura',
-    previewGifOrImg: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=600&q=80',
+    previewGifOrImg: '',
     lensUrl: 'https://creator.snapchat.com/creator/zVAqoADqQn9UCriV-MlElg'
   },
   {
@@ -965,7 +965,7 @@ export const AR_LENSES: ARLens[] = [
     },
     accentColor: '#B9F5D0',
     interactiveType: 'cyberpunk',
-    previewGifOrImg: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80',
+    previewGifOrImg: '',
     lensUrl: 'https://creator.snapchat.com/creator/zVAqoADqQn9UCriV-MlElg'
   },
   {
@@ -982,7 +982,7 @@ export const AR_LENSES: ARLens[] = [
     },
     accentColor: '#FFF35C',
     interactiveType: 'particles',
-    previewGifOrImg: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=600&q=80',
+    previewGifOrImg: '',
     lensUrl: 'https://creator.snapchat.com/creator/zVAqoADqQn9UCriV-MlElg'
   },
   {
@@ -999,7 +999,7 @@ export const AR_LENSES: ARLens[] = [
     },
     accentColor: '#FFB7D5',
     interactiveType: 'cyberpunk',
-    previewGifOrImg: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=600&q=80',
+    previewGifOrImg: '',
     lensUrl: 'https://creator.snapchat.com/creator/zVAqoADqQn9UCriV-MlElg'
   },
   {
@@ -1016,7 +1016,7 @@ export const AR_LENSES: ARLens[] = [
     },
     accentColor: '#C9B8FF',
     interactiveType: 'sunglasses',
-    previewGifOrImg: 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=600&q=80',
+    previewGifOrImg: '',
     lensUrl: 'https://creator.snapchat.com/creator/zVAqoADqQn9UCriV-MlElg'
   },
   {

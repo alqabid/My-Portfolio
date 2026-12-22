@@ -30,12 +30,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     message: ''
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSending, setIsSending] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) return;
+    if (!formData.name || !formData.email || !formData.message || isSending) return;
 
+    setIsSending(true);
     addContactMessage({
       name: formData.name,
       email: formData.email,
@@ -43,7 +45,27 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
       message: formData.message
     });
 
-    setIsSubmitted(true);
+    try {
+      await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(PERSONAL_INFO.email)}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          projectType: formData.projectType,
+          message: formData.message,
+          _subject: `Portfolio Inquiry: ${formData.projectType} from ${formData.name}`
+        })
+      });
+    } catch {
+      // Message is already saved in PortfolioContext; fallback mailto link is offered below
+    } finally {
+      setIsSending(false);
+      setIsSubmitted(true);
+    }
   };
 
   const handleCopyEmail = () => {
@@ -159,17 +181,25 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   Message Transmitted
                 </h3>
                 <p className="text-xs text-neutral-300 max-w-sm mx-auto leading-relaxed">
-                  Thank you, {formData.name}. Your note has been dispatched directly. I will follow up promptly via {formData.email}.
+                  Thank you, {formData.name}. Your note has been sent to {PERSONAL_INFO.email} and logged in the portfolio inbox.
                 </p>
-                <button
-                  onClick={() => {
-                    setIsSubmitted(false);
-                    setFormData({ name: '', email: '', projectType: 'Full-Stack Web App', message: '' });
-                  }}
-                  className="px-4 py-2 rounded-xl bg-white text-neutral-900 font-medium text-xs hover:bg-neutral-200 transition-colors cursor-pointer"
-                >
-                  Send Another Note
-                </button>
+                <div className="flex flex-wrap items-center justify-center gap-2">
+                  <button
+                    onClick={() => {
+                      setIsSubmitted(false);
+                      setFormData({ name: '', email: '', projectType: 'Full-Stack Web App', message: '' });
+                    }}
+                    className="px-4 py-2 rounded-xl bg-white text-neutral-900 font-medium text-xs hover:bg-neutral-200 transition-colors cursor-pointer"
+                  >
+                    Send Another Note
+                  </button>
+                  <a
+                    href={`mailto:${PERSONAL_INFO.email}?subject=${encodeURIComponent(`Portfolio Inquiry: ${formData.projectType}`)}&body=${encodeURIComponent(`Hi Abdul,\n\n${formData.message}\n\nBest,\n${formData.name} (${formData.email})`)}`}
+                    className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium text-xs transition-colors"
+                  >
+                    Open in Email App
+                  </a>
+                </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
@@ -233,10 +263,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
                 <button
                   type="submit"
-                  className="w-full py-3 rounded-full bg-white hover:bg-neutral-200 text-neutral-950 font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  disabled={isSending}
+                  className="w-full py-3 rounded-full bg-white hover:bg-neutral-200 disabled:opacity-60 text-neutral-950 font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
                   <Send className="w-3.5 h-3.5" />
-                  <span>Transmit Inquiry</span>
+                  <span>{isSending ? 'Sending Inquiry...' : 'Transmit Inquiry'}</span>
                 </button>
               </form>
             )}

@@ -398,8 +398,8 @@ export const BuildWorld: React.FC<BuildWorldProps> = ({ onOpenCaseStudy }) => {
   const activeHealth = activeProject ? healthMap[activeProject.id] : undefined;
 
   const otherProjectsBelow = useMemo(
-    () => orderedProjects.filter((p) => p.id !== activeProject?.id),
-    [orderedProjects, activeProject?.id]
+    () => orderedProjects.filter((p) => !p.liveUrl),
+    [orderedProjects]
   );
 
   return (
@@ -574,14 +574,15 @@ export const BuildWorld: React.FC<BuildWorldProps> = ({ onOpenCaseStudy }) => {
         </div>
       )}
 
-      {/* Other Projects Below — Visual Link Previews */}
+      {/* Desktop & Systems Engineering (Non-Web Builds) */}
+      {otherProjectsBelow.length > 0 && (
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-600">
-            More Projects &amp; Previews ({otherProjectsBelow.length})
+            Desktop &amp; Systems Engineering ({otherProjectsBelow.length})
           </h3>
           <span className="text-xs text-slate-500">
-            Click Expand on any card for a full-size preview
+            Interactive UI simulations &amp; architecture case studies
           </span>
         </div>
 
@@ -696,6 +697,7 @@ export const BuildWorld: React.FC<BuildWorldProps> = ({ onOpenCaseStudy }) => {
           })}
         </div>
       </div>
+      )}
     </section>
   );
 };

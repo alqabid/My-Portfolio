@@ -48,7 +48,7 @@ export function App() {
   useEffect(() => {
     if (isRecruiterMode) return;
 
-    const sectionIds = ['hero', 'work', 'about', 'contact'];
+    const sectionIds = ['hero', 'work', 'case-studies', 'about', 'contact'];
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {

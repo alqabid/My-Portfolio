@@ -41,6 +41,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const navLinks = [
     { id: 'hero', label: 'Home', isTab: false },
     { id: 'build', label: 'Projects', isTab: true },
+    { id: 'case-studies', label: 'Case Studies', isTab: false },
     { id: 'design', label: 'Design', isTab: true },
     { id: 'ar', label: 'AR & 3D', isTab: true },
     { id: 'skills', label: 'Skills', isTab: true },

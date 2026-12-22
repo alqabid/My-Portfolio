@@ -90,7 +90,10 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
       `https://api.microlink.io?url=${encodeURIComponent(activeProject.liveUrl)}&screenshot=true&meta=false&embed=screenshot.url`,
       `https://image.thum.io/get/width/1280/crop/800/noanimate/${activeProject.liveUrl}`
     );
-  } else if (activeProject.previewUrl) {
+  } else if (
+    activeProject.previewUrl &&
+    !activeProject.previewUrl.includes('images.unsplash.com')
+  ) {
     previewSources.push(activeProject.previewUrl);
   }
 
