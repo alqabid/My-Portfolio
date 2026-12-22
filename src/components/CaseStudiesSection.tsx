@@ -47,6 +47,26 @@ const getProjectIcon = (id: string) => {
   }
 };
 
+const getProjectFaviconUrl = (id: string, cleanDomain: string) => {
+  switch (id) {
+    case 'proof2pay':
+      return 'https://proof2pay.vercel.app/favicon.png';
+    case 'qab-studio':
+      return 'https://qab-studio-sage.vercel.app/logo.png?v=12';
+    case 'medvision':
+      return 'https://medvision1.vercel.app/favicon.png';
+    case 'ugogo':
+    case 'yugogoo-platform':
+      return 'https://ugogo.vercel.app/yugogoo-icon.png';
+    case 'grandiose-glam':
+      return 'https://grandioseglam.vercel.app/logo-192.png';
+    default:
+      return cleanDomain
+        ? `https://www.google.com/s2/favicons?domain=${cleanDomain}&sz=256`
+        : '';
+  }
+};
+
 export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
   onSelectCaseStudy,
   onExploreAll
@@ -78,9 +98,7 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
   const cleanDomain = activeProject.liveUrl
     ? activeProject.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')
     : '';
-  const faviconUrl = cleanDomain
-    ? `https://www.google.com/s2/favicons?domain=${cleanDomain}&sz=256`
-    : '';
+  const faviconUrl = getProjectFaviconUrl(activeProject.id, cleanDomain);
 
   const ProjectIcon = getProjectIcon(activeProject.id);
 
@@ -259,6 +277,11 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
                       <img
                         src={faviconUrl}
                         alt={`${activeProject.title} web icon`}
+                        onLoad={(e) => {
+                          if (e.currentTarget.naturalWidth <= 16) {
+                            setFaviconError(true);
+                          }
+                        }}
                         onError={() => setFaviconError(true)}
                         className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.35)]"
                       />
