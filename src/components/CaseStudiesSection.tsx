@@ -53,15 +53,13 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
 }) => {
   const { buildProjects } = usePortfolio();
   const [activeIndex, setActiveIndex] = useState(0);
-  const [previewStep, setPreviewStep] = useState(0);
-  const [previewLoaded, setPreviewLoaded] = useState(false);
+  const [faviconError, setFaviconError] = useState(false);
 
   const total = buildProjects.length;
   const activeProject = total ? buildProjects[activeIndex % total] : undefined;
 
   useEffect(() => {
-    setPreviewStep(0);
-    setPreviewLoaded(false);
+    setFaviconError(false);
   }, [activeProject?.id]);
 
   if (!total || !activeProject) return null;
@@ -81,24 +79,8 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
     ? activeProject.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')
     : '';
   const faviconUrl = cleanDomain
-    ? `https://www.google.com/s2/favicons?domain=${cleanDomain}&sz=128`
+    ? `https://www.google.com/s2/favicons?domain=${cleanDomain}&sz=256`
     : '';
-
-  const previewSources: string[] = [];
-  if (activeProject.liveUrl) {
-    previewSources.push(
-      `https://api.microlink.io?url=${encodeURIComponent(activeProject.liveUrl)}&screenshot=true&meta=false&embed=screenshot.url`,
-      `https://image.thum.io/get/width/1280/crop/800/noanimate/${activeProject.liveUrl}`
-    );
-  } else if (
-    activeProject.previewUrl &&
-    !activeProject.previewUrl.includes('images.unsplash.com')
-  ) {
-    previewSources.push(activeProject.previewUrl);
-  }
-
-  const currentPreviewSrc =
-    previewStep < previewSources.length ? previewSources[previewStep] : '';
 
   const ProjectIcon = getProjectIcon(activeProject.id);
 
@@ -233,12 +215,12 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
               transition={{ duration: 0.25, ease: 'easeOut' }}
               className="rounded-[28px] sm:rounded-[34px] bg-[#F7F7F8] border border-neutral-200/80 p-3 sm:p-4 shadow-[0_24px_60px_-20px_rgba(15,23,42,0.12)] grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-7 items-stretch"
             >
-              {/* Left Project Preview / Icon Tile */}
+              {/* Left Sculptural Web Icon Tile */}
               <div
                 onClick={() => onSelectCaseStudy(activeProject)}
                 className={`md:col-span-5 relative min-h-[240px] sm:min-h-[300px] rounded-[22px] sm:rounded-[28px] bg-gradient-to-br ${getVisualGradient(
                   activeProject.id
-                )} overflow-hidden flex flex-col justify-between p-4 text-white cursor-pointer group`}
+                )} overflow-hidden flex flex-col justify-between p-5 text-white cursor-pointer group`}
               >
                 {/* Soft Top-Left Specular Sheen */}
                 <div
@@ -246,27 +228,16 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
                   className="pointer-events-none absolute -top-12 -left-12 w-48 h-48 rounded-full blur-2xl"
                   style={{ background: getAccentGlow(activeProject.id) }}
                 />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.12),transparent_55%)]"
+                />
 
-                {/* Top Row: Project Icon + Live Link */}
+                {/* Top Row: Index + Live Link Icon */}
                 <div className="relative z-10 flex items-center justify-between">
-                  <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/10">
-                    {faviconUrl ? (
-                      <img
-                        src={faviconUrl}
-                        alt=""
-                        className="w-3.5 h-3.5 rounded-sm object-contain"
-                        onError={(e) => {
-                          e.currentTarget.style.display = 'none';
-                        }}
-                      />
-                    ) : (
-                      <ProjectIcon className="w-3.5 h-3.5 text-neutral-300" />
-                    )}
-                    <span className="text-[10px] font-mono text-neutral-200">
-                      {cleanDomain || activeProject.technologies[0] || 'App'}
-                    </span>
-                  </div>
-
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-400">
+                    {String(activeIndex + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+                  </span>
                   {activeProject.liveUrl && (
                     <a
                       href={activeProject.liveUrl}
@@ -274,53 +245,33 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
                       aria-label={`Open ${activeProject.title} live`}
-                      className="w-8 h-8 rounded-full bg-black/45 backdrop-blur-md border border-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors"
+                      className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors"
                     >
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
                   )}
                 </div>
 
-                {/* Center: Framed Live Project Preview (with Icon Emblem fallback while loading or on error) */}
-                <div className="relative z-10 my-3 flex-1 flex items-center justify-center">
-                  <div className="relative w-full h-36 sm:h-44 rounded-2xl bg-neutral-900/90 border border-white/10 shadow-[0_18px_36px_rgba(0,0,0,0.45)] overflow-hidden flex items-center justify-center">
-                    {/* Icon Fallback Underneath */}
-                    <div
-                      className={`flex flex-col items-center justify-center gap-2 transition-opacity duration-300 ${
-                        previewLoaded ? 'opacity-0' : 'opacity-100'
-                      }`}
-                    >
-                      <div className="w-14 h-14 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center shadow-lg">
-                        <ProjectIcon className="w-7 h-7 text-white" />
-                      </div>
-                      <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-400">
-                        {activeProject.title}
-                      </span>
-                    </div>
-
-                    {/* Actual Project Preview Screenshot / Image */}
-                    {currentPreviewSrc && (
+                {/* Center: Sculptural App / Web Favicon Emblem */}
+                <div className="relative z-10 my-auto py-4 flex items-center justify-center">
+                  <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-[28px] bg-gradient-to-b from-white/14 to-white/[0.04] border border-white/15 shadow-[0_22px_45px_rgba(0,0,0,0.5)] flex items-center justify-center p-5 group-hover:scale-105 transition-transform duration-300">
+                    {faviconUrl && !faviconError ? (
                       <img
-                        src={currentPreviewSrc}
-                        alt={`${activeProject.title} preview`}
-                        loading="lazy"
-                        onLoad={() => setPreviewLoaded(true)}
-                        onError={() => {
-                          setPreviewLoaded(false);
-                          setPreviewStep((prev) => prev + 1);
-                        }}
-                        className={`absolute inset-0 w-full h-full object-cover object-top transition-all duration-500 group-hover:scale-105 ${
-                          previewLoaded ? 'opacity-100' : 'opacity-0'
-                        }`}
+                        src={faviconUrl}
+                        alt={`${activeProject.title} web icon`}
+                        onError={() => setFaviconError(true)}
+                        className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.35)]"
                       />
+                    ) : (
+                      <ProjectIcon className="w-14 h-14 sm:w-16 sm:h-16 text-white/90 stroke-[1.6]" />
                     )}
                   </div>
                 </div>
 
-                {/* Bottom Tech Pill */}
+                {/* Bottom Domain / Tech Strip */}
                 <div className="relative z-10 flex items-center justify-between gap-2 text-[10px] font-mono text-neutral-400">
                   <span className="truncate">
-                    {activeProject.technologies.slice(0, 3).join(' · ')}
+                    {cleanDomain || activeProject.technologies.slice(0, 3).join(' · ')}
                   </span>
                   <span className="text-white/90 shrink-0 group-hover:translate-x-0.5 transition-transform">
                     Inspect →
@@ -331,10 +282,18 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
               {/* Right Content Area */}
               <div className="md:col-span-7 py-2 sm:py-4 pr-2 sm:pr-5 pl-2 md:pl-0 flex flex-col justify-between space-y-5">
                 <div className="space-y-3">
-                  {/* Brand / Project Icon Mark + Role */}
+                  {/* Brand / Web Icon Mark + Role */}
                   <div className="flex items-center gap-2 text-xs font-display font-bold tracking-tight text-neutral-900">
-                    <span className="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-neutral-950 text-white shrink-0">
-                      <ProjectIcon className="w-3.5 h-3.5" />
+                    <span className="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-neutral-950 text-white shrink-0 overflow-hidden">
+                      {faviconUrl && !faviconError ? (
+                        <img
+                          src={faviconUrl}
+                          alt=""
+                          className="w-4 h-4 rounded-sm object-contain"
+                        />
+                      ) : (
+                        <ProjectIcon className="w-3.5 h-3.5" />
+                      )}
                     </span>
                     <span className="uppercase tracking-wider text-[11px] text-neutral-700">
                       {activeProject.role || 'Featured Build'}
