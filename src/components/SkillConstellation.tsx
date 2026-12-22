@@ -57,8 +57,8 @@ export const SkillConstellation: React.FC<SkillConstellationProps> = () => {
       accent: 'from-violet-500 to-fuchsia-400',
       description: 'High-converting promotional marketing materials, flyers, and interface design.',
       skills: [
-        { name: 'Canva (Advanced)', level: 'Expert', pct: 96, logo: '/skills/canva.svg' },
-        { name: 'Affinity', level: 'Advanced', pct: 90, logo: '/skills/affinity.svg' },
+        { name: 'Canva (Advanced)', level: 'Expert', pct: 96, logo: '/skills/canva.png' },
+        { name: 'Affinity', level: 'Advanced', pct: 90, logo: '/skills/affinity.png' },
         { name: 'Figma', level: 'Proficient', pct: 85, logo: '/skills/figma.svg' },
         { name: 'FFmpeg & Video Media', level: 'Proficient', pct: 86, logo: '/skills/ffmpeg.svg' },
         { name: 'GitHub & Design Ops', level: 'Advanced', pct: 90, logo: '/skills/github.svg' }
@@ -70,7 +70,7 @@ export const SkillConstellation: React.FC<SkillConstellationProps> = () => {
       accent: 'from-amber-500 to-orange-400',
       description: 'Computer vision classification, augmented reality lenses, and rapid AI tooling.',
       skills: [
-        { name: 'Snapchat Lens Studio', level: 'Advanced', pct: 92, logo: '/skills/snapchat.svg' },
+        { name: 'Snapchat Lens Studio', level: 'Advanced', pct: 92, logo: '/skills/lens-studio.png' },
         { name: 'TensorFlow / CNNs', level: 'Applied', pct: 84, logo: '/skills/tensorflow.svg' },
         { name: 'Gemini & Prompt AI', level: 'Advanced', pct: 94, logo: '/skills/gemini.svg' },
         { name: 'OpenCV Vision', level: 'Applied', pct: 82, logo: '/skills/opencv.svg' },
