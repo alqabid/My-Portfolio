@@ -2,6 +2,7 @@ import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { ShowcaseHub, ShowcaseTabType } from './components/ShowcaseHub';
+import { CaseStudiesSection } from './components/CaseStudiesSection';
 import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
@@ -107,6 +108,12 @@ export function App() {
           <ShowcaseHub
             activeTab={activeShowcaseTab}
             onSelectCaseStudy={(project) => setSelectedCaseStudy(project)}
+          />
+
+          {/* Editorial Case Studies Carousel ("What I've Built") */}
+          <CaseStudiesSection
+            onSelectCaseStudy={(project) => setSelectedCaseStudy(project)}
+            onExploreAll={() => handleSelectTab('build')}
           />
 
           {/* Crisp Experience & Education (Juni Ghana Limited National Service + BSc Degree) */}
