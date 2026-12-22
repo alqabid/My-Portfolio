@@ -73,6 +73,8 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
 }) => {
   const { buildProjects } = usePortfolio();
   const [activeIndex, setActiveIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
+  const [isPaused, setIsPaused] = useState(false);
   const [faviconError, setFaviconError] = useState(false);
 
   const total = buildProjects.length;
@@ -82,17 +84,54 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
     setFaviconError(false);
   }, [activeProject?.id]);
 
+  // Auto-advance carousel in a slide motion, pausing while hovered
+  useEffect(() => {
+    if (total <= 1 || isPaused) return;
+    const timer = window.setInterval(() => {
+      setDirection(1);
+      setActiveIndex((prev) => (prev + 1) % total);
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, [total, isPaused]);
+
   if (!total || !activeProject) return null;
 
   const prevProject = buildProjects[(activeIndex - 1 + total) % total];
   const nextProject = buildProjects[(activeIndex + 1) % total];
 
   const handlePrev = () => {
+    setDirection(-1);
     setActiveIndex((prev) => (prev - 1 + total) % total);
   };
 
   const handleNext = () => {
+    setDirection(1);
     setActiveIndex((prev) => (prev + 1) % total);
+  };
+
+  const handleSelectIndex = (idx: number) => {
+    const current = activeIndex % total;
+    if (idx === current) return;
+    setDirection(idx > current ? 1 : -1);
+    setActiveIndex(idx);
+  };
+
+  const slideVariants = {
+    enter: (dir: number) => ({
+      x: dir >= 0 ? 72 : -72,
+      opacity: 0,
+      scale: 0.985
+    }),
+    center: {
+      x: 0,
+      opacity: 1,
+      scale: 1
+    },
+    exit: (dir: number) => ({
+      x: dir >= 0 ? -72 : 72,
+      opacity: 0,
+      scale: 0.985
+    })
   };
 
   const cleanDomain = activeProject.liveUrl
@@ -151,7 +190,11 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
       </div>
 
       {/* Layered Carousel Stage */}
-      <div className="relative max-w-5xl mx-auto flex items-center justify-center">
+      <div
+        className="relative max-w-5xl mx-auto flex items-center justify-center"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+      >
         {/* Left Peeking Card (Desktop) */}
         {total > 1 && (
           <button
@@ -223,14 +266,16 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
         </button>
 
         {/* Main Active Case Study Card */}
-        <div className="relative z-10 w-full max-w-3xl">
-          <AnimatePresence mode="wait">
+        <div className="relative z-10 w-full max-w-3xl overflow-hidden rounded-[28px] sm:rounded-[34px]">
+          <AnimatePresence mode="wait" custom={direction}>
             <motion.div
               key={activeProject.id}
-              initial={{ opacity: 0, y: 10, scale: 0.99 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -10, scale: 0.99 }}
-              transition={{ duration: 0.25, ease: 'easeOut' }}
+              custom={direction}
+              variants={slideVariants}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
               className="rounded-[28px] sm:rounded-[34px] bg-[#F7F7F8] border border-neutral-200/80 p-3 sm:p-4 shadow-[0_24px_60px_-20px_rgba(15,23,42,0.12)] grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-7 items-stretch"
             >
               {/* Left Sculptural Web Icon Tile */}
@@ -387,7 +432,7 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
             <button
               key={proj.id}
               type="button"
-              onClick={() => setActiveIndex(idx)}
+              onClick={() => handleSelectIndex(idx)}
               aria-label={`View ${proj.title} case study`}
               className={`h-1.5 rounded-full transition-all cursor-pointer ${
                 isActive
